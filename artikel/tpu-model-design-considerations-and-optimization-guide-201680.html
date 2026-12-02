@@ -161,7 +161,7 @@
 <p id="sec-mid-201680">Eighth-generation TPUs. These principles carry forward to TPU 8t and TPU 8i and to the newly declared TPU 8tx and TPU 8i Max. The reasoning stays the same and the thresholds move with the hardware. TPU 8t and TPU 8i both add native FP4. For training, TPU 8t also brings more balanced Vector Processing Unit (VPU) scaling. For serving, TPU 8i adds the Boardfly topology, a Collectives Acceleration Engine (CAE), and 3x more on-chip SRAM. We note the effects inline in Principles 5–8, and follow-up posts will cover eighth-generation designs in depth.</p>
 <p>In a recent development, measured evidence. Alongside the published sources, notes marked Measured carry results from our own Ironwood profiling program: open 20–30B MoEs (a Qwen3-30B-derived LatentMoE variant; GPT-OSS-20B) plus dense controls, single slice (except for the 512-chip TPU v7x and 1,024-chip TPU v4 ablations in Principle 4), BF16, training shapes up to 32K sequence, all against tuned-systems baselines. Treat the trends and rankings as transferable, the exact percentages as config-specific.</p>
 <p id="sec-end-201680">TPUs are purpose-built custom ML ASICs designed from the ground up to deliver state-of-the-art performance per total cost of ownership (TCO). While their architectural choices—such as wide 256×256 systolic arrays, software-managed VMEM, dedicated SparseCore engines, and direct multi-dimensional ICI fabrics—enable exceptional efficiency, they inherently create specific structural constraints and programming patterns that must be carefully followed to unlock maximal performance. Reaching peak efficiency requires aligning model shapes, routing, and parallelism directly with these underlying hardware characteristics:.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-tesla-model-y-maintenance-guide-what-needs-servicin-103232.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Tesla Model Y Maintenance Guide: What Needs Servicing And What Doesn&#x27;t</a></li><li><a href="industry-news-palette-teaching-a-small-model-to-build-decks-in-yo-201605.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Palette: teaching a small model to build decks in your design language</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-tesla-model-y-maintenance-guide-what-needs-servicin-103232.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Tesla Model Y Maintenance Guide: What Needs Servicing And What Doesn&#x27;t</a></li><li><a href="dezeens-christmas-gift-guide-for-the-design-lovers-among-us-303911.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dezeen&#x27;s Christmas gift guide for the design lovers among us</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -191,12 +191,8 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-a-model-guide-for-the-gpt-6-family-300471.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #300471. Breaking: A model guide for the GPT-6 family
-        </a>
-        
-        <a href="industry-news-palette-teaching-a-small-model-to-build-decks-in-yo-201605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #201605. Industry News: Palette: teaching a small model to build decks in your design language
+        <a href="dezeens-christmas-gift-guide-for-the-design-lovers-among-us-303911.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #303911. Dezeen's Christmas gift guide for the design lovers among us
         </a>
         
         <a href="five-architecture-and-design-events-in-december-from-dezeen-event-200923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
@@ -205,6 +201,10 @@
         
         <a href="latest-update-tesla-model-y-maintenance-guide-what-needs-servicin-103232.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #103232. Latest Update: Tesla Model Y Maintenance Guide: What Needs Servicing And What Doesn't
+        </a>
+        
+        <a href="how-ai-agents-change-digital-product-design-304952.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #304952. How AI Agents Change Digital Product Design
         </a>
         
     </div>
