@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: OneAgent release notes version 1.349</title>
+    <meta name="description" content="This page showcases fresh features, changes, and bug fixes in Dynatrace OneAgent version 1.349. It contains:. With this release, the following are the olde">
+    <meta name="keywords" content="tech, oneagent, release, notes, version">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html">
+    <meta property="og:title" content="Tech Report: OneAgent release notes version 1.349">
+    <meta property="og:description" content="This page showcases fresh features, changes, and bug fixes in Dynatrace OneAgent version 1.349. It contains:. With this release, the following are the olde">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: OneAgent release notes version 1.349", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-09T09:57:04", "dateModified": "2026-12-02T02:18:11.485659", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: OneAgent release notes version 1.349", "item": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: OneAgent release notes version 1.349?", "acceptedAnswer": {"@type": "Answer", "text": "This page showcases fresh features, changes, and bug fixes in Dynatrace OneAgent version 1.349. It contains:."}}, {"@type": "Question", "name": "What are the key details about Tech Report: OneAgent release notes version 1.349?", "acceptedAnswer": {"@type": "Answer", "text": "With this release, the following are the oldest supported OneAgent versions."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-09T09:57:04">
+    <meta property="article:modified_time" content="2026-12-02T02:18:11.485659">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: OneAgent release notes version 1.349</h1>
+        <div class="meta-line">🌐 Source: <strong>Dynatrace</strong> &bull; 📅 09 Nov 2026 &bull; ⏱️ 7 min read (1320 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: OneAgent release notes version 1.349%20https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: OneAgent release notes version 1.349&url=https://railfansday.github.io/artikelsemua80/artikel/tech-report-oneagent-release-notes-version-1349-301615.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This page showcases fresh features, changes, and bug fixes in Dynatrace OneAgent version 1.349.</li><li style='margin-bottom:6px;'>With this release, the following are the oldest supported OneAgent versions.</li><li style='margin-bottom:6px;'>For details, see How long are versions supported following rollout?.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-301615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-301615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-301615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: OneAgent release notes version 1.349" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-301615">This page showcases fresh features, changes, and bug fixes in Dynatrace OneAgent version 1.349. It contains:.</p>
+<p>With this release, the following are the oldest supported OneAgent versions.</p>
+<p>For details, see How long are versions supported following rollout?.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>OneAgent now supports HTTPX2 tracing in Python.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>OneAgent z/OS Connect 3.0 Enterprise Edition now also supports CICS and IMS. To enable the support, follow the installation steps for z/OS Java middleware.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>We have extended our Azure Functionsï»¿ (tracing and log correlation) instrumentation for .NET functions running the isolated worker modelï»¿ for the following aims:.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>We now support automatic Event Hubï»¿ and Service Busï»¿ tracing (sending and receiving messages) for the Azure SDK for .NET.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>Go static monitoring no longer requires the Linux ptrace capability. This improvement is planned to replace the existing opt-in OneAgent feature Go improved static monitoring.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>Sources indicate that the fresh Go static ELF loader feature provides an improved way of injecting OneAgent into statically linked Go applications. It maps the executable into memory, just like the operating system loader would, and removes the need to start a temporary child process. This avoids the requirement for the Linux ptrace capability, which might be unavailable in some container environments, or the memfd_create syscall, which might get flagged by security tools and cause additional memory overhead.</p>
+<p>Industry observers note that this replaces the existing Go static injection using in-memory file feature that is now deprecated. We recommend switching to the fresh mechanism, which takes precedence in case both are enabled.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>OneAgent now supports monitoring Go applications built with Go 1.27.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>We have extended Java Azure Functions support with the Azure SQL triggerï»¿.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>We have extended Python Azure Function support with the following triggers: Model Context Protocol and IoT Hub.</p>
+<p>Application Observability | Distributed Tracing.</p>
+<p>Java Azure Functions now has extended support with the following triggers: Cosmos DBï»¿, RedisPubSubTriggerï»¿, RedisListTriggerï»¿, and RedisStreamTriggerï»¿.</p>
+<p>Application Observability | Log Analytics.</p>
+<p>The OneAgent Log module now recovers log records from compressed log files (ZIP, GZIP) created during a OneAgent restart or upgrade.</p>
+<p>Application Observability | Log Analytics.</p>
+<p>OneAgent log enrichment for the NLog framework is now GA. The minimum supported NLog version is 4.5.11. This requires the Advanced .NET Instrumentation Mode OneAgent feature to be enabled.</p>
+<p>Application Observability | Log Analytics.</p>
+<p>Industry observers note that you can now decide how OneAgent handles binary log files: block the entire log source, or block only the files that contain binary content. A upcoming binary recognition algorithm is also available. You can configure both in Advanced settings.</p>
+<p>RUM JavaScript now sets a upcoming field interaction.is_user_action_trigger on the interaction event that caused the user action to be created.</p>
+<p>We have now added support for Long Animation Frames (LoAF). LoAFs are now sent as standalone events (characteristics.has_long_animation_frame) and aggregated on summaries.</p>
+<p>The RUM JavaScript Agent is updated to use the following Web APIs:.</p>
+<p>The RUM JavaScript now supports sessions controlled by the mobile agent, allowing you to correlate user sessions between your mobile and web app.</p>
+<p id="sec-mid-301615">Infrastructure Observability | Hosts.</p>
+<p>We have now improved the detection of JVM and CLR lazy initialization on Linux.</p>
+<p>Infrastructure Observability | Hosts.</p>
+<p>You can now assign multiple dt.security_context values to a single host or process, set during installation or with oneagentctl for hosts, and with environment variables for processes. This can be especially useful for large organizations where a single host or process is shared across multiple teams.</p>
+<p>Enrichment happens directly on OneAgent, which allows you to eliminate the need for OpenPipeline workarounds and keep existing single-value settings working without changes.</p>
+<p>OneAgent for containerized deployment now includes a Software Bill of Materials (SBOM) for supply chain transparency. This helps you to identify the origin of potential security vulnerabilities within the OneAgent image.</p>
+<p>The OneAgent Log module now supports a configurable CPU usage cap on Linux hosts.</p>
+<p>When the cap is reached, the log module scales back the processing to stay within the boundary.</p>
+<p>This setting is available for environments with constrained CPU headroom that require additional resource guardrails.</p>
+<p>Log module rotation mechanism enhancements include:.</p>
+<p>For details, see Log rotation patterns.</p>
+<p>Sources indicate that oneAgent now enriches logs, events, metrics, spans and Smartscape nodes with the unique identifier of the cloud resource they run on: aws.arn on AWS, azure.resource.id on Azure and gcp.resource.name on GCP. The identifier comes from local cloud metadata and environment. Enrichment is on by default for supported platforms.</p>
+<p>OneAgent now traces outgoing HTTP requests made with Spring RestClient in Spring Boot GraalVM Native Image applications (non-reactive).</p>
+<p>You can now assign multiple dt.security_context values to a single host or process, set during installation or with oneagentctl for hosts, and with environment variables for processes. This is especially useful for large organizations where a single host or process is shared across multiple teams. Enrichment happens directly on OneAgent, eliminating the need for OpenPipeline workarounds, and existing single-value settings keep working unchanged.</p>
+<p>In a recent development, you can now trace calls made through R2DBC drivers in your Java applications. This experimental feature is opt-in, and Dynatrace support can enable it for you.</p>
+<p>OneAgent now supports Python applications on Google Cloud Run.</p>
+<p>We have updated Cloud Native Images. The new version brings two major changes:.</p>
+<p>Infrastructure Observability | Extensions.</p>
+<p>Python 3.10 is no longer supported after October 26, 2026. For details, see Python end of support policyï»¿. With the end of support, Extensions Framework will use Python 3.14 to run Python-based extensions.</p>
+<p>Revision your Python-based extensions to a version built with a Python 3.14-compatible dt-extensions-sdk before you update OneAgent and ActiveGate to version 1.349. Extensions that are bundled with an older SDK might fail to start after the upgrade. For instructions on how to update your extensions, see Python 3.10 end of support.</p>
+<p>Infrastructure Observability | Kubernetes.</p>
+<p>Entity ID calculation for Kubernetes containers based on Docker is now consistently derived from Kubernetes metadata rather than mixed-in Docker-specific data.</p>
+<p>On Cloud Foundry, Cloud Foundry-specific data is now also consistently included in the entity ID calculation.</p>
+<p>As a result, container and process IDs can change; process group IDs stay the same.</p>
+<p>Action proposal:
+Keep track of container and process IDs changes.</p>
+<p>This change doesn't affect environments created after Dynatrace SaaS version 1.258 since they use the new calculation by default, unless the option was manually changed.</p>
+<p>In a recent development, in the Host/process property rules dropdown, the aws.tags and azure.tags based rules will temporarily no longer work as sources or in conditions for injected processes. Full cloud tags support, which brings that functionality back, is planned for a future release.</p>
+<p>Recent findings suggest that use a custom value or a different supported source in Host/process property rules. We also recommend monitoring release notes for future releases.</p>
+<p>Examples of rules with custom values:.</p>
+<p>In this example, primary_tags.team=team-dev is applied to all the data coming from the java-api processes, and primary_tags.team=team-infra is applied to the rest of the data coming from hosts with the name ec2-host-abc.</p>
+<p>According to recent reports, {AzureRegion:Name} in service naming rules now returns a consistently lowercase value (for example, canadacentral) on all Azure environments, including Azure App Service and PCF-on-Azure. Previously, environments sourcing the region from the REGION_NAME environment variable returned PascalCase (for example, CanadaCentral), causing a mismatch with azure.location.</p>
+<p>If you have naming rules or alerting profiles that match on the PascalCase form, patch them to use lowercase.</p>
+<p>In a recent development, code modules now drop any primary Grail tag attribute that is set via oneagentctl --set-host-property. Previously, host properties that were set this way were included as primary Grail tags in enrichment data emitted by injected code modules.</p>
+<p id="sec-end-301615">Make sure your primary tags originate only from explicit tag sources, such as DT_TAGS, oneagentctl --set-host-tag, or hostautotag.conf.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="dynatrace-managed-release-notes-version-1350-301631.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dynatrace Managed release notes version 1.350</a></li><li><a href="tech-report-rockstar-notes-gta-6-feels-almost-infinite-but-each-i-102350.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Rockstar notes GTA 6 feels &quot;almost infinite&quot; but &quot;each individual encounter still feels hand-crafted&quot;</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.dynatrace.com/news/blog/oneagent-release-notes-version-1-349/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="building-reliable-product-emails-into-your-application-202043.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #202043. Building Reliable Product Emails Into Your Application</a></div>
+        <div><a href="aws-weekly-roundup-agentcore-runtime-v2-amazon-dynamodb-bulk-put--201596.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #201596. AWS Weekly Roundup: AgentCore Runtime V2, Amazon Dynamo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="dynatrace-managed-release-notes-version-1350-301631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301631. Dynatrace Managed release notes version 1.350
+        </a>
+        
+        <a href="tech-outages-are-causing-people-to-panic-buy-costco-is-benefiting-204587.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #204587. Tech outages are causing people to panic-buy. Costco is benefiting, Mizuho notes
+        </a>
+        
+        <a href="apertus-15-release-notes-201696.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #201696. Apertus 1.5 Release Notes
+        </a>
+        
+        <a href="tech-report-care-validate-epm-version-1-200877.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #200877. Tech Report: care validate epm - version 1
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li style="margin-bottom:5px;"><a href="make-your-agents-experts-with-databricks-marketplace-skills-301526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301526. Make your agents experts with Databricks Marketplace skills</a></li><li style="margin-bottom:5px;"><a href="tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301530. Tech Report: Aurasell runs millisecond AI sales agents with Lakehouse//RT</a></li><li style="margin-bottom:5px;"><a href="securing-coding-agents-with-openshell-and-databricks-lakewatch-301533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301533. Securing Coding Agents with OpenShell and Databricks Lakewatch</a></li><li style="margin-bottom:5px;"><a href="databricks-wins-five-2026-aws-partner-of-the-year-awards-301538.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301538. Databricks wins five 2026 AWS Partner of the Year awards</a></li><li style="margin-bottom:5px;"><a href="data-modeling-best-practices-for-an-agentic-cdp-part-1-the-data-f-301551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301551. Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation</a></li><li style="margin-bottom:5px;"><a href="rethinking-read-replicas-for-the-lakebase-architecture-301548.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301548. Rethinking read replicas for the lakebase architecture</a></li><li style="margin-bottom:5px;"><a href="tech-report-ai-agents-are-finding-deception-technology-hard-to-re-204011.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #204011. Tech Report: AI agents are finding deception technology hard to resist</a></li><li style="margin-bottom:5px;"><a href="as-artex-fuels-machine-speed-attacks-microsoft-unveils-ai-agents--204002.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #204002. As ARTEX fuels machine-speed attacks, Microsoft unveils AI agents for defense</a></li><li style="margin-bottom:5px;"><a href="trojanized-ai-coding-skills-steal-credentials-and-propagate-malwa-203993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #203993. Trojanized AI coding skills steal credentials and propagate malware</a></li><li style="margin-bottom:5px;"><a href="tech-report-let-them-fly-the-plane-how-ai-simulations-can-rebuild-203981.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #203981. Tech Report: Let them fly the plane: How AI simulations can rebuild the early-career talent pipeline</a></li><li style="margin-bottom:5px;"><a href="4-practices-to-help-balance-ai-implementation-203969.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #203969. 4 practices to help balance AI implementation</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-02T02:37:33.836619",
+  "total_articles": 10000,
+  "by_category": {
+    "AI & Tech": 1097,
+    "General": 7776,
+    "Business & Policy": 511,
+    "Gadgets": 264,
+    "Hardware & Chips": 141,
+    "EV & Auto": 211
+  },
+  "top_sources": {
+    "Co": 655,
+    "Openai": 307,
+    "Insurancebusinessmag": 296,
+    "Biggerpockets": 233,
+    "Sciencedaily": 197,
+    "Com": 191,
+    "CNBC": 188,
+    "Electrek": 145,
+    "Dw": 139,
+    "Dailymail": 139,
+    "Cbssports": 125,
+    "Forbes": 125,
+    "Mpamag": 115,
+    "Realworkfromanywhere": 108,
+    "Hugging Face": 105
+  }
+}
