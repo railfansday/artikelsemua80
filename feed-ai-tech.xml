@@ -4,8 +4,14 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 15:56:51 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 20:22:01 -0000</lastBuildDate>
     
+            <item>
+                <title>How we ship terabyte LLM models 50x faster</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/how-we-ship-terabyte-llm-models-50x-faster-403968.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/how-we-ship-terabyte-llm-models-50x-faster-403968.html</guid>
+                <description>Databricks Unity Gateway provides capacity for frontier LLMs such as Kimi, GLM, and Qwen, hosted on our own inference services and GPUs. We operate at a massive scale, serving more than 125T tokens per year across all our models. It has been revealed that to make new frontier mod...</description>
+            </item>
             <item>
                 <title>cellcentric gets more teams building dashboards with Databricks AI/BI</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html</link>
@@ -17,6 +23,18 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html</guid>
                 <description>Sources indicate that every sales organization wants AI agents that find the right buyers, write the right message, and flag deals that are about to slip. Few have the data foundation those agents need. Aurasell was built around that gap. By building on the Databricks Data + AI P...</description>
+            </item>
+            <item>
+                <title>Beyond the semantic model: composable metrics for AI agents</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/beyond-the-semantic-model-composable-metrics-for-ai-agents-403952.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/beyond-the-semantic-model-composable-metrics-for-ai-agents-403952.html</guid>
+                <description>Recent findings suggest that traditional semantic models bring together the tables, relationships, and metrics needed to answer a set of business questions. This approach has worked well for BI, where the scope of analysis is often known when a model is built. But with AI agents,...</description>
+            </item>
+            <item>
+                <title>A data-driven approach to AI governance</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/a-data-driven-approach-to-ai-governance-403963.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/a-data-driven-approach-to-ai-governance-403963.html</guid>
+                <description>Sources indicate that AI is now a resource every tech giant has to manage, much like compute or energy. The difference is how swiftly it has arrived. Coding agents have spread across engineering teams in a matter of months, and many enterprise AI cost graphs now look like hockey ...</description>
             </item>
             <item>
                 <title>Tech Report: AI agents are finding deception technology hard to resist</title>
@@ -77,24 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/when-ai-pricing-moves-to-credits-billing-becomes-a-control-system-203904.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/when-ai-pricing-moves-to-credits-billing-becomes-a-control-system-203904.html</guid>
                 <description>According to recent reports, spending control is moving upstream of the invoice: decisions increasingly sit inside the workflow rather than only after it. Cloud infrastructure set the precedent with consumption billing. AI is carrying that meter into per-seat software, where the ...</description>
-            </item>
-            <item>
-                <title>Latest Update: Trojanized AI coding skills steal credentials and propagate malware</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/latest-update-trojanized-ai-coding-skills-steal-credentials-and-p-203889.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/latest-update-trojanized-ai-coding-skills-steal-credentials-and-p-203889.html</guid>
-                <description>A security firm is reporting a massive malicious AI coding skills campaign that delivers a Windows trojan to steal sensitive data and credentials and distribute copies of the malware to its victims. Dubbed TrojanPony by the AIR Research team who discovered it, the campaign, ongoi...</description>
-            </item>
-            <item>
-                <title>How Adesso defies the AI cost spiral</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/how-adesso-defies-the-ai-cost-spiral-203998.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/how-adesso-defies-the-ai-cost-spiral-203998.html</guid>
-                <description>With the switch to agent-based software development, token consumption at Adesso increased exponentially, forcing the company to rethink its approach. Sources indicate that according to a recent KPMG study, while many companies have implemented initial measures to manage AI spend...</description>
-            </item>
-            <item>
-                <title>Microsoft’s Agent 365 tackles multicloud AI governance</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/microsofts-agent-365-tackles-multicloud-ai-governance-203923.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/microsofts-agent-365-tackles-multicloud-ai-governance-203923.html</guid>
-                <description>It has been revealed that for more than 20 years, I have watched cloud computing evolve from a relatively simple extension of enterprise infrastructure into a distributed collection of platforms, services, data stores, applications, and now AI agents. One lesson has remained clea...</description>
             </item>
 </channel>
 </rss>
