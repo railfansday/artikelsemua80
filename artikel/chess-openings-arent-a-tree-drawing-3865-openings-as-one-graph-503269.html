@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess openings aren't a tree: drawing 3,865 openings as one graph</title>
+    <meta name="description" content="Recent findings suggest that during the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders. Commen">
+    <meta name="keywords" content="chess, openings, aren, tree, drawing, graph">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html">
+    <meta property="og:title" content="Chess openings aren't a tree: drawing 3,865 openings as one graph">
+    <meta property="og:description" content="Recent findings suggest that during the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders. Commen">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ffepnpv1qxy1rfjry9p.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Chess openings aren't a tree: drawing 3,865 openings as one graph", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ffepnpv1qxy1rfjry9p.png"], "datePublished": "2026-12-05T00:59:39", "dateModified": "2026-12-05T01:01:39.151406", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Chess openings aren't a tree: drawing 3,865 openings as one graph", "item": "https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Chess openings aren't a tree: drawing 3,865 openings as one graph?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that during the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders. Commentators would say \"and now we've transposed into…\", and I wanted to see every one of those connections at once. So I built Theoria, a map of every"}}, {"@type": "Question", "name": "What are the key details about Chess openings aren't a tree: drawing 3,865 openings as one graph?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that opening books, databases and most explorers show openings as a tree: a first move, then branches, then more branches. But a chess position doesn't remember how it was reached. In the Caro-Kann, 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 both put a knight on e4, and the posi"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T00:59:39">
+    <meta property="article:modified_time" content="2026-12-05T01:01:39.151406">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Chess openings aren't a tree: drawing 3,865 openings as one graph</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 3 min read (557 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Chess openings aren't a tree: drawing 3,865 openings as one graph%20https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Chess openings aren't a tree: drawing 3,865 openings as one graph&url=https://railfansday.github.io/artikelsemua80/artikel/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-503269.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that during the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders.</li><li style='margin-bottom:6px;'>Recent findings suggest that opening books, databases and most explorers show openings as a tree: a first move, then branches, then more branches.</li><li style='margin-bottom:6px;'>Lichess publishes the names of chess openings as open data (lichess-org/chess-openings, CC0): 3,865 named lines, each with an ECO code and a move sequence.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-503269"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-503269"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-503269"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Chess openings aren't a tree: drawing 3,865 openings as one graph" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ffepnpv1qxy1rfjry9p.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-503269">Recent findings suggest that during the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders. Commentators would say "and now we've transposed into…", and I wanted to see every one of those connections at once. So I built Theoria, a map of every named chess opening. This post is about how it works.</p>
+<p>Recent findings suggest that opening books, databases and most explorers show openings as a tree: a first move, then branches, then more branches. But a chess position doesn't remember how it was reached. In the Caro-Kann, 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 both put a knight on e4, and the positions are identical. A tree has to draw them as two unrelated branches.</p>
+<p>Lichess publishes the names of chess openings as open data (lichess-org/chess-openings, CC0): 3,865 named lines, each with an ECO code and a move sequence. I replayed every line with chess.js and recorded each position along the way.</p>
+<p>Sources indicate that the trick is the key. A FEN string describes a position completely, but its last two fields (the halfmove clock and the move number) depend on how you got there. Drop them and transpositions collapse into the same node:.</p>
+<p>The 3,865 lines become 8,207 positions and 8,423 moves. 204 positions have more than one move leading into them, and because those merges compound, 3,941 positions (almost half) can be reached by more than one move order. Using only moves from named openings, the Semi-Slav has 30 different move orders and the Queen's Gambit Declined Orthodox main line has 100.</p>
+<p>I was an AI intern at Neo4j, so a graph database was the natural home. The model is small:.</p>
+<p id="sec-mid-503269">Each import writes a complete snapshot and switches activeRevision in the same transaction, so readers never see half a catalogue. Questions about transpositions become short queries. Here is every move order into the Semi-Slav:.</p>
+<p>A graph full of cross-links is hard to draw legibly, so the layout draws a spanning tree and puts the rest on top:.</p>
+<p>According to recent reports, the layout runs once per catalogue version on the server and is cached. The browser receives one compact payload of parallel arrays.</p>
+<p>Industry observers note that the renderer is a plain 2D canvas. An orthographic projection with yaw and pitch lets you rotate and tilt the map, with depth pushed into a shallow bowl. Edges and dots are batched into Path2D objects by colour and highlight level, so the whole graph is drawn with a small number of calls rather than one per node. Hit-testing is brute force over the projected points, which is fast enough at this size.</p>
+<p>Highlighting is just masks. Selecting a position lights its path from the start and every continuation, transpositions included. The White/Black and first-move filters dim everything outside them.</p>
+<p>To give casual visitors somewhere to start, I pinned 9 famous games (from the Immortal Game of 1851 to Kasparov's Immortal of 1999) and 7 classic traps at their critical moment. Each game score was taken from its Wikipedia article and replayed with chess.js, so every move is checked to be legal. From any position you can play on against a small practice bot.</p>
+<p id="sec-end-503269">Industry observers note that try it at theoria.up.railway.app. I'd love to hear what you'd build on top of an opening graph.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="olivia-culpo-and-christian-mccaffrey-have-more-than-one-christmas-402343.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Olivia Culpo and Christian McCaffrey Have More Than One Christmas Tree – And Each One Is a Showstopper</a></li><li><a href="chess-reinvents-itself-but-at-what-cost-501860.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Chess reinvents itself — but at what cost?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/rajvardhan19/chess-openings-arent-a-tree-drawing-3865-openings-as-one-graph-227a" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-antigravity-pro-hits-a-146-hour-lockout-after-dec-1-plus-18-v-503268.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #503268. Why Antigravity Pro Hits a 146-Hour Lockout After Dec 1</a></div>
+        <div><a href="industry-news-same-token-different-payout-measuring-usdt-network--503270.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #503270. Industry News: Same token, different payout: measuring  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="olivia-culpo-and-christian-mccaffrey-have-more-than-one-christmas-402343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #402343. Olivia Culpo and Christian McCaffrey Have More Than One Christmas Tree – And Each One Is a Showstopper
+        </a>
+        
+        <a href="breaking-more-tools-wont-fix-sales-performance-one-connected-syst-503841.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #503841. Breaking: More Tools Won’t Fix Sales Performance. One Connected System Will.
+        </a>
+        
+        <a href="breaking-renowned-mongolian-diplomat-gombojavyn-zandanshatar-dedi-503829.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #503829. Breaking: Renowned Mongolian Diplomat Gombojavyn Zandanshatar Dedicates Diwali Stamp - The Power of One Award to Altantuya Shaariibuu's Memory and Renewed Fight for Justice
+        </a>
+        
+        <a href="deutsche-bank-loses-foreclosure-case-over-one-missing-phone-numbe-503651.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #503651. Deutsche Bank loses foreclosure case over one missing phone number
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li style="margin-bottom:5px;"><a href="make-your-agents-experts-with-databricks-marketplace-skills-301526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301526. Make your agents experts with Databricks Marketplace skills</a></li><li style="margin-bottom:5px;"><a href="tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301530. Tech Report: Aurasell runs millisecond AI sales agents with Lakehouse//RT</a></li><li style="margin-bottom:5px;"><a href="securing-coding-agents-with-openshell-and-databricks-lakewatch-301533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301533. Securing Coding Agents with OpenShell and Databricks Lakewatch</a></li><li style="margin-bottom:5px;"><a href="databricks-wins-five-2026-aws-partner-of-the-year-awards-301538.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301538. Databricks wins five 2026 AWS Partner of the Year awards</a></li><li style="margin-bottom:5px;"><a href="data-modeling-best-practices-for-an-agentic-cdp-part-1-the-data-f-301551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301551. Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation</a></li><li style="margin-bottom:5px;"><a href="reaching-for-the-right-tool-a-practitioners-guide-to-ad-tech-data-501589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #501589. Reaching for the right tool: A practitioner&#x27;s guide to ad-tech data collaboration</a></li><li style="margin-bottom:5px;"><a href="beyond-the-semantic-model-composable-metrics-for-ai-agents-403952.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403952. Beyond the semantic model: composable metrics for AI agents</a></li><li style="margin-bottom:5px;"><a href="build-end-to-end-ml-workflows-with-genie-code-501593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #501593. Build end-to-end ML workflows with Genie Code</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

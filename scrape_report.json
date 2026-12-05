@@ -1,14 +1,14 @@
 {
-  "lastBuild": "2026-12-04T14:55:53.617443",
-  "totalNewArticles": 2565,
-  "totalDuplicates": 11612,
-  "totalDatabaseArticles": 21776,
+  "lastBuild": "2026-12-05T01:34:16.988914",
+  "totalNewArticles": 2244,
+  "totalDuplicates": 12132,
+  "totalDatabaseArticles": 24020,
   "databaseShards": {
     "database_1.sqlite": "44.05 MB",
     "database_2.sqlite": "51.33 MB",
     "database_3.sqlite": "52.91 MB",
     "database_4.sqlite": "42.78 MB",
-    "database_5.sqlite": "15.62 MB"
+    "database_5.sqlite": "34.68 MB"
   },
   "status": "Success"
 }
