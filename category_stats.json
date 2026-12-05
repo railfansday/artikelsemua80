@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-05T01:34:00.970374",
+  "generated_at": "2026-12-05T15:59:38.949055",
   "total_articles": 10000,
   "by_category": {
-    "General": 7832,
-    "AI & Tech": 947,
-    "Business & Policy": 614,
-    "EV & Auto": 163,
-    "Hardware & Chips": 167,
-    "Gadgets": 277
+    "General": 7801,
+    "AI & Tech": 930,
+    "Gadgets": 291,
+    "Hardware & Chips": 165,
+    "Business & Policy": 646,
+    "EV & Auto": 167
   },
   "top_sources": {
-    "Co": 833,
-    "Com": 201,
-    "Fool": 180,
-    "Insurancebusinessmag": 177,
-    "Forbes": 163,
-    "Moneycrashers": 146,
-    "Mashable": 146,
+    "Co": 814,
+    "Com": 204,
+    "Fool": 195,
+    "Moneycrashers": 157,
+    "Insurancebusinessmag": 152,
     "Bnnbloomberg": 143,
     "Prnewswire": 141,
-    "Cbc": 127,
-    "Gamesradar": 125,
-    "Cbssports": 108,
-    "CNBC": 108,
-    "Tomsguide": 98,
-    "Sky": 97
+    "Cbc": 134,
+    "Mashable": 133,
+    "Forbes": 121,
+    "Sky": 117,
+    "CNBC": 114,
+    "Gamesradar": 114,
+    "Cbssports": 106,
+    "Tomsguide": 104
   }
 }
