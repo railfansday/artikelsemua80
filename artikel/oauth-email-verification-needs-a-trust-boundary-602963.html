@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth Email Verification Needs a Trust Boundary</title>
+    <meta name="description" content="Recent findings suggest that OAuth makes sign-in easier, but it does not automatically make email verification trustworthy. A typical flow has an authoriza">
+    <meta name="keywords" content="oauth, email, verification, needs, trust, boundary">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html">
+    <meta property="og:title" content="OAuth Email Verification Needs a Trust Boundary">
+    <meta property="og:description" content="Recent findings suggest that OAuth makes sign-in easier, but it does not automatically make email verification trustworthy. A typical flow has an authoriza">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5an650rwurf0n13wiui5.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OAuth Email Verification Needs a Trust Boundary", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5an650rwurf0n13wiui5.png"], "datePublished": "2026-12-06T20:23:23", "dateModified": "2026-12-06T20:26:44.050755", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "OAuth Email Verification Needs a Trust Boundary", "item": "https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding OAuth Email Verification Needs a Trust Boundary?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that OAuth makes sign-in easier, but it does not automatically make email verification trustworthy. A typical flow has an authorization request, a callback, a new account, and a verification message. If those steps are only loosely connected, an attacker or a flaky test can m"}}, {"@type": "Question", "name": "What are the key details about OAuth Email Verification Needs a Trust Boundary?", "acceptedAnswer": {"@type": "Answer", "text": "The useful question is not “did a code arrive?” It is “which exact transaction requested this code, and what is allowed to consume it?” That small shift gives email verification a clear trust boundary."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T20:23:23">
+    <meta property="article:modified_time" content="2026-12-06T20:26:44.050755">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>OAuth Email Verification Needs a Trust Boundary</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 4 min read (784 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=OAuth Email Verification Needs a Trust Boundary%20https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=OAuth Email Verification Needs a Trust Boundary&url=https://railfansday.github.io/artikelsemua80/artikel/oauth-email-verification-needs-a-trust-boundary-602963.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that OAuth makes sign-in easier, but it does not automatically make email verification trustworthy.</li><li style='margin-bottom:6px;'>The useful question is not “did a code arrive?” It is “which exact transaction requested this code, and what is allowed to consume it?” That small shift gives email verification a clear trust boundary.</li><li style='margin-bottom:6px;'>According to recent reports, consider a sign-up flow that starts with OAuth and then sends an email code.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-602963"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-602963"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-602963"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="OAuth Email Verification Needs a Trust Boundary" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5an650rwurf0n13wiui5.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-602963">Recent findings suggest that OAuth makes sign-in easier, but it does not automatically make email verification trustworthy. A typical flow has an authorization request, a callback, a new account, and a verification message. If those steps are only loosely connected, an attacker or a flaky test can make the system believe that the wrong person proved control of an address.</p>
+<p>The useful question is not “did a code arrive?” It is “which exact transaction requested this code, and what is allowed to consume it?” That small shift gives email verification a clear trust boundary.</p>
+<p>According to recent reports, consider a sign-up flow that starts with OAuth and then sends an email code. The application may store the code by email address, poll a mailbox, and accept any matching value. This looks simple, but several identities are mixed together:.</p>
+<p>If the code is indexed only by email, another tab or an older request may consume it. If the callback is not bound to the browser transaction, a valid response can be attached to the wrong session. It doesnt require a dramatic exploit; a retry, shared browser, or delayed message may be enough to produce a false success.</p>
+<p>I treat these values as one transaction rather than five unrelated fields:.</p>
+<p>Recent findings suggest that the record can be smaller in production, of course. The important part is that each field has a relationship to the same attempt.</p>
+<p>In a recent development, before choosing storage or polling logic, write down what can go wrong. For this flow, I normally consider four cases:.</p>
+<p>This is also where a safer evidence for recovery emails approach helps: record the event and outcome, not secrets or complete message bodies.</p>
+<p>Recent findings suggest that at the OAuth start, create a short-lived server-side transaction and put an unpredictable reference in the signed or protected session. The OAuth state value should be unique to that request. On callback, verify state, the issuer, the client, the exact redirect URI, and the provider subject before creating an email verification transaction.</p>
+<p>When the code is generated, store a hash and an expiry rather than the raw code. A verification attempt should check all of these conditions together:.</p>
+<p id="sec-mid-602963">Make consume atomic. Two requests arriving together should not both pass the final check. Rate-limit attempts by transaction and session, and return a deliberately boring error to the client. Detailed reasons belong in protected logs, with correlation IDs instead of email addresses where possible.</p>
+<p>It has been revealed that for recovery and MFA fallback, ownership also needs to be explicit. A short one owner for email MFA fallbacks rule prevents two recovery paths from silently disagreeing about which address is trusted.</p>
+<p>Test fixtures should model the same boundaries as production. A disposable mailbox can be useful for an isolated test, but it should never become a bypass around OAuth validation. If a team needs to generate disposable email for a test, create a unique address or mailbox lease per run, associate it with a run ID, and destroy or expire the fixture after the test.</p>
+<p>According to recent reports, the same rule applies when testing a consumer-facing path such as temp mail for facebook: test authorization behavior and account isolation, not only whether an inbox eventually receives a message. A temporary email address may be suitable for a controlled fixture, but do not use it for real accounts, sensitive recovery, or production data.</p>
+<p>A good test records these events:.</p>
+<p>If you see a label like temp mailid in a fixture or ticket, make the naming more precise before it spreads into code. Small naming ambiguity can become a surprisingly large debugging cost. Also, keep logs redacted; a test report doesnt need a full email body to explain a failure.</p>
+<p>Use this checklist during a code review:.</p>
+<p>Can an email code prove OAuth identity? It can prove control of an address for that transaction. It should not replace validation of the OAuth provider response or the provider subject.</p>
+<p>Should the email address be the transaction key? No. An address can be reused, delayed, or shared in a test. Use an unpredictable transaction ID and bind the address as one attribute.</p>
+<p>According to recent reports, do automated tests need the same checks? Yes. Tests may use controlled fixtures, but skipping session binding in test code hides the failures that matter most in production.</p>
+<p id="sec-end-602963">Sources indicate that email verification is a small protocol with several identities moving through it. Give those identities one explicit, expiring transaction, consume the code atomically, and keep test fixtures inside the same trust model. The result is less mystery during failures and a much smaller chance that a valid code proves the wrong thing.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ai-needs-42-trillion-in-latest-revenue-which-industries-could-cre-204021.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AI needs $4.2 trillion in latest revenue. Which industries could create it?</a></li><li><a href="hollywood-needs-to-stop-trying-to-make-santa-claus-an-action-hero-602580.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Hollywood Needs To Stop Trying To Make Santa Claus An Action Hero</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sophiax99/oauth-email-verification-needs-a-trust-boundary-kei" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="israele-eisenkot-annuncia-la-formazione-di-un-governo-di-emergenz-603092.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #603092. Israele: Eisenkot annuncia la formazione di un governo </a></div>
+        <div><a href="how-to-charge-local-delivery-by-distance-from-your-store-on-a-wix-602965.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #602965. How to Charge Local Delivery by Distance From Your Stor &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="lafayette-square-supporting-the-greenwood-trusts-efforts-to-redev-603323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #603323. Lafayette Square Supporting the Greenwood Trust's Efforts to Redevelop 11 Acre Parcel in Tulsa's Historic Greenwood District
+        </a>
+        
+        <a href="tech-report-ecb-and-european-payments-council-sign-mou-to-reuse-q-603277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #603277. Tech Report: ECB and European Payments Council Sign MoU to Reuse QR Code and Payee Verification Standards for Digital Euro
+        </a>
+        
+        <a href="west-fraser-timber-operating-leverage-in-place-but-needs-recovery-602941.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #602941. West Fraser Timber: Operating Leverage In Place, But Needs Recovery
+        </a>
+        
+        <a href="breaking-the-5-mobility-moves-every-runner-needs-to-stay-strong-t-602940.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #602940. Breaking: The 5 Mobility Moves Every Runner Needs to Stay Strong Through Long Runs
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li style="margin-bottom:5px;"><a href="make-your-agents-experts-with-databricks-marketplace-skills-301526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301526. Make your agents experts with Databricks Marketplace skills</a></li><li style="margin-bottom:5px;"><a href="tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301530. Tech Report: Aurasell runs millisecond AI sales agents with Lakehouse//RT</a></li><li style="margin-bottom:5px;"><a href="securing-coding-agents-with-openshell-and-databricks-lakewatch-301533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301533. Securing Coding Agents with OpenShell and Databricks Lakewatch</a></li><li style="margin-bottom:5px;"><a href="databricks-wins-five-2026-aws-partner-of-the-year-awards-301538.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301538. Databricks wins five 2026 AWS Partner of the Year awards</a></li><li style="margin-bottom:5px;"><a href="data-modeling-best-practices-for-an-agentic-cdp-part-1-the-data-f-301551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301551. Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation</a></li><li style="margin-bottom:5px;"><a href="reaching-for-the-right-tool-a-practitioners-guide-to-ad-tech-data-501589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #501589. Reaching for the right tool: A practitioner&#x27;s guide to ad-tech data collaboration</a></li><li style="margin-bottom:5px;"><a href="beyond-the-semantic-model-composable-metrics-for-ai-agents-403952.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403952. Beyond the semantic model: composable metrics for AI agents</a></li><li style="margin-bottom:5px;"><a href="build-end-to-end-ml-workflows-with-genie-code-501593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #501593. Build end-to-end ML workflows with Genie Code</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
