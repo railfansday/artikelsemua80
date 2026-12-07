@@ -4,7 +4,7 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sun, 06 Dec 2026 20:54:42 -0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:01:08 -0000</lastBuildDate>
     
             <item>
                 <title>How we ship terabyte LLM models 50x faster</title>
@@ -23,6 +23,12 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html</guid>
                 <description>Sources indicate that every sales organization wants AI agents that find the right buyers, write the right message, and flag deals that are about to slip. Few have the data foundation those agents need. Aurasell was built around that gap. By building on the Databricks Data + AI P...</description>
+            </item>
+            <item>
+                <title>Tech Report: FDA Issues Final Guidance on Prescription Drug Apps and Software</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-fda-issues-final-guidance-on-prescription-drug-apps-a-604259.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-fda-issues-final-guidance-on-prescription-drug-apps-a-604259.html</guid>
+                <description>It has been revealed that the U.S. Food and Drug Administration today released final guidance establishing a clear framework for how drug companies can develop, distribute, and label apps used alongside their prescription medicines. The guidance ends longstanding uncertainty by p...</description>
             </item>
             <item>
                 <title>Beyond the semantic model: composable metrics for AI agents</title>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/count-the-tickets-that-come-back-before-you-scale-your-ai-service-203930.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/count-the-tickets-that-come-back-before-you-scale-your-ai-service-203930.html</guid>
                 <description>Suppose an employee asks the AI service desk for access to a finance application on Monday. The assistant sends the right form and marks the request resolved. On Thursday, the employee opens a second ticket because the application still refuses the login. A technician finds an ap...</description>
-            </item>
-            <item>
-                <title>When AI pricing moves to credits, billing becomes a control system</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/when-ai-pricing-moves-to-credits-billing-becomes-a-control-system-203904.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/when-ai-pricing-moves-to-credits-billing-becomes-a-control-system-203904.html</guid>
-                <description>According to recent reports, spending control is moving upstream of the invoice: decisions increasingly sit inside the workflow rather than only after it. Cloud infrastructure set the precedent with consumption billing. AI is carrying that meter into per-seat software, where the ...</description>
             </item>
 </channel>
 </rss>
