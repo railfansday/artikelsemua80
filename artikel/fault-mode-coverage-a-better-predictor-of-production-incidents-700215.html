@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fault-mode coverage: a better predictor of production incidents</title>
+    <meta name="description" content="Industry observers note that two years into my time as Senior Staff Engineer leading mobile quality and tooling infrastructure at Varo Bank, I watched a re">
+    <meta name="keywords" content="fault, mode, coverage, better, predictor, production">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html">
+    <meta property="og:title" content="Fault-mode coverage: a better predictor of production incidents">
+    <meta property="og:description" content="Industry observers note that two years into my time as Senior Staff Engineer leading mobile quality and tooling infrastructure at Varo Bank, I watched a re">
+    <meta property="og:image" content="https://media.thenextweb.com/2026/12/hand-holding-smartphone-lines-of-code-unsplash.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Fault-mode coverage: a better predictor of production incidents", "image": ["https://media.thenextweb.com/2026/12/hand-holding-smartphone-lines-of-code-unsplash.jpg"], "datePublished": "2026-12-07T22:42:23+00:00", "dateModified": "2026-12-08T01:48:20.001324", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Fault-mode coverage: a better predictor of production incidents", "item": "https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Fault-mode coverage: a better predictor of production incidents?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that two years into my time as Senior Staff Engineer leading mobile quality and tooling infrastructure at Varo Bank, I watched a release pass every gate we had. The Android suite was green, line coverage sat above 85%, and our engineering dashboard looked exactly the way it w"}}, {"@type": "Question", "name": "What are the key details about Fault-mode coverage: a better predictor of production incidents?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that four days after that build shipped, we were pulled into an incident call over a state-restoration failure on Android that broke an active banking flow. Nothing on our dashboard had flagged it, because it wasn’t measuring the thing that actually broke."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T22:42:23+00:00">
+    <meta property="article:modified_time" content="2026-12-08T01:48:20.001324">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Fault-mode coverage: a better predictor of production incidents</h1>
+        <div class="meta-line">🌐 Source: <strong>Thenextweb</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 8 min read (1523 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Fault-mode coverage: a better predictor of production incidents%20https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Fault-mode coverage: a better predictor of production incidents&url=https://railfansday.github.io/artikelsemua80/artikel/fault-mode-coverage-a-better-predictor-of-production-incidents-700215.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that two years into my time as Senior Staff Engineer leading mobile quality and tooling infrastructure at Varo Bank, I watched a release pass every gate we had.</li><li style='margin-bottom:6px;'>Sources indicate that four days after that build shipped, we were pulled into an incident call over a state-restoration failure on Android that broke an active banking flow.</li><li style='margin-bottom:6px;'>In a recent development, that gap is not unique to Varo Bank.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-700215"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-700215"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-700215"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Fault-mode coverage: a better predictor of production incidents" loading="lazy" src="https://media.thenextweb.com/2026/12/hand-holding-smartphone-lines-of-code-unsplash.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-700215">Industry observers note that two years into my time as Senior Staff Engineer leading mobile quality and tooling infrastructure at Varo Bank, I watched a release pass every gate we had. The Android suite was green, line coverage sat above 85%, and our engineering dashboard looked exactly the way it was supposed to look.</p>
+<p>Sources indicate that four days after that build shipped, we were pulled into an incident call over a state-restoration failure on Android that broke an active banking flow. Nothing on our dashboard had flagged it, because it wasn’t measuring the thing that actually broke.</p>
+<p>In a recent development, that gap is not unique to Varo Bank. Having architected mobile developer tooling and reliability frameworks across Google, Varo Bank, and PayPal (spanning Android, iOS, and web), I’ve seen the same pattern everywhere. A high coverage score, by itself, says almost nothing about what will happen once code reaches real users.</p>
+<p>What matters is the mathematical relationship between scenario-specific fault coverage and the production incident rate it actually produces, tracked platform by platform over time.</p>
+<p>In a recent development, DORA’s 2024 State of DevOps report gives the incident side of that relationship a name: change failure rate (CFR), the share of production deployments causing an incident, rollback, or hotfix [1]. While DORA’s 2025 report shifted from four performance clusters to seven team profiles [2], the 2024 cluster analysis remains the clearest baseline of the reliability gap.</p>
+<p>Industry observers note that teams in the Elite cluster held CFR at 5%, while low performers sat at 40% [1]. (DORA 2024 also recorded an intriguing anomaly: High-cluster teams saw a 20% CFR versus 10% for Medium [1]. In my experience, this pattern happens when teams accelerate deployment cadence faster than their validation gates evolve.).</p>
+<p>Closing that gap has little to do with how many tests a team runs, and everything to do with whether release gates target the failure modes specific to each platform.</p>
+<p>In a recent development, treating line coverage as a target is how teams end up with a green dashboard and a broken release. Google’s engineering guidance notes that coverage guarantees a line was executed, not that its state transitions were validated [3].</p>
+<p>In a 2021 peer-reviewed study, Reine De Reanzi and Thangaiah found that while automation ROI averaged 43% (at 44% average coverage), ROI collapsed whenever script and post-deployment failure rates rose [4]. As Garousi and Felderer detail in IEEE Software, test suites require dedicated verification and quality assessment of the test code itself.</p>
+<p>It has been revealed that otherwise, suites accumulate test smells, redundancy, and high maintenance costs. They also lack the fault-detection effectiveness needed to guard the system under test [5].</p>
+<p>Using mutation analysis, Inozemtseva and Holmes showed at ICSE that once suite size is controlled for, line coverage is only weakly correlated with fault detection [6]. Yet even mutation testing, which injects synthetic syntax faults like flipped operators into source code, cannot solve platform reliability. Mobile and web incidents rarely stem from a local logic typo.</p>
+<p>They stem from environmental and lifecycle state transitions that syntax mutants never simulate, and that differ across platforms:.</p>
+<p>Android (Lifecycle &amp; Process-Death State Transitions): Incidents cluster around OS-initiated process recreation, background memory reclamation, and Bundle state restoration.</p>
+<p>iOS (OS Point-Release &amp; Entitlement Drift): Rapid OS adoption concentrates failures around UIKit/SwiftUI behavioral shifts, background task expiration, and keychain/entitlement transitions.</p>
+<p>Web (Asynchronous Contract &amp; Runtime State Drift): Failures cluster at the boundary between client state management and asynchronous backend API contracts rather than DOM rendering.</p>
+<p>In a recent development, rather than relying on traditional risk-based testing, with its subjective manual risk matrices, or on mutation testing, I designed and built an automated Fault-Slippage &amp; Risk-Weighted Coverage Telemetry Pipeline at Varo Bank. It wired PagerDuty and Jira post-mortem metadata directly into our CI build-graph tooling. Alongside this pipeline, I authored a 14-category cross-platform failure taxonomy.</p>
+<p>I also built custom CI fault-injection harnesses (an adb process-kill and state-restoration runner for Android, background-expiration hooks for iOS, and a stateful API contract-drift injector for web).</p>
+<p>While two of the pipeline’s signals adapt established DORA and SRE concepts, capturing platform-specific failure modes required tracking four core release-gating metrics:.</p>
+<p>Industry observers note that fault-Mode Coverage Density (FMCD): Maps runtime execution traces under fault injection against my 14-category failure taxonomy. It measures the exact density of assertions verifying high-risk state transitions rather than flat source lines.</p>
+<p>Escaped Defect Slippage Ratio (EDSR): The ratio of Sev-1/Sev-2 production incidents in a failure category to the pre-release CI catch rate for that same category.</p>
+<p>Signal-to-Noise Stability Index: Automatically quarantines any check exceeding 1.5% flakiness over a 50-run sliding window, discounting it from effective coverage.</p>
+<p>In a recent development, incident-Weighted Priority Score (IWPS): An automated quarterly ranking formula, IWPS = Incident Frequency × Customer Impact Weight × (1 − FMCD). It ingests post-mortem tags and coverage maps to programmatically generate the next quarter’s tooling backlog.</p>
+<p id="sec-mid-700215">Across our six-month baseline window (Q4 2023 to Q1 2024), the pipeline analyzed 114 production deployments across Android, iOS, and web: 26 Android releases (22 scheduled weekly train builds, accounting for four Q4 Thanksgiving and December holiday freeze weeks, plus four out-of-band hotfix releases), 26 iOS releases (23 scheduled weekly train builds plus three out-of-band hotfix releases), and 62 web deployments.</p>
+<p>Sources indicate that during that baseline, 21 failed deployments triggered 42 post-deployment Sev-1/Sev-2 incidents. That is an average of 2.0 distinct incident tickets per bad release as cascading failures hit downstream banking flows. The pipeline surfaced a stark asymmetry: 68% of mobile incidents originated from just three taxonomy categories (Android process recreation, mid-transaction network handoff, and token-refresh races) which averaged 16.8% FMCD.</p>
+<p>Yet the modules housing that code reported 86% line coverage.</p>
+<p>It has been revealed that in Q2 to Q3 2024, eliminating out-of-band hotfix releases and moving four feature trains to biweekly summer sprints brought mobile to 22 scheduled releases per platform, alongside 84 web deployments. Enforcing an 80% FMCD pre-release gate via my fault-injection harnesses across those 128 production deployments produced verified gains across all three surfaces:.</p>
+<p>Table 1: Varo Bank telemetry pipeline results across 242 total production deployments (Q4 2023 to Q3 2024), showing exact failed-deployment fractions (failed/total).</p>
+<p>Crucially, these reliability gains did not come from shipping less. Total deployments rose from 114 to 128, and web deployment volume increased 35% (from 62 to 84 deploys) while CFR dropped 73%. On mobile, the single post-pipeline failure on each platform was contained immediately via server-side feature-flag rollback rather than requiring an emergency app-store hotfix binary.</p>
+<p>Because mobile app store review cadences preclude multiple daily deployments, a mobile team cannot claim DORA’s composite Elite cluster on deployment frequency. But driving aggregate CFR from 18.4% (21/114) down to 4.7% (6/128) brought our release reliability directly in line with the 5% Elite CFR benchmark [1] while adding less than three minutes to CI runtime.</p>
+<p>It has been revealed that the architecture’s impact extended beyond Varo Bank. When I joined PayPal in February 2025 to architect cross-platform mobile developer tooling, I adapted the FMCD taxonomy and fault-injection gating into our internal validation infrastructure. It now governs release readiness across 50+ Android and iOS modules (1,100+ automated checks).</p>
+<p>Sources indicate that in practice, closing the reliability gap means building telemetry infrastructure that continuously links production failure modes back to your pre-release gates. Had our dashboard measured Fault-Mode Coverage Density on Android Bundle restoration instead of celebrating line coverage above 85%, that release gate would have caught the regression in under three minutes, long before it reached a customer’s phone.</p>
+<p>Ameya Chhatre is a Senior Software Engineer at PayPal, where he architects cross-platform Android and iOS developer tooling and automated validation infrastructure across 50+ mobile modules.</p>
+<p>In a recent development, previously, he served as Senior Staff Engineer at Varo Bank (2020 to 2025), leading company-wide mobile quality and reliability architecture for the first all-digital nationally chartered U.S. bank, and engineered quality infrastructure for Google’s Nest and Home ecosystems.</p>
+<p>An IEEE CEEE and ISASF peer reviewer, ICI3T session chair, and speaker at ICCTRDA and ICAIN, he specializes in deterministic mobile tooling and software delivery telemetry.</p>
+<p>Industry observers note that 1. DORA, Accelerate State of DevOps Report 2024, Google Cloud (2024). https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf.</p>
+<p>2. DORA, State of AI-assisted Software Development Report 2025, Google Cloud (2025). https://dora.dev/dora-report-2025/.</p>
+<p>Sources indicate that 3. Arguelles, C., Ivanković, M., &amp; Bender, A. (2020). Code Coverage Best Practices. Google Testing Blog. https://testing.googleblog.com/2020/08/code-coverage-best-practices.html.</p>
+<p>4. Reine De Reanzi, S., &amp; Ranjit Jeba Thangaiah, P. (2021). A survey on software test automation return on investment. International Journal of Engineering Business Management, 13. https://doi.org/10.1177/18479790211062044.</p>
+<p>5. Garousi, V., &amp; Felderer, M. (2016). Developing, verifying, and maintaining high-quality automated test scripts. IEEE Software, 33(3), 68-75. https://doi.org/10.1109/MS.2016.30.</p>
+<p>6. Inozemtseva, L., &amp; Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. Proceedings of the 36th International Conference on Software Engineering (ICSE), 435-445. https://doi.org/10.1145/2568225.2568271.</p>
+<p>Get the most key tech news in your inbox each week.</p>
+<p>Thanks! Check your inbox to confirm your subscription.</p>
+<p>By subscribing you agree to our Privacy Statement.</p>
+<p id="sec-end-700215">It has been revealed that contributed article. Not produced by the TNW newsroom and does not reflect the editorial stance of TNW.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-meghan-mccain-apologizes-for-comments-about-savanna-601629.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Meghan McCain Apologizes For Comments About Savannah Guthrie’s Thanksgiving Parade Coverage, Promises To “Do Better”</a></li><li><a href="when-five-ai-agents-make-one-mistake-which-ones-at-fault-203997.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">When five AI agents make one mistake, which one’s at fault?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://thenextweb.com/news/fault-mode-coverage-production-incidents-line-coverage" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-vinicius-jr-has-already-delivered-arsenal-transfer--604883.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #604883. Industry News: Vinicius Jr has already delivered Arsena</a></div>
+        <div><a href="lionsgate-board-very-focused-on-shareholder-value-states-vice-cha-700264.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #700264. Lionsgate Board “Very Focused On Shareholder Value” Sta &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-meghan-mccain-apologizes-for-comments-about-savanna-601629.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #601629. Latest Update: Meghan McCain Apologizes For Comments About Savannah Guthrie’s Thanksgiving Parade Coverage, Promises To “Do Better”
+        </a>
+        
+        <a href="industry-news-two-versions-of-the-agentic-web-and-how-to-build-th-702288.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702288. Industry News: Two Versions Of The Agentic Web And How To Build The Better One
+        </a>
+        
+        <a href="industry-news-using-ai-to-draft-a-better-contract-702287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702287. Industry News: Using AI To Draft A Better Contract
+        </a>
+        
+        <a href="what-if-saving-the-planet-didnt-require-humanity-to-behave-better-702275.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702275. What If Saving The Planet Didn’t Require Humanity To Behave Better?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li style="margin-bottom:5px;"><a href="make-your-agents-experts-with-databricks-marketplace-skills-301526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301526. Make your agents experts with Databricks Marketplace skills</a></li><li style="margin-bottom:5px;"><a href="tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301530. Tech Report: Aurasell runs millisecond AI sales agents with Lakehouse//RT</a></li><li style="margin-bottom:5px;"><a href="securing-coding-agents-with-openshell-and-databricks-lakewatch-301533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301533. Securing Coding Agents with OpenShell and Databricks Lakewatch</a></li><li style="margin-bottom:5px;"><a href="databricks-wins-five-2026-aws-partner-of-the-year-awards-301538.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301538. Databricks wins five 2026 AWS Partner of the Year awards</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

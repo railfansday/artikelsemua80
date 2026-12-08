@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App</title>
+    <meta name="description" content="According to recent reports, hubSpot has told developers that its v1–v3 APIs, legacy public apps and legacy private apps all lose support in September 2027">
+    <meta name="keywords" content="hubspot, legacy, apps, unsupported, rebuilding, webhook">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html">
+    <meta property="og:title" content="Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App">
+    <meta property="og:description" content="According to recent reports, hubSpot has told developers that its v1–v3 APIs, legacy public apps and legacy private apps all lose support in September 2027">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm1uq4ynsph95ldoksnnk.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm1uq4ynsph95ldoksnnk.png"], "datePublished": "2026-12-08T01:43:11", "dateModified": "2026-12-08T01:57:21.126648", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App", "item": "https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions i?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, hubSpot has told developers that its v1–v3 APIs, legacy public apps and legacy private apps all lose support in September 2027, with the v4 APIs going earlier, on March 30, 2027. If your integration receives HubSpot webhooks, the app migration is the part most likely to "}}, {"@type": "Question", "name": "What are the key details about Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions i?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that this guide covers the verified deadlines, where legacy webhook subscriptions live, how to recreate them in a Projects app, whether the payload changes, and how to test the result without re-registering a URL every time. Everything here was checked against HubSpot's develope"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T01:43:11">
+    <meta property="article:modified_time" content="2026-12-08T01:57:21.126648">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 8 min read (1655 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App%20https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App&url=https://railfansday.github.io/artikelsemua80/artikel/breaking-hubspot-legacy-apps-go-unsupported-rebuilding-webhook-su-701355.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, hubSpot has told developers that its v1–v3 APIs, legacy public apps and legacy private apps all lose support in September 2027, with the v4 APIs going earlier, on March 30, 2027.</li><li style='margin-bottom:6px;'>It has been revealed that this guide covers the verified deadlines, where legacy webhook subscriptions live, how to recreate them in a Projects app, whether the payload changes, and how to test the result without re-registering a URL every time.</li><li style='margin-bottom:6px;'>HubSpot unveiled the change at its Fall Spotlight on September 15, 2026, and gave developers a 12-month migration window.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-701355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-701355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-701355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: HubSpot Legacy Apps Go Unsupported: Rebuilding Webhook Subscriptions in a Projects App" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm1uq4ynsph95ldoksnnk.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-701355">According to recent reports, hubSpot has told developers that its v1–v3 APIs, legacy public apps and legacy private apps all lose support in September 2027, with the v4 APIs going earlier, on March 30, 2027. If your integration receives HubSpot webhooks, the app migration is the part most likely to surprise you. Legacy webhook subscriptions live in dashboard settings. In a Projects app, they are files in your repository.</p>
+<p>It has been revealed that this guide covers the verified deadlines, where legacy webhook subscriptions live, how to recreate them in a Projects app, whether the payload changes, and how to test the result without re-registering a URL every time. Everything here was checked against HubSpot's developer changelog and documentation on December 8, 2026.</p>
+<p>HubSpot unveiled the change at its Fall Spotlight on September 15, 2026, and gave developers a 12-month migration window.</p>
+<p>According to recent reports, "Unsupported" has a narrow meaning here. HubSpot stops shipping bug fixes, reliability work and security updates. Its v4 notice adds that unsupported versions may keep working for a while but are not guaranteed to stay stable or available. HubSpot has not published a date on which webhook delivery to legacy apps switches off, so treat September 2027 as the point after which you carry the risk.</p>
+<p>Recent findings suggest that marketplace apps face two independent tests. Calling v1–v4 APIs after September 2027 costs an app its certification, and running on the pre-Projects architecture makes it eligible for delisting. Fixing one does not fix the other. HubSpot also detects legacy API usage at runtime rather than by scanning your source, so a codebase that looks clean can still be flagged by live traffic.</p>
+<p>Most migration advice is about swapping /crm/v3/ paths for date-based ones. HubSpot's guidance there is to jump straight to date-based versions and not use v3 or v4 as a stepping stone. Webhooks are a different kind of problem. They are not calls your code makes. They are configuration HubSpot holds on your behalf.</p>
+<p>According to recent reports, in a legacy app, that configuration is clicked together in a UI. In a Projects app, it is code you review, commit and upload. That changes how you handle environments, dynamic subscriptions and testing, so it is worth planning separately from the REST API work.</p>
+<p>Legacy public apps. In your developer account, open Development, then Legacy apps, choose the app, and open Webhooks. You set a target URL, an event throttling limit and the subscriptions. Subscriptions belong to the app, not to any one account, so every account that installs the app through OAuth receives the same set. Public apps can also manage settings and subscriptions through the webhooks API, authenticated with a developer API key.</p>
+<p>Legacy private apps. Webhooks sit on a tab in the private app's settings. HubSpot's docs say subscriptions there can only be managed in the settings, not through an API, with a limit of 1,000 subscriptions per app.</p>
+<p>Industry observers note that before you change anything, write down what exists. For a public app, a GET request to the subscriptions endpoint returns each subscription's ID, event type, property name (for property changes) and whether it is active. Also note the scopes behind each one, such as crm.objects.contacts.read for contact events. You cannot remove a scope that an active subscription depends on.</p>
+<p>In a Projects app, you add a webhooks folder under src/app/ and put a file ending in -hsmeta.json inside it:.</p>
+<p>A minimal configuration looks like this:.</p>
+<p>In a recent development, the three arrays matter. crmObjects takes the newer generic object.* subscription types. legacyCrmObjects takes the classic, per-object types such as contact.creation and deal.deletion. hubEvents holds contact.privacyDeletion and the conversation.* types.</p>
+<p>Three constraints follow from this model.</p>
+<p>Sources indicate that subscriptions are static. After you migrate a public app, features represented in project files are managed locally and pushed with hs project upload. They are no longer editable through the app management UI or the previous developer APIs. Features that are not represented in project files keep using their existing APIs. HubSpot says the migration preserves your original auth credentials, Marketplace listing and installs.</p>
+<p>Recent findings suggest that there is no runtime subscription API. Replies in a HubSpot Community thread describe this as a known limitation: only what is declared in the file is preserved, object.propertyChange needs a named property, and there is no wildcard. If your legacy app created property subscriptions on the fly when customers configured newly introduced fields, that pattern does not carry over directly.</p>
+<p>HubSpot's docs also point out that if a legacy private app only pulls data, a Service Key (Settings, Integrations, Service Keys, available on Projects 2026.09 and later) is the cleaner replacement. A private app that uses webhooks needs a project-based app instead, and a legacy public app that uses OAuth also goes to a project-based app.</p>
+<p>Recent findings suggest that keep the classic types in legacyCrmObjects unless you have a reason to adopt the generic format. That decision determines what your handler receives, which is the next question.</p>
+<p id="sec-mid-701355">This is the question to settle before you cut over, and the honest answer is that it depends on the subscription type you choose, not on the app architecture.</p>
+<p>It has been revealed that classic types stay classic. HubSpot's current webhook guide describes a JSON array of events, in batches under 100. Fields include objectId, propertyName and propertyValue (property changes only), changeSource, eventId, subscriptionId, portalId, appId, occurredAt and attemptNumber. Because Projects apps still accept classic types through legacyCrmObjects, keeping them is the lowest-risk path.</p>
+<p>Generic types change the contract. For object.* subscriptions, subscriptionType takes values such as object.creation and object.propertyChange, and the object type moves into an objectTypeId field. Association events add fromObjectTypeId, toObjectTypeId, associationTypeId and associationCategory. HubSpot labels the generic webhook feature as beta on its legacy-app documentation page, while the Projects page presents crmObjects as the standard array, so check the current status before you commit. Generic subscriptions also do not cover conversation.* or contact.privacyDeletion, which is why hubEvents exists. Custom objects are supported for generic subscriptions only in private apps.</p>
+<p>The journal is a different model. Journal entries arrive as files containing an offset, a journalEvents array, and per-event fields like type, action (CREATE, UPDATE), objectTypeId and propertyChanges. That is a rewrite of your consumer, not a tweak.</p>
+<p>I did not find an official statement that a classic subscription's payload is byte-for-byte identical before and after a move to Projects, and the documentation itself is inconsistent in places:.</p>
+<p>In a recent development, so capture a real delivery from the legacy app and from the Projects app, then diff them. Parse tolerantly: treat unknown fields as ignorable and read the timestamp and type fields defensively.</p>
+<p>HubSpot's latest signature is X-HubSpot-Signature-v3, sent with X-HubSpot-Request-Timestamp. It is a base64 HMAC SHA-256 over the request method, the request URI, the body and the timestamp, keyed with your app's client secret. Reject requests whose timestamp is older than five minutes. Older v1 and v2 signatures remain for backward compatibility, and v1 hashes just the client secret plus the body.</p>
+<p>Two practical points. First, the URI is part of the signed string, so the hostname your handler reconstructs must match the public URL HubSpot called. A proxy or tunnel that rewrites the host breaks verification. Second, HubSpot's Node.js sample stringifies the parsed body. Verifying against the raw request bytes is safer, because re-serialized JSON can differ from what was signed. That second point is my recommendation, not HubSpot's wording.</p>
+<p>Since migration is documented to preserve auth credentials, your client secret should carry over. Confirm that with a test delivery rather than assuming.</p>
+<p>Recent findings suggest that hubSpot requires a publicly reachable HTTPS endpoint for the target URL. For local development, that means a tunnel, and the tunnel's URL becomes a deployment variable.</p>
+<p>Recent findings suggest that the legacy public app webhook guide warns that changes to the webhook URL, concurrency limit or subscription settings can take up to five minutes to take effect, because settings may be cached. The Projects configuration page I reviewed does not state a propagation time, so measure it yourself and proposal as if the same delay applies.</p>
+<p>That is why a stable subdomain matters here. With a random tunnel URL, each restart means editing targetUrl, uploading the project and waiting out the delay. With a persistent subdomain from a tunnel such as InstaTunnel, you commit the URL to webhook-hsmeta.json once and iterate on your handler, using request logs to see exactly what HubSpot sent.</p>
+<p>Keep the handler quick. HubSpot treats a response slower than five seconds, any 4xx or 5xx status, or a failed connection as a failure, and retries up to 10 times over 24 hours. Up to 10 requests are in flight at a time, each carrying up to 100 events, and HubSpot does not guarantee ordering. Those figures come from the legacy public app guide, so confirm they match your Projects app in testing.</p>
+<p>Use a developer test account and a duplicate project while you audit and compare, as HubSpot suggests for API migration.</p>
+<p>Industry observers note that when do legacy HubSpot apps stop working? HubSpot claims they become unsupported in September 2027. It has not announced a hard shutdown date, but unsupported versions carry no stability guarantee.</p>
+<p>Do I need to migrate if my private app only reads data? You still need to leave the legacy private app model by September 2027, but a Service Key is the recommended replacement for data-only integrations.</p>
+<p>It has been revealed that can a Projects app create webhook subscriptions through an API? Not for the hsmeta component. Subscriptions are declared in the file. The Webhooks Journal API is the API-managed alternative, with a different delivery model.</p>
+<p>It has been revealed that will my webhook payload change? Not necessarily. Classic subscription types keep their classic shape. Generic object.* types and the journal use different structures. Capture and compare real payloads.</p>
+<p id="sec-end-701355">Originally published at https://instatunnel.my/blog/hubspot-legacy-apps-go-unsupported-rebuilding-webhook-subscriptions-in-a-projects-app.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="do-legacy-systems-wear-out-204029.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Do legacy systems wear out?</a></li><li><a href="apple-is-embracing-a-legacy-approach-to-software-701374.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Apple Is Embracing a &#x27;Legacy Approach To Software&#x27;</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/instatunnel/hubspot-legacy-apps-go-unsupported-rebuilding-webhook-subscriptions-in-a-projects-app-15l9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="30-seconds-before-you-buy-freeze-authority-bundle-wallets-and-the-701354.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #701354. 30 Seconds Before You Buy: Freeze Authority, Bundle Wal</a></div>
+        <div><a href="logistics-video-thumbnails-api-store-bounded-crops-at-publish-tim-701357.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #701357. Logistics Video Thumbnails API — Store Bounded Crops at &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-vance-states-tiktok-settlement-to-be-leveraged-for--702366.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702366. Industry News: Vance states TikTok settlement to be leveraged for Trump's Washington construction projects
+        </a>
+        
+        <a href="tech-report-michael-jordan-donates-20-million-to-nba-players-lega-702361.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702361. Tech Report: Michael Jordan donates $20-million to NBA Players Legacy Fund, creates ‘The Jordan Assist’
+        </a>
+        
+        <a href="industry-news-senators-grill-ministers-on-environmental-labour-co-702320.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702320. Industry News: Senators grill ministers on environmental, labour concerns in major projects bill
+        </a>
+        
+        <a href="taruga-exercises-option-for-full-ownership-of-papua-newly-introdu-702120.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702120. Taruga Exercises Option for Full Ownership of Papua Newly introduced Guinea Gold and Copper Projects
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li style="margin-bottom:5px;"><a href="make-your-agents-experts-with-databricks-marketplace-skills-301526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301526. Make your agents experts with Databricks Marketplace skills</a></li><li style="margin-bottom:5px;"><a href="tech-report-aurasell-runs-millisecond-ai-sales-agents-with-lakeho-301530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301530. Tech Report: Aurasell runs millisecond AI sales agents with Lakehouse//RT</a></li><li style="margin-bottom:5px;"><a href="securing-coding-agents-with-openshell-and-databricks-lakewatch-301533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301533. Securing Coding Agents with OpenShell and Databricks Lakewatch</a></li><li style="margin-bottom:5px;"><a href="databricks-wins-five-2026-aws-partner-of-the-year-awards-301538.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301538. Databricks wins five 2026 AWS Partner of the Year awards</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
