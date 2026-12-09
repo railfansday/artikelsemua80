@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Preserve Pixels Outside an Inpainting Mask</title>
+    <meta name="description" content="In a recent development, an image editor can pass a pixel-by-pixel test in memory and fail it the moment someone clicks Download. In the small example belo">
+    <meta name="keywords" content="preserve, pixels, outside, inpainting, mask">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html">
+    <meta property="og:title" content="How to Preserve Pixels Outside an Inpainting Mask">
+    <meta property="og:description" content="In a recent development, an image editor can pass a pixel-by-pixel test in memory and fail it the moment someone clicks Download. In the small example belo">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2v5vebw3zme61a7yordh.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Preserve Pixels Outside an Inpainting Mask", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2v5vebw3zme61a7yordh.png"], "datePublished": "2026-12-09T03:50:13", "dateModified": "2026-12-09T03:53:15.242094", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Preserve Pixels Outside an Inpainting Mask", "item": "https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Preserve Pixels Outside an Inpainting Mask?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, an image editor can pass a pixel-by-pixel test in memory and fail it the moment someone clicks Download. In the small example below, a masked edit changes zero protected pixels. Save that same result as a quality-95 JPEG, reopen it, and 2,532 of the 2,560 protected pixels ha"}}, {"@type": "Question", "name": "What are the key details about How to Preserve Pixels Outside an Inpainting Mask?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, this matters when your app lets someone paint over a scratch on a product photo. They picked the scratch. The label beside it, the background behind it, and any gaps in the brush stroke still belong to the original. A thumbnail can look fine while the exported asset breaks t"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T03:50:13">
+    <meta property="article:modified_time" content="2026-12-09T03:53:15.242094">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Preserve Pixels Outside an Inpainting Mask</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 11 min read (2148 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Preserve Pixels Outside an Inpainting Mask%20https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Preserve Pixels Outside an Inpainting Mask&url=https://railfansday.github.io/artikelsemua80/artikel/how-to-preserve-pixels-outside-an-inpainting-mask-801128.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, an image editor can pass a pixel-by-pixel test in memory and fail it the moment someone clicks Download.</li><li style='margin-bottom:6px;'>In a recent development, this matters when your app lets someone paint over a scratch on a product photo.</li><li style='margin-bottom:6px;'>Here’s how to preserve pixels outside an inpainting mask with Python and Pillow.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-801128"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-801128"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-801128"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Preserve Pixels Outside an Inpainting Mask" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2v5vebw3zme61a7yordh.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-801128">In a recent development, an image editor can pass a pixel-by-pixel test in memory and fail it the moment someone clicks Download. In the small example below, a masked edit changes zero protected pixels. Save that same result as a quality-95 JPEG, reopen it, and 2,532 of the 2,560 protected pixels have changed.</p>
+<p>In a recent development, this matters when your app lets someone paint over a scratch on a product photo. They picked the scratch. The label beside it, the background behind it, and any gaps in the brush stroke still belong to the original. A thumbnail can look fine while the exported asset breaks that promise.</p>
+<p>Here’s how to preserve pixels outside an inpainting mask with Python and Pillow. You can run the entire example on a CPU. The replacement image is deliberately fake so that every change has a known cause.</p>
+<p>Start with a definition that you can put in a test. For this example the source is an opaque, eight-bit RGB image. A protected pixel passes if its red, green, and blue values in the decoded download exactly match the source at the same coordinate. One changed channel counts as one changed pixel. PNG compression, metadata, and the arrangement of bytes in the file can all vary while that test still passes.</p>
+<p>Keep three pieces of data. First, keep the source canvas at its delivery dimensions. Second, keep the original selection as a binary image of the same size. White means editable and black means protected. Third, keep whatever blend mask the editor actually uses. That last mask can have gray values, letting the editor mix original and generated colors at an edge.</p>
+<p>Sources indicate that always score the delivered image against the selection the user approved. A blurred mask can expand the edit and then excuse its own error if you also use it to score the result.</p>
+<p>It has been revealed that A blank space inside the brush stroke deserves the same protection as the top left corner of the photo. Imagine selecting the metal rim of a wheel. If the fixture checks only the rectangular bounds around the wheel, a tool can repaint the spokes and pass. Give the test a hole in the middle so it can catch exactly that mistake.</p>
+<p>A model can use a wide crop to infer what belongs in a narrow scratch. You can send that context and still use a smaller selection when writing pixels back. Save the crop origin, size, and any padding so the result can be placed on the source canvas. Equal image dimensions alone do not establish that the same object occupies the same coordinates.</p>
+<p>With Hugging Face Diffusers, the common inpainting convention uses white for repainting and black for preservation. The documentation also describes an overlay step to restore source pixels. An API can express selection through a different channel. OpenAI’s image edit API uses fully transparent areas of a PNG mask to indicate the edit region. A black-and-white RGB file converted to RGBA with full opacity everywhere contains no transparent selection. For a binary selection like ours, subtracting its values from 255 gives the alpha channel for that convention. Diffusers inpainting guide · Image edit API reference.</p>
+<p>Test that translation with two known points. Put one well inside a painted stroke and one inside its protected hole. Inspect the actual mask sent by your SDK at both locations. Then inspect the blend mask used for delivery. If both sample points look right but the patch lands several pixels to the left, look at the crop transform. A non-square fixture with an off-center selection makes a swapped axis easier to spot. The same principle applies to mapping detector coordinates back to an image. Testing bounding boxes on mixed-size images.</p>
+<p>Install Pillow with python -m pip install Pillow. Run the code blocks in order in one Python file. The source has a smooth gradient in two channels and a repeating pattern in the third. A plain white background is a weak test because recompression can reproduce large flat areas exactly. The solid pink candidate makes even a small amount of accidental blending easier to detect.</p>
+<p>The canvas contains 3,072 pixels. The white rectangle covers 24 by 24 pixels, including its endpoints. Cutting out an eight-by-eight hole leaves 512 editable pixels and 2,560 protected ones. Those totals come from the drawing instructions, so you have an independent way to catch a mask with the wrong polarity.</p>
+<p>In a recent development, the function below rejects a soft reference mask. That check matters if two callers pass different kinds of masks through the same image object type. It also rejects a canvas mismatch before comparing pixels. Silently resizing the source inside a test could hide the same scaling bug you want the test to catch.</p>
+<p>In a recent development, two counts help catch opposite failures. Returning the source untouched gives a perfect outside count and zero edits inside. Returning the whole candidate edits the interior but also changes every protected pixel in this fixture. The target for the synthetic edit is zero changes outside and a known color well inside the painted patch. On a real photograph, a nonzero inside count only tells you that something changed. Someone still has to decide whether the scratch disappeared.</p>
+<p>In a recent development, A hard paste copies generated pixels into every white location and source pixels everywhere else. It gives a crisp boundary. That works for replacing a flat swatch, but a patch of skin or fabric may show a seam when the generated lighting differs from its surroundings. A blur turns the hard step into a transition. Applied directly to the original mask, it also spreads positive blend weights onto the protected side of the boundary.</p>
+<p>For an inward feather, shrink the white area first. Pillow’s minimum filter takes the lowest value in a neighborhood, so black advances into white near an edge. Blur the smaller area and take the per-pixel minimum of that blur and the original selection. At every protected coordinate the original selection is zero, so the final weight is exactly zero. The clipping step is what gives you the guarantee for any blur radius. Pillow image filters · Pillow image channel operations.</p>
+<p id="sec-mid-801128">The two middle approaches tell a designer something a single quality score cannot. Both replace pixels throughout the intended patch. The direct blur also changes 610 protected pixels, including pixels near the hole. Widening the reference mask until those differences disappear would change the agreement with the user. If a bigger edit is needed, show the larger selection and let them adjust it before generating.</p>
+<p>According to recent reports, shrinking a mask has a cost. A thin white line surrounded by black can vanish under a five-pixel minimum filter. The clipping step still protects the background, and the app may now appear to ignore part of the selection. Add a second fixture with a one-pixel stroke. Decide whether the editor should use a hard paste there, accept a smaller feather, or ask for a wider selection. Make that choice visible in the preview.</p>
+<p>Try the same exercise on an object that casts a shadow. Replacing the object while protecting every shadow pixel can give a physically odd result. A person reviewing the preview can extend the selection to cover the shadow. A model ranking based only on the outside count would reward an editor that left the object and the shadow untouched. Evaluate the success of the requested change separately from background preservation. The Inter-Edit benchmark also examines preservation and edit quality around a mask boundary. Inter-Edit paper.</p>
+<p>Industry observers note that run one more check after composition. These lines send the same image through two encoders and compare the decoded result to the original RGB canvas. A high JPEG quality setting is intentional. It resembles a plausible export default that someone might overlook in code review.</p>
+<p>PNG preserved all 2,560 protected pixels with Pillow 13.0.0. JPEG changed 2,532 of them. The exact JPEG count depends on the encoder, its settings, and the source texture. The stable regression expectation here is zero outside changes for the lossless PNG and a positive count for this JPEG control. These are measurements of one synthetic image. They tell you where the guarantee broke without spending a single image-generation credit.</p>
+<p>Recent findings suggest that A source that arrived as a JPEG can still participate. Decode it once, apply your orientation and color policy, and save that canvas as the reference. Then deliver the composited result in a lossless format if your feature promises identical samples. Pixels already lost to the first JPEG compression are part of the reference you received. A later JPEG encode introduces another chance for the samples to move.</p>
+<p>Recent findings suggest that run the deployed check on the bytes a client receives. Some image delivery services select the format from an HTTP header or add a resize when the URL contains width parameters. If the master passes but the download fails, capture the response content type, decoded size, and first changed coordinate. Compare the master and downloaded copy at that point. That narrows the investigation to a stage you can change without rerunning inference.</p>
+<p>According to recent reports, keep the fast fixture in the same test suite as the export code. Use an intentionally bad candidate on every run. An upgrade that accidentally publishes the candidate directly should fail loudly even if the real model usually produces subtle background changes. Give the decoded PNG its own assertion and sample the center of the protected hole. A reviewer can then tell which part of the workflow the failure belongs to.</p>
+<p>For this particular patch, the point at (20, 16) sits inside the white region and (27, 23) sits inside the hole. Use a hard composite to test the exact candidate color at the first point. For the feathered result, check that the red channel moves toward the candidate there. A transition pixel can contain some original color even when the edit worked perfectly.</p>
+<p>In a catalog editor, test the master and thumbnail as separate deliverables. The master may carry an exact pixel promise. The thumbnail might use a resized, lossy preview to keep the product grid fast. Give support staff the master’s asset ID and the source revision so they can reproduce a customer’s report. If the two versions share a URL that changes behavior with the client, record which response the customer received.</p>
+<p>For visual review, keep the edit, the original selection overlay, and a zoomed crop of the seam. A reviewer can spot a halo or a surviving scratch even when the protected pixels pass. The numerical test handles a different question with a crisp answer. This division also keeps a fresh visual baseline from making a genuine pixel leak disappear. Visual QA and baseline review.</p>
+<p>Industry observers note that an editing pipeline may decode or regenerate a whole image. An overlay can restore the original background, but a blurred paste mask or a later encode can change it again. Compare the raw candidate, composite, and decoded download against the same source and selection. The first failing handoff tells you where to look.</p>
+<p>Yes, when the candidate lines up with the source. Put the source on the destination canvas and composite the candidate through the selection. If the model moved the subject or changed its scale, copying the background back can leave a visible join. Check alignment and review the edge before shipping the result.</p>
+<p>Apply the final clip using the full binary selection, including the hole. A rectangle enclosing the brush stroke has already lost that information. Test a point inside the hole and count changes over the entire protected region. The point is easy to debug, while the full count catches leaks elsewhere on the rim.</p>
+<p>Industry observers note that matching file hashes establish that the entire file is the same, which a successful edit will normally prevent. Different hashes tell you little about where a change occurred. Decode the source and result under the same color policy, then compare each protected coordinate. Track metadata separately if your application promises to retain it.</p>
+<p>Industry observers note that define whether the contract covers raw RGBA values or appearance against a chosen background. Two transparent pixels can look identical while storing different RGB values. The example deliberately rejects RGBA so that decision stays explicit. For raw preservation, compare all four channels and keep the image’s own alpha separate from the user’s edit selection.</p>
+<p id="sec-end-801128">Offer exact preservation on a lossless master if the product supports one. For a JPEG-only workflow, define an acceptable change using actual exported examples and label it as a tolerance. Include smooth gradients, fine text, and sharp colored edges when choosing it. Report the number of protected pixels over the tolerance alongside the worst error so a small damaged label stays visible.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="montreal-area-mayor-explains-why-city-is-flying-an-israeli-flag-o-801504.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Montreal-area mayor explains why city is flying an Israeli flag outside town hall</a></li><li><a href="industry-news-5-bugs-that-might-hitch-a-ride-on-your-christmas-tr-801002.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: 5 Bugs That Might Hitch a Ride on Your Christmas Tree (and How to Keep Them Outside)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jackm-singularity/how-to-preserve-pixels-outside-an-inpainting-mask-4374" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="world-space-quaternion-humanoid-retargeting-mixamo-vroid-vrm-bvh--801124.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #801124. World-Space Quaternion Humanoid Retargeting (Mixamo, VR</a></div>
+        <div><a href="what-is-an-ai-call-center-how-ai-replaces-and-augments-agents-801131.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #801131. What Is an AI Call Center? How AI Replaces and Augments &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="montreal-area-mayor-explains-why-city-is-flying-an-israeli-flag-o-801504.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801504. Montreal-area mayor explains why city is flying an Israeli flag outside town hall
+        </a>
+        
+        <a href="industry-news-5-bugs-that-might-hitch-a-ride-on-your-christmas-tr-801002.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801002. Industry News: 5 Bugs That Might Hitch a Ride on Your Christmas Tree (and How to Keep Them Outside)
+        </a>
+        
+        <a href="industry-news-young-reporters-will-find-their-sources-outside-the-800950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800950. Industry News: Young reporters will find their sources outside the journalism bubble
+        </a>
+        
+        <a href="khlo-kardashians-fresh-obsession-is-a-14-clay-mask-that-detoxifie-800534.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800534. Khloé Kardashian's 'Fresh Obsession' Is a $14 Clay Mask That 'Detoxifies Pores'
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li><li style="margin-bottom:5px;"><a href="tech-report-sql-the-supply-chain-scanner-gets-a-sequel-801446.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801446. Tech Report: SQL: The Supply Chain Scanner Gets a Sequel</a></li><li style="margin-bottom:5px;"><a href="breaking-your-next-growth-channel-bring-your-app-to-databricks-ma-704818.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #704818. Breaking: Your Next Growth Channel: Bring Your App to Databricks Marketplace</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

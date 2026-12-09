@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct</title>
+    <meta name="description" content="Comment utiliser Cohere Transcribe 2, la réponse courte : récupérez une clé d'essai gratuite depuis le tableau de bord Cohere et envoyez un fichier audio e">
+    <meta name="keywords" content="tech, comment, utiliser, cohere, transcribe, pour">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html">
+    <meta property="og:title" content="Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct">
+    <meta property="og:description" content="Comment utiliser Cohere Transcribe 2, la réponse courte : récupérez une clé d'essai gratuite depuis le tableau de bord Cohere et envoyez un fichier audio e">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-49.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-49.png"], "datePublished": "2026-12-09T03:50:50", "dateModified": "2026-12-09T03:53:13.953632", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct", "item": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direc?", "acceptedAnswer": {"@type": "Answer", "text": "Comment utiliser Cohere Transcribe 2, la réponse courte : récupérez une clé d'essai gratuite depuis le tableau de bord Cohere et envoyez un fichier audio en POST vers https://api.cohere.com/v2/audio/transcriptions avec model=cohere-transcribe-2.0, ou téléchargez les poids ouverts depuis Hugging Face"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direc?", "acceptedAnswer": {"@type": "Answer", "text": "Cohere a publié Transcribe 2 et Transcribe 2 Nano le 7 décembre 2026, sous licence Apache 2.0, et Simon Willison avait une application web de transcription en direct fonctionnant dessus le jour même. Ce guide couvre l'API, une installation locale, et la boucle qui donne à un modèle hors ligne l'impr"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T03:50:50">
+    <meta property="article:modified_time" content="2026-12-09T03:53:13.953632">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 6 min read (1204 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct%20https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct&url=https://railfansday.github.io/artikelsemua80/artikel/tech-report-comment-utiliser-cohere-transcribe-2-pour-la-transcri-801119.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Comment utiliser Cohere Transcribe 2, la réponse courte : récupérez une clé d'essai gratuite depuis le tableau de bord Cohere et envoyez un fichier audio en POST vers https://api.cohere.com/v2/audio/transcriptions avec model=cohere-transcribe-2.0, ou téléchargez les poids ouverts depuis Hugging Face et exécutez-les avec Transformers.</li><li style='margin-bottom:6px;'>Cohere a publié Transcribe 2 et Transcribe 2 Nano le 7 décembre 2026, sous licence Apache 2.0, et Simon Willison avait une application web de transcription en direct fonctionnant dessus le jour même.</li><li style='margin-bottom:6px;'>Recent findings suggest that cohere Transcribe 2 est une famille de modèles de reconnaissance vocale à poids ouverts de Cohere : un modèle de 2 milliards de paramètres (cohere-transcribe-2.0) et un Nano de 450 millions de paramètres (cohere-transcribe-2.0-nano).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-801119"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-801119"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-801119"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Comment utiliser Cohere Transcribe 2 pour la transcription en direct" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-49.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-801119">Comment utiliser Cohere Transcribe 2, la réponse courte : récupérez une clé d'essai gratuite depuis le tableau de bord Cohere et envoyez un fichier audio en POST vers https://api.cohere.com/v2/audio/transcriptions avec model=cohere-transcribe-2.0, ou téléchargez les poids ouverts depuis Hugging Face et exécutez-les avec Transformers. Pour la transcription en direct, retranscrivez un tampon de micro qui s'allonge à chaque pause du locuteur, avec une limite de 20 secondes par ligne.</p>
+<p>Cohere a publié Transcribe 2 et Transcribe 2 Nano le 7 décembre 2026, sous licence Apache 2.0, et Simon Willison avait une application web de transcription en direct fonctionnant dessus le jour même. Ce guide couvre l'API, une installation locale, et la boucle qui donne à un modèle hors ligne l'impression d'être en direct.</p>
+<p>Recent findings suggest that cohere Transcribe 2 est une famille de modèles de reconnaissance vocale à poids ouverts de Cohere : un modèle de 2 milliards de paramètres (cohere-transcribe-2.0) et un Nano de 450 millions de paramètres (cohere-transcribe-2.0-nano). Tous deux transcrivent 14 langues, renvoient des horodatages au niveau du mot, détectent la langue parlée par eux-mêmes et peuvent supprimer les mots de remplissage grâce à un mode de transcription propre.</p>
+<p>Industry observers note that les 14 langues sont l'anglais, le français, l'allemand, l'italien, l'espagnol, le portugais, le grec, le néerlandais, le polonais, le mandarin, le japonais, le coréen, le vietnamien et l'arabe, selon la documentation de Cohere Transcribe. Sur la moyenne anglaise de l'Open ASR Leaderboard de Hugging Face, Transcribe 2 affiche le taux d'erreur par mot le plus bas de tous les modèles à poids ouverts dans le graphique de Cohere.</p>
+<p>Deux limites méritent attention : pas de diarisation des locuteurs et pas de liste de vocabulaire personnalisé.</p>
+<p>Appelez l'API hébergée, exécutez-le en Python sur votre machine, ou servez-le avec vLLM. Choisissez selon l'endroit où se trouve votre audio et la quantité dont vous disposez.</p>
+<p>Cohere liste aussi les modèles sur OpenRouter à 0,000025 $ par seconde d'audio pour Transcribe 2 (environ 0,09 $ par heure d'audio) et 0,00000833 $ par seconde pour Nano (environ 0,03 $ par heure).</p>
+<p>L'API est le moyen le plus rapide d'entendre ce que le modèle fait avec votre propre audio.</p>
+<p>Voici la requête issue de l'article de lancement de Cohere, avec les horodatages par mot activés :.</p>
+<p>En Python, le SDK officiel expose le même appel sous la forme co.audio.transcriptions.create(model=..., language=..., file=...).</p>
+<p>Industry observers note that pour les enregistrements de plus de 25 Mo, convertissez d'abord en FLAC ou MP3, ou découpez l'audio et envoyez les segments un par un. Si vous utilisez déjà Cohere pour du texte, notre guide de l'API Cohere couvre les clés et la configuration du SDK plus en détail.</p>
+<p>L'inférence locale garde l'audio sur votre machine et ne coûte rien par minute. Vous avez besoin de Python 3.11 ou plus récent et de la branche main de Transformers, puisque le code du modèle y atterrit avant la prochaine version :.</p>
+<p>Chargez ensuite le modèle depuis la fiche modèle Hugging Face :.</p>
+<p>language=None détecte la langue, et l'audio de plus de 35 secondes est découpé aux endroits silencieux puis recollé automatiquement. Sur un ordinateur portable, commencez par Nano.</p>
+<p>Quand vous dépassez un seul processus, Cohere publie une version vLLM (cohere-transcribe-2.0-vllm) qui sert un point de terminaison /v1/audio/transcriptions compatible OpenAI. Sur un seul H100, Cohere a mesuré 4 310x le temps réel pour Transcribe 2 et 8 120x pour Nano.</p>
+<p id="sec-mid-801119">Transcribe 2 n'a pas de streaming natif : selon la fiche modèle, il transcrit de l'audio hors ligne. Il est toutefois assez rapide pour relire un court extrait encore et encore.</p>
+<p>L'application de Simon Willison conserve un tampon qui commence au début de la ligne en cours. À chaque courte pause, il envoie tout le tampon au modèle et remplace la ligne affichée. À 20 secondes, il valide la ligne et repart de zéro. Chaque passage voit plus de contexte, donc les premières suppositions se corrigent : dans sa démo, « ocean » devient « oceanography ».</p>
+<p>Voici une esquisse minimale en terminal de cette boucle avec Nano et le paquet sounddevice. Considérez le seuil de silence comme une valeur de départ à ajuster pour votre microphone :.</p>
+<p>Pour une version navigateur, le code de Simon est open source à l'adresse simonw/cohere-transcribe-ui, et une version quantisée de Nano exécute désormais la transcription en direct entièrement dans le navigateur avec WebAssembly. Si vous avez besoin de nombreuses sessions en direct simultanées, l'approche vLLM prend en charge le streaming segmenté par VAD via WebSockets, selon la fiche modèle.</p>
+<p>La documentation de la semaine de lancement change vite, et une clé d'essai vous donne 1 000 appels par mois. Demandez à votre agent de code de garder un scénario dans Apidog CLI qui confirme que la documentation liste toujours les modèles et les limites sur lesquels vous avez construit, et que votre requête atteint bien Cohere, sans dépenser un seul appel.</p>
+<p>Installez le CLI et la compétence Apidog pour votre agent (Claude Code, Codex ou OpenCode) :.</p>
+<p>Donnez ensuite à votre agent une seule consigne :.</p>
+<p>L'agent lit le schéma de charge utile, valide son fichier d'étapes, écrit le scénario et l'exécute :.</p>
+<p>Voici cette exécution dans notre bac à sable le 9 décembre : trois requêtes, 7 assertions réussies sur 7. Les deux vérifications de la documentation ont trouvé ce qu'elles cherchaient, et Cohere a rejeté la requête sans clé avec un 401 avant qu'elle ne touche le moindre quota.</p>
+<p>Ajoutez votre clé et une quatrième étape qui télécharge un échantillon et asserte un text non vide, et la même exécution devient votre test de fumée authentifié. Notre guide Apidog CLI dans Claude Code couvre la configuration de l'agent, et l'article sur le pipeline CI/CD place l'exécution dans GitHub Actions.</p>
+<p>It has been revealed that quand votre équipe a plusieurs de ces vérifications par agent et des fonctionnalités de transcription en cours, Sharkly vous permet de distribuer chacune comme une tâche à un agent de code s'exécutant sur vos propres ordinateurs, de les exécuter en parallèle et de revoir ce qu'ils livrent avant la fusion. C'est gratuit pour commencer.</p>
+<p>Sources indicate that cohere Transcribe 2 est-il gratuit ? Les poids sont gratuits sous Apache 2.0, donc l'utilisation locale ne coûte que votre matériel. La clé d'essai de l'API est gratuite avec 20 requêtes par minute et 1 000 par mois.</p>
+<p>In a recent development, cohere Transcribe 2 prend-il en charge le streaming en temps réel ? Pas nativement. Vous obtenez du texte en direct en retranscrivant un tampon croissant à chaque pause, comme montré ci-dessus, ou via le streaming WebSocket segmenté par VAD de vLLM.</p>
+<p>Faut-il utiliser Transcribe 2 ou Transcribe 2 Nano ? Utilisez le modèle 2B pour les réunions, les appels et l'audio bruité ou avec accent. Utilisez Nano pour les ordinateurs portables, les téléphones, les sous-titres en direct et les travaux à haut volume.</p>
+<p>In a recent development, cohere Transcribe 2 peut-il distinguer les locuteurs ? Non. Il ne fait pas de diarisation des locuteurs, associez-le donc à une étape de diarisation séparée si vous avez besoin d'étiquettes de locuteurs.</p>
+<p id="sec-end-801119">Puis-je l'essayer sans écrire de code ? Oui. Le Hugging Face Space gratuit de Cohere vous permet de téléverser de l'audio et de comparer les deux modèles.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-cohere-updates-its-open-source-transcription-model-la-604442.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Cohere updates its open source transcription model, launches a nano version</a></li><li><a href="tech-report-the-cycles-jordan-downey-to-direct-99-nights-in-the-f-703148.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: ‘The Cycle’s Jordan Downey To Direct ‘99 Nights In The Forest’ For 20th Century Studios</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/antoine_laurentt/comment-utiliser-cohere-transcribe-2-pour-la-transcription-en-direct-4973" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="hng-dn-s-dng-cohere-transcribe-2-chuyn-ging-ni-thnh-vn-bn-trc-tuy-801118.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #801118. Hướng dẫn sử dụng Cohere Transcribe 2 để chuyển giọng n</a></div>
+        <div><a href="breaking-como-usar-o-cohere-transcribe-2-para-transcrio-em-tempo--801123.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #801123. Breaking: Como Usar o Cohere Transcribe 2 para Transcri &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-cohere-updates-its-open-source-transcription-model-la-604442.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #604442. Tech Report: Cohere updates its open source transcription model, launches a nano version
+        </a>
+        
+        <a href="breaking-como-usar-o-cohere-transcribe-2-para-transcrio-em-tempo--801123.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801123. Breaking: Como Usar o Cohere Transcribe 2 para Transcrição em Tempo Real
+        </a>
+        
+        <a href="hng-dn-s-dng-cohere-transcribe-2-chuyn-ging-ni-thnh-vn-bn-trc-tuy-801118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801118. Hướng dẫn sử dụng Cohere Transcribe 2 để chuyển giọng nói thành văn bản trực tuyến
+        </a>
+        
+        <a href="industry-news-so-verwenden-sie-cohere-transcribe-2-fr-live-transk-801113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801113. Industry News: So verwenden Sie Cohere Transcribe 2 für Live-Transkription
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li><li style="margin-bottom:5px;"><a href="tech-report-sql-the-supply-chain-scanner-gets-a-sequel-801446.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801446. Tech Report: SQL: The Supply Chain Scanner Gets a Sequel</a></li><li style="margin-bottom:5px;"><a href="breaking-your-next-growth-channel-bring-your-app-to-databricks-ma-704818.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #704818. Breaking: Your Next Growth Channel: Bring Your App to Databricks Marketplace</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

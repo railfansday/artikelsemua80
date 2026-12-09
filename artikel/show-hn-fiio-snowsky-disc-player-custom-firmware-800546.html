@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show HN: FiiO Snowsky Disc player custom firmware</title>
+    <meta name="description" content="Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life. discfw replaces all of the user space on th">
+    <meta name="keywords" content="show, fiio, snowsky, disc, player, custom">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html">
+    <meta property="og:title" content="Show HN: FiiO Snowsky Disc player custom firmware">
+    <meta property="og:description" content="Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life. discfw replaces all of the user space on th">
+    <meta property="og:image" content="https://opengraph.githubassets.com/8e9ef2c1fdab23dc304e1a4b5722f7753eca25b92603ae587fdc574b4436a421/olegantonyan/discfw">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Show HN: FiiO Snowsky Disc player custom firmware", "image": ["https://opengraph.githubassets.com/8e9ef2c1fdab23dc304e1a4b5722f7753eca25b92603ae587fdc574b4436a421/olegantonyan/discfw"], "datePublished": "2026-12-05T20:37:56", "dateModified": "2026-12-09T03:43:59.854518", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Show HN: FiiO Snowsky Disc player custom firmware", "item": "https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Show HN: FiiO Snowsky Disc player custom firmware?", "acceptedAnswer": {"@type": "Answer", "text": "Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life."}}, {"@type": "Question", "name": "What are the key details about Show HN: FiiO Snowsky Disc player custom firmware?", "acceptedAnswer": {"@type": "Answer", "text": "discfw replaces all of the user space on the player. It runs on the stock boot loader and the stock Linux 4.4 kernel from FiiO, and it does not change them. Buildroot builds discfw from the source code."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T20:37:56">
+    <meta property="article:modified_time" content="2026-12-09T03:43:59.854518">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Show HN: FiiO Snowsky Disc player custom firmware</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 3 min read (565 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Show HN: FiiO Snowsky Disc player custom firmware%20https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Show HN: FiiO Snowsky Disc player custom firmware&url=https://railfansday.github.io/artikelsemua80/artikel/show-hn-fiio-snowsky-disc-player-custom-firmware-800546.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life.</li><li style='margin-bottom:6px;'>discfw replaces all of the user space on the player.</li><li style='margin-bottom:6px;'>This command downloads the newest stable image and writes it to the player:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-800546"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-800546"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-800546"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Show HN: FiiO Snowsky Disc player custom firmware" loading="lazy" src="https://opengraph.githubassets.com/8e9ef2c1fdab23dc304e1a4b5722f7753eca25b92603ae587fdc574b4436a421/olegantonyan/discfw" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-800546">Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life.</p>
+<p>discfw replaces all of the user space on the player. It runs on the stock boot loader and the stock Linux 4.4 kernel from FiiO, and it does not change them. Buildroot builds discfw from the source code.</p>
+<p>You can also use a terminal. This command downloads the newest stable image and writes it to the player:.</p>
+<p>The command waits for the player in mask-ROM mode. Do steps 5–8. To write an image file, use discfw-flasher install discfw-VERSION.squashfs.</p>
+<p>Industry observers note that nightly builds have the newest changes from master. Refer to Nightly builds.</p>
+<p>For the UI, the buttons, the settings, Wi-Fi, Bluetooth and the modes, refer to docs/USAGE.md.</p>
+<p>Recent findings suggest that the player must run discfw in Player mode. You do not have to use mask-ROM mode.</p>
+<p>According to recent reports, you can also use a terminal. This command downloads the newest stable image and sends it to the player:.</p>
+<p>To use an image file, use discfw-flasher update discfw-VERSION.squashfs. The player starts the upcoming image 1 time. Then it writes only the blocks that changed.</p>
+<p>Sources indicate that the flasher downloads FiiO's V2.57 update file (105 MB, from fiio-firmware.fiio.net). It decrypts the file and checks it by SHA-256. Then it writes FiiO's original root file system. Your stock settings stay. The discfw folder /usr/data/discfw also stays, and the stock firmware ignores it.</p>
+<p id="sec-mid-800546">discfw replaces only the root file system (mtd2). The boot loader and the kernel stay FiiO's.</p>
+<p>For more information, refer to docs/DEVELOPMENT.md.</p>
+<p>According to recent reports, discfw is built from source code. These parts from FiiO are the exceptions:.</p>
+<p>Parts on the player that discfw never writes: the boot loader (mtd0), FiiO's Linux 4.4.94 kernel (mtd1) and the recovery system (mtd3, mtd4).</p>
+<p>Parts that discfw reads at boot from the recovery system (mtd4, FiiO firmware V2.57):.</p>
+<p>According to recent reports, the image does not contain these parts. discfw checks each file by SHA-256 before it loads it. The installers write discfw only to a player that has FiiO's V2.57 recovery system.</p>
+<p>According to recent reports, the kernel and the modules are GPL, but their source code is not available from FiiO at this time. The radio firmware is closed-source code from Broadcom.</p>
+<p>diskOS is a different open project for the same player. Without diskOS, discfw is not possible. Thanks to the diskOS authors for:.</p>
+<p>Sources indicate that the 2 projects keep FiiO's kernel and write only mtd2. Thus, you go back to the stock firmware in the same way from each of them. diskOS keeps as much of the stock system as possible, also FiiO's audio engine. discfw replaces all of the user space, also the audio engine. This gives control of latency and behavior, and features that the stock firmware cannot have.</p>
+<p>Sources indicate that the files of discfw are under the GNU General Public License v3.0 or later (LICENSE). Each patch in patches/ has the license of the project that it changes. Downloaded parts keep their own licenses. make br-legal-info lists them.</p>
+<p id="sec-end-800546">Recent findings suggest that bug reports and pull requests are welcome. Do a test of each change on a real player, and tell us how you did the test. scripts/host-test --container runs the unit, UI and crawl tests on a PC, the same as CI (DEVELOPMENT.md).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="brand-new-ps5-games-can-ship-on-disc-in-2028-800011.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Brand-new PS5 games can ship on disc in 2028</a></li><li><a href="a-mysterious-ps3-disc-error-is-killing-mint-condition-games-even--703394.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A Mysterious PS3 Disc Error is Killing Mint-Condition Games, Even Sealed Copies</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://github.com/olegantonyan/discfw" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-lionel-messi-made-man-utd-icon-patrice-evra-cry-in-his-c-600586.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #600586. Breaking: Lionel Messi Made Man Utd Icon Patrice Evra ‘</a></div>
+        <div><a href="sabrina-ibez-aus-el-salvador-zur-fei-prsidentin-gewhlt-601439.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #601439. Sabrina Ibáñez aus El Salvador zur FEI-Präsidentin gewä &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-diors-dublin-show-meant-to-ireland-800889.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800889. What Dior’s Dublin Show Meant to Ireland
+        </a>
+        
+        <a href="denver-broncos-show-customer-service-ai-should-resolve-problems-n-800736.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800736. Denver Broncos show customer service AI should resolve problems, not deflect them more efficiently
+        </a>
+        
+        <a href="amazons-fallout-reality-show-is-going-full-traitors-but-in-a-vaul-800547.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800547. Amazon's Fallout reality show is going full Traitors, but in a Vault
+        </a>
+        
+        <a href="harry-potter-tv-show-official-trailer-indicates-harrys-bond-with--800523.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #800523. ‘Harry Potter’ TV Show Official Trailer Indicates Harry’s Bond With Ron, Hermione
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li><li style="margin-bottom:5px;"><a href="tech-report-sql-the-supply-chain-scanner-gets-a-sequel-801446.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801446. Tech Report: SQL: The Supply Chain Scanner Gets a Sequel</a></li><li style="margin-bottom:5px;"><a href="breaking-your-next-growth-channel-bring-your-app-to-databricks-ma-704818.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #704818. Breaking: Your Next Growth Channel: Bring Your App to Databricks Marketplace</a></li><li style="margin-bottom:5px;"><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
