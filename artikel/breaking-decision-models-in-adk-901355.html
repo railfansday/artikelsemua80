@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Decision models in ADK</title>
+    <meta name="description" content="Sources indicate that the new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisi">
+    <meta name="keywords" content="decision, models">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html">
+    <meta property="og:title" content="Breaking: Decision models in ADK">
+    <meta property="og:description" content="Sources indicate that the new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisi">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Decision models in ADK", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg"], "datePublished": "2026-12-10T09:00:00", "dateModified": "2026-12-10T14:39:16.419132", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Decision models in ADK", "item": "https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Decision models in ADK?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls. In this post, we'll show you the model-agnostic API, two real-world code samples, and our benchmark results so that y"}}, {"@type": "Question", "name": "What are the key details about Breaking: Decision models in ADK?", "acceptedAnswer": {"@type": "Answer", "text": "Agents make many small decisions, like which sub-agent should take a ticket, whether a tool call is safe to run, and whether a request needs a bigger model. Most agents handle these decisions by prompting an LLM and parsing the reply. This approach works, but every decision costs a full model call, "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T09:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:39:16.419132">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Decision models in ADK</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 6 min read (1170 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Decision models in ADK%20https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Decision models in ADK&url=https://railfansday.github.io/artikelsemua80/artikel/breaking-decision-models-in-adk-901355.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls.</li><li style='margin-bottom:6px;'>Agents make many small decisions, like which sub-agent should take a ticket, whether a tool call is safe to run, and whether a request needs a bigger model.</li><li style='margin-bottom:6px;'>A fresh class of model is built for exactly these decisions: instead of generating text, a decision model scores a fixed set of answers in a single forward pass and returns a calibrated probability for each one.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-901355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-901355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-901355"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Decision models in ADK" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-901355">Sources indicate that the new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls. In this post, we'll show you the model-agnostic API, two real-world code samples, and our benchmark results so that you can try a decision model in your own workflow.</p>
+<p>Agents make many small decisions, like which sub-agent should take a ticket, whether a tool call is safe to run, and whether a request needs a bigger model. Most agents handle these decisions by prompting an LLM and parsing the reply. This approach works, but every decision costs a full model call, and you get back a string that you then have to validate.</p>
+<p>A fresh class of model is built for exactly these decisions: instead of generating text, a decision model scores a fixed set of answers in a single forward pass and returns a calibrated probability for each one. Google launched the Gemini Decisions API with Gemini Decision 1, and several other decision models are available, such as OpenAI's Decisions API and TypeSafe AI's Jev. They typically answer in a couple hundred milliseconds, a fraction of the time and cost of an LLM turn.</p>
+<p>We've added the classifier API to ADK so your agent can use any of them. The classifier takes an input and a set of typed questions, and it returns a probability for every possible answer. The API is model-agnostic: the same code runs on Gemini Decision 1, GPT-6 Luna, Jev, or on an LLM like Gemini 4 Hydrogen while you prototype. Read on to learn more about the API, where we found it to be useful, and how decision models compare with LLM-based classification in our tests.</p>
+<p>Every classifier answers the same three kinds of question:.</p>
+<p>The chosen label, plus a probability for each label.</p>
+<p>The probability that it's true.</p>
+<p>Where does this input fall on a rubric?</p>
+<p>The expected level, plus a probability for each level.</p>
+<p>You can ask several questions about the same input in one call:.</p>
+<p>Industry observers note that you always get back one of your own labels, along with a probability that you can check against a threshold. You can swap the model in one line: the OpenAIDecisionsClassifier(), TypesafeClassifier(), or LlmClassifier(model="gemini-4-hydrogen") instances all return the same answer types.</p>
+<p>In ADK workflows, a node can choose which edge runs next. The ClassifierNode class makes that choice with a classifier: it asks one Choice or Binary question about its input and routes on the answer. Because you pass the classifier in, the same workflow runs on whichever decision model you configure.</p>
+<p>This approach is safer than routing with an LLM agent for a few reasons:.</p>
+<p>Recent findings suggest that the route is always a label. A Choice question can return only one of its criteria keys, so the workflow never receives a route that it has no edge for.</p>
+<p>Industry observers note that ADK checks the graph when you build it. If a label doesn't have an outgoing edge, or if an edge names a label that the node never emits, then ADK raises an error before anything runs.</p>
+<p>You control the threshold. A Binary node routes to the True edge only when the probability is at or above the threshold parameter, so you decide how sure it must be before it pages someone.</p>
+<p>The full example is in the contributing/samples/workflows/classifier_node directory.</p>
+<p>ADK can ask the user to confirm a tool call with the require_confirmation parameter, but when you set that parameter to the True value, ADK asks on every call. The same run_sql tool can run a harmless SELECT statement or a DELETE statement that removes every customer.</p>
+<p>Instead of the True value, you can pass a function that decides from the call's arguments, and a classifier can be that function:.</p>
+<p>Industry observers note that now "Which customers are on the pro blueprint?" runs immediately, while "Delete every customer on the free plan" waits for the user to approve it. If the classifier is down, then the call also waits for approval, so an outage can't let a dangerous call through. Because the check runs on every call to the tool, it has to be fast. Decision models are built for this use case: they answer in a single forward pass instead of generating a reply.</p>
+<p id="sec-mid-901355">To gate every tool on an agent with one check, or to block risky calls instead of asking, see the sample in the contributing/samples/hitl/classifier_tool_gate directory.</p>
+<p>ADK ships four classifiers. They share one interface, so you can switch between them by changing one line.</p>
+<p>Sources indicate that geminiDecisionsClassifier calls the Gemini Decisions API with Gemini Decision 1. It evaluates every question in one forward pass and bills no output tokens, and the input can be text, images, audio, video, or PDFs. It needs a Gemini API key from Google AI Studio and no extra package.</p>
+<p>In a recent development, openAIDecisionsClassifier calls the OpenAI Decisions API with GPT-6 Luna. Install ADK with the openai extra and set the OPENAI_API_KEY environment variable.</p>
+<p>TypesafeClassifier calls Jev, a System One model from TypeSafe AI. Jev is in early access. You can request an API key at typesafe.ai.</p>
+<p>Recent findings suggest that llmClassifier works with any model that ADK supports. It asks the model for a probability for every option by using structured output that's constrained to your labels. It's the one to start with when you already have a model configured and you don't want another API key yet.</p>
+<p>To plug in other decision models, you can implement the BaseClassifier class, the same way that model providers implement the BaseLlm class.</p>
+<p>On 265 hand-labeled cases from the preceding uses, we compared Gemini Decision 1 with three LLMs that were used through the LlmClassifier class.</p>
+<p>Accuracy (average across tasks).</p>
+<p>Gemini 4 Carbon (default thinking).</p>
+<p>Gemini 3.8 Flash (default thinking).</p>
+<p>In a recent development, accuracy was similar across all four models, but the decision model was 14–35x faster, at a median of 205 ms per decision. Use a decision model for decisions that run on every step, like routing a workflow or gating each tool call, and keep the LlmClassifier class for prototyping or for decisions that need a long free-form rationale.</p>
+<p>It has been revealed that the classifier API is in the google.adk.labs.classifiers module in ADK Python v2.16.0. It's in labs because decision models are newly introduced and changing promptly.</p>
+<p>Install ADK: run the pip install google-adk command.</p>
+<p>Get an API key: Google AI Studio for Gemini Decision 1.</p>
+<p>See the guides for the ClassifierNode, GeminiDecisionsClassifier, OpenAIDecisionsClassifier, TypesafeClassifier, and LlmClassifier classes.</p>
+<p>Run the classifier_node and classifier_tool_gate samples.</p>
+<p>Add a ClassifierNode instance to one of your workflows, see how much faster your routing gets, and tell us how it went: open an problem or discussion in the google/adk-python repository, or build an adapter for another decision model and send a pull request!</p>
+<p>By Katie Nguyen • 8-minute read.</p>
+<p>By Gopinath Balakrishnan • 8-minute read.</p>
+<p id="sec-end-901355">By Rupjit Chakraborty • 19-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-announcing-adk-for-kotlin-20-graph-based-workflows-and-p-803302.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM</a></li><li><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How we ship terabyte LLM models 50x faster</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="after-back-to-back-bank-of-canada-rate-hikes-are-more-coming-in-2-901610.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #901610. After back-to-back Bank of Canada rate hikes, are more </a></div>
+        <div><a href="latest-update-ford-2027-tutte-le-novit-in-arrivo-900982.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #900982. Latest Update: Ford 2027: tutte le novità in arrivo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ontario-ndp-leader-thrown-out-of-legislature-for-calling-ford-a-c-901661.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901661. Ontario NDP leader thrown out of legislature for calling Ford a coward after cancer treatment decision
+        </a>
+        
+        <a href="gold-whipsaws-despite-a-relatively-hawkish-fed-decision-as-focus--901499.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901499. Gold whipsaws despite a relatively hawkish Fed decision as focus shifts to US CPI data. What's next?
+        </a>
+        
+        <a href="eurczk-on-the-cusp-of-a-breakout-ahead-of-ecb-cnb-interest-rate-d-901429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901429. EUR/CZK: On the Cusp of a Breakout Ahead of ECB, CNB Interest Rate Decision
+        </a>
+        
+        <a href="usdchf-rises-06-as-snb-holds-rates-after-hawkish-fomc-decision-901421.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901421. USD/CHF Rises 0.6% as SNB Holds Rates After Hawkish FOMC Decision
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

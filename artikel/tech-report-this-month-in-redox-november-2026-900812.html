@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: This Month in Redox - November 2026</title>
+    <meta name="description" content="In a recent development, redox OS is a complete Unix-like general-purpose microkernel-based operating system written in Rust. November was a very exciting ">
+    <meta name="keywords" content="tech, month, redox, november">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html">
+    <meta property="og:title" content="Tech Report: This Month in Redox - November 2026">
+    <meta property="og:description" content="In a recent development, redox OS is a complete Unix-like general-purpose microkernel-based operating system written in Rust. November was a very exciting ">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: This Month in Redox - November 2026", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-10T04:19:40", "dateModified": "2026-12-10T14:17:12.648538", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: This Month in Redox - November 2026", "item": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: This Month in Redox - November 2026?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, redox OS is a complete Unix-like general-purpose microkernel-based operating system\nwritten in Rust. November was a very exciting month for Redox! Here’s all the latest news."}}, {"@type": "Question", "name": "What are the key details about Tech Report: This Month in Redox - November 2026?", "acceptedAnswer": {"@type": "Answer", "text": "If you would like to support Redox, please consider donating or buying some merch!"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T04:19:40">
+    <meta property="article:modified_time" content="2026-12-10T14:17:12.648538">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: This Month in Redox - November 2026</h1>
+        <div class="meta-line">🌐 Source: <strong>Redox-os</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (843 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: This Month in Redox - November 2026%20https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: This Month in Redox - November 2026&url=https://railfansday.github.io/artikelsemua80/artikel/tech-report-this-month-in-redox-november-2026-900812.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, redox OS is a complete Unix-like general-purpose microkernel-based operating system
+written in Rust.</li><li style='margin-bottom:6px;'>If you would like to support Redox, please consider donating or buying some merch!</li><li style='margin-bottom:6px;'>Special thanks to Wildan Mubarok this month!</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-900812"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-900812"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-900812"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: This Month in Redox - November 2026" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-900812">In a recent development, redox OS is a complete Unix-like general-purpose microkernel-based operating system
+written in Rust. November was a very exciting month for Redox! Here’s all the latest news.</p>
+<p>If you would like to support Redox, please consider donating or buying some merch!</p>
+<p>Special thanks to Wildan Mubarok this month! Wildan has done lots of valuable work in several different areas this month, as you will see below.</p>
+<p>Wildan implemented initial Wayland support in Orbital using Smithay modules, which allows Orbital and Wayland windows to run in the same display server (Orbital) with software rendering performance and input latency parity with Orbital.</p>
+<p>At this moment only GTK3 and a few patched winit demos have been built with Wayland support.</p>
+<p>Wildan Mubarok implemented basic kernel-based OOM handling by killing user processes. At the moment the system can recover but not cleanly, and is prone to fail if OOM is triggered more than once.</p>
+<p>Sources indicate that wildan Mubarok improved the POSIX poll performance by 19x!! it was achieved by replacing multiple expensive system calls with a single system call on reused event file descriptor. Improvement in poll is expected to reflect in improved performance for Wayland and GLib.</p>
+<p>The benchmark below test poll with zero timeout, measured in a non-KVM VM:.</p>
+<p>Wildan Mubarok updated our uutils version to 0.11 to 0.13, open this page to read the changelog/release notes.</p>
+<p>auronandace implemented initial support for controlling terminal handling, which allows multiple processes to have a terminal session with control functionality.</p>
+<p>In a recent development, wildan Mubarok implemented a DNS cache in relibc to greatly reduce the website loading time in web browsers. The DNS cache lives on each software thread and is automatically enabled without additional patches in any software.</p>
+<p>Niel D ported Arti (Rust implementation of Tor daemon), which tested a proxy to route the requests through the Tor network.</p>
+<p>Wildan Mubarok implemented checkpoint commits in package installations to not abort the entire progress due to one network or storage failure, it allows the package installation retry to continue close to where it failed.</p>
+<p>Wildan Mubarok implemented the support for parallel package decompression, the time was reduced by almost 5x (from 10 minutes and 18 seconds to 2 minutes and 47 seconds in a 6 CPU core non-KVM VM).</p>
+<p>According to recent reports, wildan Mubarok implemented the support to run package manager commands (like pkg install) in a mounted RedoxFS partition on Linux, to allow repairing a dual-boot Redox installation from Linux by updating system package files. It can be performed without chroot.</p>
+<p>Wildan Mubarok fixed Flycast (Sega Dreamcast emulator) JIT which allows the CPU recompiler to work for maximum performance.</p>
+<p id="sec-mid-900812">Jeremy Soller ported Mednafen (classic multi-system emulator) many years ago but it was never shown, Ribbon tried to showcase before but was blocked by regressions.</p>
+<p>After some testing and research, Ribbon discovered that the default PS1 emulator keyboard controls are mixed and the X key is not working, he workarounded with remapping and was able to reach in-game.</p>
+<p>Wildan Mubarok implemented crash dump support to ease/simplify our debugging, which doesn’t need the external Chromium-based crash analyzer anymore.</p>
+<p>Industry observers note that the crash dump is only shown when a CPU exception (e.g. when a segmentation fault trigger the SIGSEGV signal) is unhandled by the application, and only supported on x86_64 and i586.</p>
+<p>A fresh option LD_DEBUG=symbols (or LD_DEBUG=all) loads debug symbols into memory. Debug symbols (.symtab) are not loaded by default because it’s not part of symbols needed for runtime (.dynsym) hence it will make load slightly slower.</p>
+<p>This was designed to load libc symbols before the dynamic linker, so bugs in ld.so can also be caught (as usual, use rust-demangler to demangle symbols):.</p>
+<p>(The following crash examples are real bugs).</p>
+<p>Wildan Mubarok implemented the /scheme/sys/memstat resource to analyze all system and application memory allocations to ease memory leak investigation and find memory page space usage optimization opportunities, similar to /proc/xxx/maps resource in Linux.</p>
+<p>According to recent reports, the PHYS_RSS is determined from checking if physical pages available on each page. Large programs like WebKit often do large allocation ahead so the /scheme/sys/context information don’t look accurate to them.</p>
+<p>To test the changes of this month download the server or desktop variants of the daily images.</p>
+<p>Use the desktop variant for a graphical interface. If you prefer a terminal-style interface, or if the desktop variant doesn’t work, please try the server variant.</p>
+<p>Read the following pages to learn how to use the images in a virtual machine or real hardware:.</p>
+<p>Sometimes the daily images are outdated and you need to build Redox from source. For instructions on how to do this, read the Building Redox page.</p>
+<p>To test the changes on applications and libraries, see if the wanted program is available in the following lists and run the following command to install them: sudo pkg install package-name.</p>
+<p>There’s also a package web interface if you want detailed package information:.</p>
+<p id="sec-end-900812">If you want to contribute, give feedback or just listen in to the conversation,
+join us on Matrix Chat.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-trades-from-ctraders-mobile-signals-section-rose-27-f-901332.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Trades From cTrader&#x27;s Mobile Signals Section Rose 2.7-Fold in a Month</a></li><li><a href="tech-report-avengers-secret-wars-starts-filming-next-month-but-ke-703421.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Avengers: Secret Wars starts filming next month, but Kevin Feige says it will still meet its 2027 release date</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redox-os.org/news/this-month-261130/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="robert-sanders-wholesale-insurance-champion-passes-away-901082.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #901082. Robert Sanders, wholesale insurance champion, passes aw</a></div>
+        <div><a href="anv-debuts-lawyers-professional-liability-mga-revolutionrisk-901085.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #901085. ANV debuts lawyers professional liability MGA Revolutio &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-us-november-core-cpi-02-vs-02-expected-901407.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901407. Tech Report: US November core CPI +0.2% vs +0.2% expected
+        </a>
+        
+        <a href="tech-report-trades-from-ctraders-mobile-signals-section-rose-27-f-901332.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901332. Tech Report: Trades From cTrader's Mobile Signals Section Rose 2.7-Fold in a Month
+        </a>
+        
+        <a href="tech-report-us-consumer-prices-edged-lower-in-november-as-energy--900351.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #900351. Tech Report: U.S. consumer prices edged lower in November as energy costs fell
+        </a>
+        
+        <a href="tech-report-optimal-blue-reports-15-drop-in-november-mortgage-rat-803713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #803713. Tech Report: Optimal Blue reports 15% drop in November mortgage rate locks
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

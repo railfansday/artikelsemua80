@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js</title>
+    <meta name="description" content="Originally published with full interactive architecture diagrams at https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform.">
+    <meta name="keywords" content="architecting, parentguide, first, education, family, discovery">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html">
+    <meta property="og:title" content="Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js">
+    <meta property="og:description" content="Originally published with full interactive architecture diagrams at https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform.">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqwrezbxmpp5zfiy1d8r.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqwrezbxmpp5zfiy1d8r.png"], "datePublished": "2026-12-10T14:15:54", "dateModified": "2026-12-10T14:17:09.532282", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js", "item": "https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery?", "acceptedAnswer": {"@type": "Answer", "text": "Originally published with full interactive architecture diagrams at https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform."}}, {"@type": "Question", "name": "What are the key details about Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery?", "acceptedAnswer": {"@type": "Answer", "text": "How we engineered a fast editorial, vendor-listing, and AI-assisted parenting portal helping families across Singapore evaluate student care, enrichment, dining, and travel."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T14:15:54">
+    <meta property="article:modified_time" content="2026-12-10T14:17:09.532282">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 3 min read (516 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js%20https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Architecting ParentGuide.sg: An SEO-First Education & Family Discovery Platform in Next.js&url=https://railfansday.github.io/artikelsemua80/artikel/breaking-architecting-parentguidesg-an-seo-first-education-family-900801.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Originally published with full interactive architecture diagrams at https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform.</li><li style='margin-bottom:6px;'>How we engineered a fast editorial, vendor-listing, and AI-assisted parenting portal helping families across Singapore evaluate student care, enrichment, dining, and travel.</li><li style='margin-bottom:6px;'>Choosing the right student care centre, preschool enrichment programme, or weekend family activity in Singapore involves sifting through fragmented forum threads, outdated directories, and generic aggregator pages.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-900801"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-900801"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-900801"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Architecting ParentGuide.sg: An SEO-First Education &amp; Family Discovery Platform in Next.js" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqwrezbxmpp5zfiy1d8r.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-900801">Originally published with full interactive architecture diagrams at https://husnizayn.com/articles/engineering-parentguide-sg-education-discovery-platform.</p>
+<p>How we engineered a fast editorial, vendor-listing, and AI-assisted parenting portal helping families across Singapore evaluate student care, enrichment, dining, and travel.</p>
+<p>Choosing the right student care centre, preschool enrichment programme, or weekend family activity in Singapore involves sifting through fragmented forum threads, outdated directories, and generic aggregator pages. When engineering ParentGuide.sg, our core product mission was clear: craft a modern standard in educational and family discovery that connects busy parents with vetted, neighborhood-specific insights.</p>
+<p>Sources indicate that rather than treating ParentGuide as a static blog, we designed the platform around five everyday family verticals—Education, Travel, Entertainment, Dining, and Shopping. Within Education alone, parents search with strong geographic intent: a family living in the East wants to compare homework supervision and enrichment quality in Marine Parade, while another household needs trusted student care options in Bukit Merah, Queenstown, or Toa Payoh. Every architectural decision on ParentGuide.sg was shaped around serving that local intent instantaneously on mobile and desktop devices.</p>
+<p>At the same time, the platform needed to serve two distinct audiences simultaneously: parents looking for objective, readable guidance, and educational centres or family-focused brands applying to showcase their programmes through the "Get Featured" and "Get Listed" partner funnels.</p>
+<p>It has been revealed that content-rich media and directory platforms win or lose on Core Web Vitals and crawlability. If category pages or neighborhood roundups rely on client-side data fetching waterfalls, search crawlers see incomplete markup and mobile readers on commuter networks experience layout shifts before reading a single paragraph.</p>
+<p id="sec-mid-900801">To guarantee sub-second First Contentful Paint (FCP) and clean indexing, we built ParentGuide.sg on Next.js using server-rendered route hierarchies and Incremental Static Regeneration (ISR). Articles and curated neighborhood guides—such as deep dives into student care centres across Marine Parade, Queenstown, Bukit Merah, and Toa Payoh—are pre-rendered into semantic HTML with structured OpenGraph metadata, canonical URLs, and clean heading hierarchies.</p>
+<p>We also engineered reusable content-card layouts that surface category context (for example, Student Care under Education) alongside scannable summaries so parents can compare multiple centres within seconds without pogo-sticking between slow tabs.</p>
+<p>One of the most interesting engineering challenges on ParentGuide.sg was unifying three different interaction speeds inside one cohesive interface: calm magazine-grade reading, structured B2B partner acquisition, and conversational AI discovery.</p>
+<p>It has been revealed that shipping ParentGuide.sg reinforced how much typography, content hierarchy, and server-first rendering reinforce one another on modern editorial platforms. By keeping JavaScript payloads lean on article routes, enforcing consistent card aspect ratios to eliminate Cumulative Layout Shift (CLS), and structuring database queries around categories and Singapore neighborhoods, the platform scales smoothly as newly introduced guides and partner listings are published every week.</p>
+<p>For families in Singapore, the result is a calm, trustworthy, one-stop destination to evaluate student care and family experiences—backed by a Next.js architecture built for long-term editorial growth.</p>
+<p id="sec-end-900801">If you are architecting a scalable Next.js + Payload CMS v3 platform or a custom Shopify app (Checkout UI Extensions, Shopify Functions, Remix), explore my Custom Shopify &amp; Next.js Full-Stack Architecture overview or view more production case studies at husnizayn.com.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="what-if-your-next-family-vacation-actually-felt-like-a-vacation-703875.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What If Your Next Family Vacation Actually Felt Like A Vacation?</a></li><li><a href="industry-news-edupoints-synergy-education-platform-earns-platinum-901509.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Edupoint&#x27;s Synergy Education Platform Earns Platinum in THE Journal&#x27;s 2026 Product of the Year Awards</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/husnizayn/architecting-parentguidesg-an-seo-first-education-family-discovery-platform-in-nextjs-j3l" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="biasin-inter-errore-senza-senso-nel-finale-pio-non-parte-lacrime--804837.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #804837. Biasin: &quot;Inter, errore senza senso nel finale! Pio non </a></div>
+        <div><a href="semantic-layers-turn-llm-text-to-sql-into-classification-not-gene-900804.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #900804. Semantic Layers Turn LLM Text-to-SQL Into Classificatio &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-edupoints-synergy-education-platform-earns-platinum-901509.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901509. Industry News: Edupoint's Synergy Education Platform Earns Platinum in THE Journal's 2026 Product of the Year Awards
+        </a>
+        
+        <a href="humanoid-robots-have-achieved-a-surgical-first-what-comes-next-801685.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #801685. Humanoid robots have achieved a surgical first — what comes next?
+        </a>
+        
+        <a href="what-if-your-next-family-vacation-actually-felt-like-a-vacation-703875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #703875. What If Your Next Family Vacation Actually Felt Like A Vacation?
+        </a>
+        
+        <a href="china-expands-space-diplomacy-with-first-foreign-astronaut-missio-702208.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702208. China expands space diplomacy with first foreign astronaut mission into orbit. The Moon could be next
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
