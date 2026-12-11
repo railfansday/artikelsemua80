@@ -160,7 +160,7 @@
 <p id="sec-mid-704025">This post walks through our optimization journey of Splash Attention using JAX and XLA on Ironwood (TPU v7x). We began by benchmarking a non-kernel JAX implementation against the best-known specialized Splash Attention kernel on a 128-head MHA configuration on TPU v7x (Ironwood). While initial prototypes lagged significantly at 0.36x of the custom kernel’s performance, iterative compiler co-design and loop restructurings boosted runtime to 1.10x faster than the custom kernel (2,691 µs vs. 2,954 µs). While custom kernels are an excellent, battle-tested solution for extracting low-level hardware performance, non-kernel JAX serves as a compelling, high-productivity alternative. Moving beyond a single shape to a broader suite of 20 benchmark configurations, we identified and eliminated bottlenecks on longer sequences, ultimately reaching a 1.15x geometric mean speedup over the custom kernel baseline.</p>
 <p>According to recent reports, standard self attention computes pairwise dot products between Query (Q) and Key (K) tensors across sequence length S, scaling quadratically in both compute and memory (O(S2)). Materializing the full S × S attention score matrix in High Bandwidth Memory (HBM) creates a severe memory bandwidth and capacity bottleneck.</p>
 <p id="sec-end-704025">Industry observers note that flashAttention resolves this by partitioning Q, K, and Value (V) tensors into tiles that fit inside on chip SRAM (VMEM on TPU) and maintaining running softmax statistics across blocks without writing intermediate score matrices to HBM. Splash Attention (Sparse Flash Attention) extends this tiled formulation to exploit structured block sparsity, such as causal autoregressive masks or document boundary segment masks:.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="fda-approves-first-factor-xla-inhibitor-to-help-prevent-stroke-in-604248.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">FDA Approves First Factor Xla Inhibitor to Help Prevent Stroke in Certain Adults at High Risk</a></li><li><a href="hackers-leave-clues-but-are-insurers-paying-attention-901106.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Hackers leave clues – but are insurers paying attention?</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="until-dawn-2s-tropical-horror-makes-a-fresh-splash-with-new-trail-902553.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Until Dawn 2&#x27;s tropical horror makes a fresh splash with new trailer ahead of January&#x27;s arrival</a></li><li><a href="fda-approves-first-factor-xla-inhibitor-to-help-prevent-stroke-in-604248.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">FDA Approves First Factor Xla Inhibitor to Help Prevent Stroke in Certain Adults at High Risk</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -190,20 +190,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="youll-want-to-pay-attention-to-these-winter-dress-trends-903206.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #903206. You’ll Want to Pay Attention to These Winter Dress Trends
+        </a>
+        
+        <a href="until-dawn-2s-tropical-horror-makes-a-fresh-splash-with-new-trail-902553.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #902553. Until Dawn 2's tropical horror makes a fresh splash with new trailer ahead of January's arrival
+        </a>
+        
+        <a href="industry-news-attention-really-is-all-you-need-902451.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #902451. Industry News: Attention really is all you need
+        </a>
+        
         <a href="hackers-leave-clues-but-are-insurers-paying-attention-901106.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #901106. Hackers leave clues – but are insurers paying attention?
-        </a>
-        
-        <a href="can-an-ai-look-after-us-if-its-business-is-our-attention-900056.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #900056. Can an AI look after us if its business is our attention?
-        </a>
-        
-        <a href="ai-swimming-safety-startup-lynxight-makes-a-splash-with-15m-in-fu-703601.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #703601. AI swimming safety startup Lynxight makes a splash with $15M in funding
-        </a>
-        
-        <a href="fda-approves-first-factor-xla-inhibitor-to-help-prevent-stroke-in-604248.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #604248. FDA Approves First Factor Xla Inhibitor to Help Prevent Stroke in Certain Adults at High Risk
         </a>
         
     </div>

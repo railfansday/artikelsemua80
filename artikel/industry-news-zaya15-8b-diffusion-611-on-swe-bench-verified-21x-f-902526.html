@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding</title>
+    <meta name="description" content="ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters. A single set of weights both drafts a block">
+    <meta name="keywords" content="industry, diffusion, bench, verified, faster, decoding">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html">
+    <meta property="og:title" content="Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding">
+    <meta property="og:description" content="ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters. A single set of weights both drafts a block">
+    <meta property="og:image" content="https://cdn.sanity.io/images/6pyafx7r/production/3957e7ba608bd3df4639a80f259bcd5c8a1a8cbc-2400x1256.png?rect=4,0,2392,1256&w=1200&h=630&fm=jpg&q=85&fit=crop">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding", "image": ["https://cdn.sanity.io/images/6pyafx7r/production/3957e7ba608bd3df4639a80f259bcd5c8a1a8cbc-2400x1256.png?rect=4,0,2392,1256&w=1200&h=630&fm=jpg&q=85&fit=crop"], "datePublished": "2026-12-10T19:39:30", "dateModified": "2026-12-11T09:12:26.764042", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding", "item": "https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster de?", "acceptedAnswer": {"@type": "Answer", "text": "ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters. A single set of weights both drafts a block of tokens with masked diffusion and verifies it autoregressively in the same forward pass, so it decodes up to 2.1 times faster than running aut"}}, {"@type": "Question", "name": "What are the key details about Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster de?", "acceptedAnswer": {"@type": "Answer", "text": "Autoregressive models produce one token per forward pass. Diffusion language models fill in many tokens per pass, but sampling a block in a single step costs quality, because the tokens are drawn independently of each other. Self-speculative decoding avoids that cost by drafting a block of tokens wi"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T19:39:30">
+    <meta property="article:modified_time" content="2026-12-11T09:12:26.764042">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding</h1>
+        <div class="meta-line">🌐 Source: <strong>Zyphra</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 11 min read (2164 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding%20https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding&url=https://railfansday.github.io/artikelsemua80/artikel/industry-news-zaya15-8b-diffusion-611-on-swe-bench-verified-21x-f-902526.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters.</li><li style='margin-bottom:6px;'>Autoregressive models produce one token per forward pass.</li><li style='margin-bottom:6px;'>It has been revealed that ZAYA1.5-8B-Diffusion is built for the work people most want to hand off: tasks run in bulk.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-902526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-902526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-902526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding" loading="lazy" src="https://cdn.sanity.io/images/6pyafx7r/production/3957e7ba608bd3df4639a80f259bcd5c8a1a8cbc-2400x1256.png?rect=4,0,2392,1256&amp;w=1200&amp;h=630&amp;fm=jpg&amp;q=85&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-902526">ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters. A single set of weights both drafts a block of tokens with masked diffusion and verifies it autoregressively in the same forward pass, so it decodes up to 2.1 times faster than running autoregressively, with the same output distribution. Trained for agent work, ZAYA1.5-8B-Diffusion scores 61.1% on SWE-bench Verified, and across 16 coding, agentic and reasoning evals it averages 49.5%, level with Nemotron 3.5 Lightning at under a third of the size. On a single NVIDIA B200 it decodes about 1,200 tokens per second for one request and sustains over 25,000 decode tokens per second across 128 concurrent requests. The model is open source under Apache 2.0 with day-0 support in vLLM.</p>
+<p>Autoregressive models produce one token per forward pass. Diffusion language models fill in many tokens per pass, but sampling a block in a single step costs quality, because the tokens are drawn independently of each other. Self-speculative decoding avoids that cost by drafting a block of tokens with one-step masked diffusion, then verifying the draft autoregressively and keeping only the tokens that pass, so its output follows the same distribution as autoregressive decoding. ZAYA1.5-8B-Diffusion (8.8B total, 1.3B active parameters) drafts and verifies with the same weights in a single forward pass. What is new in our method is the shared draft canvas: one block of mask tokens serves every acceptance length, where earlier single-forward designs prepare a separate draft for each. A small Markov head then corrects the drafts the canvas produces, which keeps acceptance high.</p>
+<p>It has been revealed that ZAYA1.5-8B-Diffusion is built for the work people most want to hand off: tasks run in bulk. It is fast enough to serve as a subagent under a larger model and small enough to run on local hardware. Trained for agent work, it scores 61.1% on SWE-bench Verified, 54.6% on WorkBuddy Coding and 60.4% on WorkBuddy Office, 8 to 23 points ahead of Qwen3.5-4B and Ling-3.0-Tiny. On SWE-bench Verified it outperforms LFM2.5-24B-A2B and Nemotron 3.5 Lightning and is on par with Laguna XS 2.1, models roughly three to four times its size.</p>
+<p>Sources indicate that we measure throughput on 478 agentic and reasoning prompts of up to 32k tokens. A single NVIDIA B200 sustains over 25,000 decode tokens per second across 128 concurrent requests. From 1 to 64 concurrent requests, diffusion decoding is 1.7 to 2.1 times faster than the same weights decoding autoregressively. We worked with NVIDIA to optimize the decode path for Blackwell, porting our Triton kernels to B200-native implementations.</p>
+<p>It has been revealed that in three bulk-agent demos it solves 87 of 100 simulation tasks, reproduces 132 of 171 real bugs, and completes 17 of 20 month-end closes on real public spending data, each well ahead of Qwen3.5-4B and Ling-3.0-Tiny. The bug run finishes all 171 in 18 minutes.</p>
+<p>Industry observers note that speculative decoding splits generation into drafting and verifying. Most systems, DFlash for example, draft with a separate small model.</p>
+<p>A model trained with TiDAR's setup can draft for itself: given a block of mask tokens after the prefix, it predicts every position in one diffusion step, and the same weights then verify the block autoregressively. The simplest way to run this takes two forward passes per cycle: one to draft and one to verify.</p>
+<p>It has been revealed that in low-concurrency settings, autoregressive decoding leaves most of the accelerator idle. Speculative decoding spends that idle capacity on verifying multiple drafted tokens per pass, and single-forward decoding also drafts the next block in the same pass. Our single-forward method does this with one shared canvas of mask tokens that serves every acceptance length, so ZAYA1.5-8B-Diffusion drafts and verifies with its own weights in one forward pass.1.</p>
+<p>Each forward pass carries two groups of positions. The first is the current draft: one anchor token that is already committed, followed by seven drafted tokens. The model reads these causally, as it would in autoregressive decoding, checks each drafted token against its own next-token distribution, and accepts drafts up to the first rejection.</p>
+<p>The second group is a canvas of 16 mask tokens placed after the committed text. They attend to the committed text and to each other, but not to the unverified draft, and the model predicts a token for every one of them in a single diffusion step. This canvas then supplies the next draft.</p>
+<p>Suppose A of the seven drafts are accepted. We commit those A tokens plus one more from the verifier: its correction at the first rejection, or a bonus token if the whole draft passed. The first A+1 canvas positions now correspond to text already committed, so we skip them and take the next seven drafts from the positions that follow. On our prompt packet, 2.2 of the 7 drafts are accepted per pass on average, so each pass commits 3.2 tokens.</p>
+<p>Industry observers note that one-step diffusion samples every draft position independently via a factorized sampling approximation, and the canvas states were computed before the model knew which tokens would be committed, so later draft positions can be stale. We use a small Markov head, inspired by DSpark, to correct for both at sampling time by adjusting each drafted token's logits given the token just before it. This restores local token-to-token dependence without another backbone pass. It also keeps acceptance high when sampling at temperature 1, not only under greedy decoding.</p>
+<p>According to recent reports, agent work suits this unusually well, because agents repeat themselves. Across five open models and eight agentic suites, 17% to 65% of generated tokens fall inside a span of eight or more tokens that already appeared in the session: identifiers, arguments, values read from tool output. ZAYA1.5-8B-Diffusion commits about 2.6 tokens per pass on fresh text, about 5 on repeated text and about 7 inside long repeats, against a maximum of 8.</p>
+<p>ZAYA1 was a strong reasoner for its size, but it could not sustain a coding or SWE session: it mostly guessed or looped. ZAYA1.5-8B-Diffusion keeps the same architecture and pretrained base checkpoint and changes the training that follows, to add diffusion decoding and to make the model hold up over long agent sessions.</p>
+<p>We continued pretraining from the base checkpoint with the training setup TiDAR introduced. Alongside next-token prediction, we added a cross-entropy loss on fully masked blocks appended to the sequence, with attention that is causal over the prefix and bidirectional within the block. Since we only serve with self-speculation, we train on fully masked blocks to enable complete supervision over the input. We train the causal path jointly to increase training stability and to preserve next-token prediction performance. We then added an agentic midtraining stage covering repo-level code, diverse agent sessions and long-context reasoning, with an emphasis on harness diversity and trace quality. Finally, we scaled reinforcement learning to multi-hour SWE and terminal sessions, across enterprise agentic work, long-horizon software engineering, and STEM and puzzle reasoning.</p>
+<p>ZAYA1.5 was trained entirely on open-source data, filtered and augmented in house, and synthetic data we generated ourselves, across pretraining, midtraining and reinforcement learning. We used no tasks from data vendors.</p>
+<p id="sec-mid-902526">Recent findings suggest that we ran reinforcement learning in autoregressive mode. Self-speculative decoding only commits tokens the autoregressive pass has verified, so the policy we train is the policy the model deploys, and no diffusion-specific RL method was needed, in line with JustGRPO's finding for diffusion language models. RL ran in stages: a shared baseline trained on all domains at once (MixRL), then separate reasoning and agentic experts, which we merged and distilled back into one model before a final round of MixRL. Guided by an analysis of weight updates, we froze the compressed convolutional attention (CCA) parameters and the mixture-of-experts router during RL, to better control entropy during training, keep the router balanced, and prepare for expert merging. We exported weights to the sampler with stochastic rounding under one fixed random threshold per weight, which keeps the sampler in step with the trainer; concurrent work calls this draw-once rounding. Draft acceptance held steady through RL, expert merging and on-policy distillation.</p>
+<p>The result shows most on agent tasks: where ZAYA1 looped, ZAYA1.5 resolves 61% of SWE-bench Verified.</p>
+<p>Averaged across all 16 evals, ZAYA1.5-8B-Diffusion scores 49.5%, level with Nemotron 3.5 Lightning at under a third of the size, and 9 points ahead of Ling-3.0-Tiny, the stronger of the two small models and with roughly the same parameter count as ZAYA1.5.</p>
+<p>It has been revealed that coding. ZAYA1.5-8B-Diffusion scores 61.1% on SWE-bench Verified, level with Laguna XS 2.1 (60.2%) and ahead of the other four models. On SWE-bench Pro v2 it scores 58.3%, ahead of every model except Laguna XS 2.1 (77.4%) and more than 12 points ahead of either small model. On Terminal-Bench 2.1 it scores 27.7%, tied with Ling-3.0-Tiny.</p>
+<p>Sources indicate that agentic work. It beats both small models on all five evals, by the widest margin on OfficeQA Easy (38.6% against 22.1% and 19.1%). It also beats LFM2.5-24B-A2B, a model nearly three times its size, on all five. Against Nemotron 3.5 Lightning it is level on EnterpriseOpsGym and WorkBuddy Office and behind on the other three, and Laguna XS 2.1 stays ahead by 1 to 6 points.</p>
+<p>According to recent reports, reasoning. It beats Qwen3.5-4B and Ling-3.0-Tiny on HMMT Feb 2026 (77.5%), LiveCodeBench v6 (77.3%), IFBench (68.5%) and AA-Omniscience (67.7%), and trails both on AA-LCR.</p>
+<p>According to recent reports, ZAYA1.5-8B-Diffusion sits above Qwen3.5-4B with DFlash, K2-Horizon-7B with Uno and Ling-3.0-Tiny at every concurrency, and above DiffusionGemma-26B at all but a single request. The lighter orange curve is the same ZAYA weights decoding one token per step, so the gap between the two orange curves is the gain from diffusion alone. Measured on decode time, it is about 2.1x for a single request, 1.7x to 1.8x from 4 to 64 concurrent requests, and 1.4x at 128. Both paths run on the same optimized kernels.</p>
+<p>According to recent reports, autoregressive decoding produces one token per pass and is limited by memory bandwidth, so most of the accelerator's compute sits idle. A pass carrying 24 positions uses that compute: for a single request it costs about one and a half times an autoregressive step and commits about three times the tokens. Our base architecture helps most at high concurrency: CCA and the top-1 mixture of experts, with one of 16 active per token, lower the compute-to-bandwidth ratio of each decode pass, which leaves room for the extra positions.</p>
+<p>The 478-prompt packet is built to look like agent traffic: tool schemas in the prompt, function calls and terminal commands in the output, and turns that resume mid-session, alongside a set of reasoning prompts. It is available at https://huggingface.co/datasets/Zyphra/prompt-packet.</p>
+<p>The first demo races a single request against two models of similar size. The other three run bulk agent work: writing simulations, reproducing bugs and closing month-end books.</p>
+<p>One request, three models. Each model gets the same prompt, alone on a B200: solve the diffusion equation on a finite rod with Robin boundary conditions. ZAYA1.5-8B-Diffusion finishes in 13.6 seconds, decoding at about 1,500 tokens per second. That is above its prompt-packet average of about 1,200, because draft acceptance rises over long outputs and the packet caps replies at 4,096 tokens. Qwen3.5-4B with DFlash decodes at about 1,070 tokens per second and writes twice as many tokens, finishing in 40.2 seconds. Ling-3.0-Tiny is still reasoning when the clip ends. Both finished answers were verified correct.</p>
+<p>In a recent development, 100 simulation tasks. Each model writes a working simulation from a task description and is graded on hidden test cases (Figure 1). ZAYA1.5-8B-Diffusion solves 87. Qwen3.5-4B with DFlash solves 38 and Ling-3.0-Tiny 22.</p>
+<p>Reproduce 171 real bugs. Each model gets a real issue and the repository it was filed against, from six open-source Python libraries, and must write a test that fails on the buggy version and passes after the upstream fix. ZAYA1.5-8B-Diffusion reproduces 132 and finishes all 171 attempts in 18 minutes. Qwen3.5-4B with DFlash reproduces 91 and Ling-3.0-Tiny 89.</p>
+<p>Close the books. Twenty month-end closes built from real HMRC and Irish government payment data. A close counts only if every answer is right. ZAYA1.5-8B-Diffusion closes 17 of 20; Qwen3.5-4B with DFlash closes 9 and Ling-3.0-Tiny 3.</p>
+<p>ZAYA1.5-8B-Diffusion is open source under Apache 2.0 at https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion. vLLM supports it from day 0 on NVIDIA Blackwell, H200 and DGX Spark and on AMD Instinct MI355X; the model card has the serve commands. A technical report with full training and inference details will follow.</p>
+<p>We would like to thank NVIDIA for their work on the Blackwell decode path, and Inferact and the vLLM community for day-0 serving support.</p>
+<p id="sec-end-902526">In a recent development, 1 We follow TiDAR's training setup but not its decoding scheme. TiDAR and Nemotron-Labs-Diffusion describe a single-forward design that prepares a separate pre-draft for each possible acceptance length. In our tests the extra positions cost more per pass than merging the two passes saves. â©.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-power-genie-agents-with-snomed-ct-and-other-industr-904295.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Power Genie Agents with SNOMED CT and other industry ontologies</a></li><li><a href="industry-news-genie-code-cli-is-generally-available-a-local-codin-904297.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Genie Code CLI is Generally Available: A local coding agent for data and AI</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-us-rail-traffic-surges-the-best-november-ever-904058.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #904058. Latest Update: U.S. Rail Traffic Surges: The Best Novem</a></div>
+        <div><a href="uecl-riga-1-6-atalanta-rowes-first-goals-contribute-to-tennis-sco-901979.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #901979. UECL | Riga 1-6 Atalanta: Rowe’s first goals contribute &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-warsh-lacks-courage-to-press-us-fed-colleagues-to-c-904409.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904409. Industry News: Warsh lacks courage to press U.S. Fed colleagues to cut interest rates, Trump claims
+        </a>
+        
+        <a href="industry-news-bc-private-college-saw-a-near-10m-student-loan-spik-904408.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904408. Industry News: B.C. private college saw a near $10M student loan spike in 2025, FOI documents reveal
+        </a>
+        
+        <a href="industry-news-parti-qubcois-delays-balanced-budget-in-first-fisca-904407.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904407. Industry News: Parti Québécois delays balanced budget in first fiscal update
+        </a>
+        
+        <a href="industry-news-naked-wines-cuts-losses-but-sales-tumble-further-904396.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904396. Industry News: Naked Wines cuts losses but sales tumble further
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

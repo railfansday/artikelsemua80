@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs</title>
+    <meta name="description" content="Project: PLC_SCADA_HMI from a multi-robot painting line example (TIA Portal V19, S7-1500 CPU 1513F-1 PN, MIT-licensed) Tools: TiaLink (Openness gateway) + ">
+    <meta name="keywords" content="tialink, test, automation, portal, stop, didn">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html">
+    <meta property="og:title" content="Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs">
+    <meta property="og:description" content="Project: PLC_SCADA_HMI from a multi-robot painting line example (TIA Portal V19, S7-1500 CPU 1513F-1 PN, MIT-licensed) Tools: TiaLink (Openness gateway) + ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.hubwiz.com%2Fblog%2Fcontent%2Fimages%2F2026%2F12%2Fai-plc-test-emergency-stop-output-hold-cover-800.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.hubwiz.com%2Fblog%2Fcontent%2Fimages%2F2026%2F12%2Fai-plc-test-emergency-stop-output-hold-cover-800.jpg"], "datePublished": "2026-12-11T09:18:04", "dateModified": "2026-12-11T09:24:42.920785", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs", "item": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop t?", "acceptedAnswer": {"@type": "Answer", "text": "Project: PLC_SCADA_HMI from a multi-robot painting line example (TIA Portal V19, S7-1500 CPU 1513F-1 PN, MIT-licensed)\nTools: TiaLink (Openness gateway) + S7-PLCSIM Advanced 6.0 + an AI agent\nConstraint: test only — do not modify the PLC program, do not save the project."}}, {"@type": "Question", "name": "What are the key details about Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop t?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that 200 complete cycles, 0 failures, 0 alarms; the counter went from 1 to 100 and reset exactly on the 100th. Then we asked a question the first round had not asked:."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T09:18:04">
+    <meta property="article:modified_time" content="2026-12-11T09:24:42.920785">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 10 min read (2062 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs%20https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs&url=https://railfansday.github.io/artikelsemua80/artikel/latest-update-ai-tialink-plc-test-automation-in-tia-portal-and-th-903505.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Project: PLC_SCADA_HMI from a multi-robot painting line example (TIA Portal V19, S7-1500 CPU 1513F-1 PN, MIT-licensed)
+Tools: TiaLink (Openness gateway) + S7-PLCSIM Advanced 6.0 + an AI agent
+Constraint: test only — do not modify the PLC program, do not save the project.</li><li style='margin-bottom:6px;'>Industry observers note that 200 complete cycles, 0 failures, 0 alarms; the counter went from 1 to 100 and reset exactly on the 100th.</li><li style='margin-bottom:6px;'>If you press the e-stop right now, does a running output stop?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-903505"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-903505"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-903505"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: AI + TiaLink: PLC test automation in TIA Portal, and the e-stop that didn't stop the outputs" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.hubwiz.com%2Fblog%2Fcontent%2Fimages%2F2026%2F12%2Fai-plc-test-emergency-stop-output-hold-cover-800.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-903505">Project: PLC_SCADA_HMI from a multi-robot painting line example (TIA Portal V19, S7-1500 CPU 1513F-1 PN, MIT-licensed)
+Tools: TiaLink (Openness gateway) + S7-PLCSIM Advanced 6.0 + an AI agent
+Constraint: test only — do not modify the PLC program, do not save the project.</p>
+<p>Industry observers note that 200 complete cycles, 0 failures, 0 alarms; the counter went from 1 to 100 and reset exactly on the 100th. Then we asked a question the first round had not asked:.</p>
+<p>If you press the e-stop right now, does a running output stop?</p>
+<p>According to recent reports, with ES101=1, the raw Q bits of CV-101, RB-101 and RB-102 were still 1. Release the e-stop, and they are still 1. The reason is simple: in Main, the e-stop is only a normally-closed contact in the call condition of Auto_mode / Manu_mode. The contact opens, the function block stops being executed, and the set/reset coils and ordinary coils inside it keep their last value — no rung clears them.</p>
+<p>200 cycles prove nothing about this, because the coverage matrix never had an "e-stop → output" row. What follows is how we turned PLC testing into something that can be interrogated row by row, and how that hole was found and filled.</p>
+<p>PLC programs have three properties that make the usual "interface test" approach a poor fit:.</p>
+<p>In a recent development, so automated testing cannot just be "write variables in bulk". It needs to know what is in the project (blocks, tags, addresses, call relationships); download the program to a virtual PLC and run it; read and write I/Q/M per scan cycle; persist inputs, outputs and timestamps for every step; and return to a clean state to reproduce a failure. The first parts come from the simulator API. The last two come from process — that is human work. The agent just executes it faster.</p>
+<p>The agent is not tied to a specific product: swap in any client that can call MCP or HTTP and the same test suite runs, because the interface lives at the gateway layer, not the agent layer.</p>
+<p>The gateway exposes five groups of capability, ordered by what a test needs:.</p>
+<p>It has been revealed that the interface is deliberately narrow and deep: it does not decide right or wrong for you, but it does turn the PLC into a programmable object. For how PLCSIM Advanced itself starts instances and how the virtual NIC is configured, see PLCSIM Advanced: 5 tips to get started; for how other teams wire a test table plus a simulator API into CI, compare Siemens PLC program testing with PLCSIM Advanced.</p>
+<p>Industry observers note that record the project name, device count and dirty flag; export Main, Auto_mode, Manu_mode and the two instance DBs to XML and hash each with SHA-256; compile once to confirm zero errors. The point is not ceremony — every later assertion can be traced to this exact version of the project. If someone edits the program mid-run, the hashes will not match.</p>
+<p>Recent findings suggest that this is the most important step and the easiest to be lazy about. We were lazy in round one: we saw "manual button" and assumed the output would be set/latched; we saw SIM_* and assumed a "simulation bypass"; we saw ALM_* and assumed the PLC sets it. After the first round produced a pile of "failures", reading the ladder again demonstrated:.</p>
+<p>Expected values must come from the requirement or from the code — never from guessing at names. An agent can read the ladder for you, but the expectations it produces still need human review.</p>
+<p>The order is: create instance → power on → download → run → refresh tags. Two traps:.</p>
+<p>In a recent development, the symbolic tag tells you "what the program thinks". The raw Q area tells you "what the output image is". Only when both agree is the conclusion solid.</p>
+<p>This was the most painful lesson of the round. S/R coils, sequence bits and counters remember the previous run. If you do not clear between cases, you get failures that look like defects but are leftovers. The routine became five steps:.</p>
+<p>Note: writing Q outputs does not reliably clear latched outputs — the write returns success and reads back 1. Clearing Q needs stop → run, or a fresh instance. Interlock bits must be set before the stimulus, otherwise an output that is already on will not be turned off.</p>
+<p>Industry observers note that finally delete the instance, clear storage, confirm the instance list is empty. The project is not saved unless the customer explicitly asks for it.</p>
+<p>People assume test cases are "thought up". In this project a more accurate description is: they are reverse-engineered from the ladder's outputs and conditions.</p>
+<p>Open Auto_mode / Manu_mode and list every ordinary coil, set coil and reset coil, every pulse/delay timer, every counter. Each output is a candidate scenario:.</p>
+<p>According to recent reports, list outputs first because almost all assertions are about outputs. Inputs are only the means.</p>
+<p>Sources indicate that for each output, walk back through the SimaticML Wires: series is AND, an O box is OR, Negated is NOT; for timers look at IN/PT, for counters at CU/PV/R. One more easy mistake: several coils can share the same rung condition — you cannot treat the previous coil's state as the next coil's condition. Write it as one line of pseudocode:.</p>
+<p>Once this is done the scenarios almost surface themselves: every path, every interlock, every negated condition is a point that needs verification.</p>
+<p id="sec-mid-903505">This is not a full cross-product of 51 variables. It is finding the meaningful equivalence classes, boundaries and exceptions inside the condition structure.</p>
+<p>According to recent reports, A scenario is "what to verify", a case is "how exactly to combine it", an assertion is "what counts as passing". Do not collapse the three into one number, or you will not be able to say what you actually tested.</p>
+<p>Assertions must be observable and decidable: symbolic value plus raw Q double read; timing tolerance (±2 scan cycles + 100 ms); invariants (ES=1 → all Q=0, counter value monotonic); state transitions (WP102 → WP103 legal, WP104 → WP101 illegal).</p>
+<p>Then list every coil/branch as a row, fill in the cases, and mark "covered / partial / not covered". This is exactly how ES101 surfaced: in Main it is only a normally-closed contact in a call condition, and the first-round matrix had no row for it. Once the extension round added it, the "e-stop does not stop the outputs" behaviour indicated up.</p>
+<p>How to define pass criteria is the same question as how to accept AI-written PLC code: criteria first, evidence second.</p>
+<p>Automatic mode is a four-station sequence:.</p>
+<p>According to recent reports, that sequence ran 200 times without a problem. The e-stop corresponds to two variables: ES101 (physical e-stop input, %I0.4) and HMI_ES101 (HMI e-stop bit, %M6.2). They appear in the call conditions of Auto_mode / Manu_mode as normally-closed contacts — 0 in normal operation, contact closed, function block called; 1 when pressed, contact open, function block not called.</p>
+<p>In a recent development, the problem is in the words "not called". Once the extension round added the "e-stop during run" scenario, the result was direct:.</p>
+<p>Reproduced twice (physical/HMI × auto/manual), with symbolic values and raw Q area agreeing. The e-stop only prevents fresh starts; it does not stop outputs that are already running.</p>
+<p>According to recent reports, if the machine has no independent hardwired safety circuit, this is a safety defect that must be fixed first. We recorded it as S1. One caveat that has to be stated clearly: this is behaviour in a simulated environment on this one example project, no safety validation was performed, and the conclusion cannot be extrapolated to a real line. F-programs, hardwired e-stop circuits and real I/O faults were out of scope for this round.</p>
+<p>The agent did a lot: read the LAD XML and organise coils, timers, counters and call conditions; generate test steps and bulk read/write scripts; drive the simulation instance, download and run; parse responses, decide pass/fail, write evidence and reports; when it found an anomaly, start a fresh instance and reproduce to rule out test pollution.</p>
+<p>Sources indicate that humans set goals, risk and pass criteria; the agent executes, collects evidence, extends coverage and writes the report. The AI is not an oracle. It is a test operator plus analyst, not a safety sign-off.</p>
+<p>Other traps: after a memory reset, the tag list is marked "not updated", and everything errors out until you refresh; a memory reset does not guarantee timer/counter DBs are cleared, so a fresh instance is safer for repeat tests; measuring timers by HTTP polling the wall clock includes host and gateway stalls, so it cannot be used as PLC timing accuracy.</p>
+<p>Fits: regression runs of the same scenarios after a program change; automating the branches nobody wants to click through manually; boundary tests (99/100/101, 4.9/5.0/5.1 s); evidence retention where every assertion has input, output and timestamp; surfacing safety problems early at the simulation stage.</p>
+<p>Does not fit: replacing safety validation; replacing process validation (when expected values come from the ladder, you prove consistency with the implementation, not compliance with the process requirement); replacing HMI and on-site commissioning; "click around at random" with no pass criteria — that is operation, not testing.</p>
+<p>The process, the criteria and the 15 classes of traps from this round are packaged as an agent skill, tialink-plc-test. Install it and you can say "use tialink-plc-test to write a test plan for this project":.</p>
+<p>It has been revealed that it is also on SkillHub. It is not a "one-click test" script; it fixes the defaults: test only, do not modify; expected values must come from the requirement or the ladder, never guessed from tag names; clear state and read back before every case; set interlocks before stimulus; double-read key conclusions; the e-stop must be verified down to outputs being 0; long runs need a watchdog, and a cold-reset stall is recorded rather than blindly retried; reports distinguish "original failure / retest pass / final verdict". The skill is agent-agnostic: the interface is at the gateway, not in the agent, so any client runs the same process.</p>
+<p>The same project also went through one more exercise — rebuilding this data as a clickable, rotatable single-file 3D scene with three.js, see AI + TiaLink: a TIA Portal project becomes a 3D scene in 80 minutes.</p>
+<p>A project that has passed 200 cycles — why would you say it is fine? Because of a coverage matrix: each row is an output in the program, each column is a combination of conditions. While the e-stop row was empty, 200 smooth cycles meant nothing.</p>
+<p>Industry observers note that take over a PLC program that has to be delivered, and you still have to answer three questions: where do the expected values for this logic come from, which paths did I actually cover, and can I get back to a clean state to reproduce a failure. The first two come from exporting the ladder and building the matrix; the third comes from starting a fresh instance in simulation.</p>
+<p>According to recent reports, on that chain, reading and writing, compiling, downloading to PLCSIM Advanced and reading results back is what TiaLink does: it lets an agent actually operate TIA Portal — connecting through Openness on the machine where TIA Portal is installed, to the project you already have open; reading and writing program blocks and tag tables; import/export; compile; download to the simulated PLC; read results back. A dry run rehearses first, changes land only after compile and simulation pass, errors roll back automatically, and project files never leave the intranet. It supports PLCSIM Advanced directly, so "design cases → deploy → read back → judge" can be handed to an agent end to end, and a failure must name the step and the actual value. No TIA Portal installed? Program-level simulation supports SCL and ladder (LadDoc), per scan cycle, PASS/FAIL per scenario. Two boundaries go with it: it cannot replace whole-machine behaviour, communication and hardware configuration (those still need PLCSIM Advanced), and program fragments go to the cloud — confidential production projects stay on your machine.</p>
+<p>Compiled by the Hubwiz team. Repost with attribution.</p>
+<p id="sec-end-903505">Disclosure: I work on TiaLink — the Openness gateway and the agent harness are my team's tools.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-celestia-price-prediction-can-tia-turn-support-into-a-30-902868.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Celestia Price Prediction: Can TIA Turn Support Into A 30X Rally?</a></li><li><a href="industry-news-i-didnt-expect-kirk-franklins-surprising-response-t-902512.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: I Didn’t Expect Kirk Franklin’s Surprising Response To Druski’s Collect &amp; Praise Coming</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tiaforge/ai-tialink-plc-test-automation-in-tia-portal-and-the-e-stop-that-didnt-stop-the-outputs-2ab2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="pla-soluzione-in-pi-la-scusa-carnevali-e-tutti-ma-non-lui-la-juve-903744.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #903744. &lt;p&gt;La soluzione in più, la scusa Carnevali e “tutti ma </a></div>
+        <div><a href="videocitofono-switchbot-a-9999-rispondi-dal-monitor-senza-aprire--903720.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #903720. Videocitofono SwitchBot a 99,99€, rispondi dal monitor  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-oil-dips-as-us-house-votes-again-to-curb-iran-war-b-904251.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904251. Latest Update: Oil dips as US House votes again to curb Iran war, but the Senate is the real test
+        </a>
+        
+        <a href="tech-report-hack-of-fbi-jobs-portal-compromised-personal-informat-904067.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #904067. Tech Report: Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says
+        </a>
+        
+        <a href="dorsum-debuts-portal-to-help-advisers-serve-clients-with-smaller--903909.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #903909. Dorsum debuts portal to help advisers serve clients with smaller portfolios
+        </a>
+        
+        <a href="the-morning-briefing-dorsum-releases-portal-for-smaller-portfolio-903902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #903902. The Morning Briefing: Dorsum releases portal for smaller portfolios; UK GDP rises 0.6% on AI boost
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
