@@ -198,7 +198,7 @@
 <p>This also made me think about what a secure design would require. Keeping the private key out of public firmware is only the first step. In one firmware image I analyzed, the update process had only CRC32 checks and no signature verification. If a device accepted attacker-modified firmware and that firmware could read its private key, the attacker might be able to make the monitor reveal the key, for example through its display or HDMI interface. A sound design needs authenticated updates and a key that ordinary firmware cannot export, with a protected path for using it.</p>
 <p>According to recent reports, the scale of a leak matters too. If each device had its own secret, a compromise would not affect the vendorâs whole fleet. Building and operating secure provisioning at that scale costs money and engineering effort, which may be especially hard for low-cost displays. I would not be surprised if failures like these eventually prompted an HDCP 3.x redesign that addresses shared secrets and the difficulty of revoking deployed devices. As of December 2026, it is also past time to use something more secure than RSA-1024, especially with all of the chatter about upcoming AI-cryptographic-doom.</p>
 <p id="sec-end-902477">Make sure to check back for the follow-up post where weâll dig into other mechanisms weâve since discovered that also allow discovery of the keys when they are not in the firmware.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-th-701943.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">TeamViewer’s critical RCE flaw could give attackers the keys to the enterprise</a></li><li><a href="latest-update-docker-flaw-lets-anthropic-openai-github-keys-slip--304678.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ledger-users-warned-older-firmware-may-expose-bitcoin-taproot-pri-1001863.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ledger Users Warned: Older Firmware May Expose Bitcoin Taproot Private Keys</a></li><li><a href="teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-th-701943.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">TeamViewer’s critical RCE flaw could give attackers the keys to the enterprise</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -228,20 +228,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="over-800-advisers-now-part-of-sesame-as-network-grows-by-a-third--903914.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #903914. Over 800 advisers now part of Sesame as network grows by a third in two years
+        <a href="ledger-users-warned-older-firmware-may-expose-bitcoin-taproot-pri-1001863.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1001863. Ledger Users Warned: Older Firmware May Expose Bitcoin Taproot Private Keys
         </a>
         
-        <a href="cyber-insurance-prices-stabilize-for-the-most-part-as-ai-related--903858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #903858. Cyber Insurance Prices Stabilize (for the Most Part) as AI-Related Cyber Threats Rise
+        <a href="dont-bet-on-india-taking-a-shine-to-canadian-gold-as-part-of-trad-1002207.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1002207. Don’t bet on India taking a shine to Canadian gold as part of trade deal
         </a>
         
-        <a href="tech-report-arizona-trail-part-5-903389.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #903389. Tech Report: Arizona Trail: Part 5
+        <a href="sharepoint-0-day-exploited-2-months-pre-patch-netscaler-hit-with--1001807.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1001807. SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit
         </a>
         
-        <a href="motherlys-newly-introduced-podcast-is-here-and-its-saying-the-qui-903363.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #903363. Motherly’s newly introduced podcast is here — and it’s saying the quiet part out loud
+        <a href="timothe-chalamet-gives-a-career-best-performance-in-dune-part-thr-1000950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1000950. Timothée Chalamet Gives a Career-Best Performance in Dune: Part Three
         </a>
         
     </div>

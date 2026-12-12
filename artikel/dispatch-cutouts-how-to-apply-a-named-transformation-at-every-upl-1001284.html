@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatch Cutouts: How to Apply a Named Transformation at Every Upload</title>
+    <meta name="description" content="Removing a product photo's background during upload puts processing ahead of the listing deadline; doing it on demand avoids processing photos nobody reque">
+    <meta name="keywords" content="dispatch, cutouts, apply, named, transformation, every">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html">
+    <meta property="og:title" content="Dispatch Cutouts: How to Apply a Named Transformation at Every Upload">
+    <meta property="og:description" content="Removing a product photo's background during upload puts processing ahead of the listing deadline; doing it on demand avoids processing photos nobody reque">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frvj886gwn7g758sbomnv.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Dispatch Cutouts: How to Apply a Named Transformation at Every Upload", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frvj886gwn7g758sbomnv.png"], "datePublished": "2026-12-12T05:48:21", "dateModified": "2026-12-12T05:56:11.323067", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Dispatch Cutouts: How to Apply a Named Transformation at Every Upload", "item": "https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Dispatch Cutouts: How to Apply a Named Transformation at Every Upload?", "acceptedAnswer": {"@type": "Answer", "text": "Removing a product photo's background during upload puts processing ahead of the listing deadline; doing it on demand avoids processing photos nobody requests, but moves that work into the reader's path. TL;DR: for logistics listings that need a prepared photo before dispatch, register an immutable "}}, {"@type": "Question", "name": "What are the key details about Dispatch Cutouts: How to Apply a Named Transformation at Every Upload?", "acceptedAnswer": {"@type": "Answer", "text": "For this walkthrough, I would rehearse a deliberately small dispatch scenario: one seller uploads 2 product photos, the intake queue delivers 1 notification twice, and the listing service requests a photo before its background has been removed. This is a test scenario, not a reported production inci"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T05:48:21">
+    <meta property="article:modified_time" content="2026-12-12T05:56:11.323067">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Dispatch Cutouts: How to Apply a Named Transformation at Every Upload</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 7 min read (1436 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Dispatch Cutouts: How to Apply a Named Transformation at Every Upload%20https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Dispatch Cutouts: How to Apply a Named Transformation at Every Upload&url=https://railfansday.github.io/artikelsemua80/artikel/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upl-1001284.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Removing a product photo's background during upload puts processing ahead of the listing deadline; doing it on demand avoids processing photos nobody requests, but moves that work into the reader's path.</li><li style='margin-bottom:6px;'>For this walkthrough, I would rehearse a deliberately small dispatch scenario: one seller uploads 2 product photos, the intake queue delivers 1 notification twice, and the listing service requests a photo before its background has been removed.</li><li style='margin-bottom:6px;'>Industry observers note that the incident lesson to extract from that exercise is an invariant: a listing may reference a processed photo only after the result for its exact source revision and transformation revision is committed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1001284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1001284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1001284"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Dispatch Cutouts: How to Apply a Named Transformation at Every Upload" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frvj886gwn7g758sbomnv.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1001284">Removing a product photo's background during upload puts processing ahead of the listing deadline; doing it on demand avoids processing photos nobody requests, but moves that work into the reader's path. TL;DR: for logistics listings that need a prepared photo before dispatch, register an immutable named transformation during deployment, bind its revision to every accepted upload, and queue processing after the original is safely stored. Use on-demand processing when the first viewer can tolerate waiting and many originals may never be displayed.</p>
+<p>For this walkthrough, I would rehearse a deliberately small dispatch scenario: one seller uploads 2 product photos, the intake queue delivers 1 notification twice, and the listing service requests a photo before its background has been removed. This is a test scenario, not a reported production incident. The interesting question is which transition permits publication. An accepted upload proves that the original arrived. It doesn't prove that a usable derivative exists.</p>
+<p>Industry observers note that the incident lesson to extract from that exercise is an invariant: a listing may reference a processed photo only after the result for its exact source revision and transformation revision is committed. A successful setup script, a queue acknowledgment, or a matching transformation name cannot substitute for that evidence. This is also how to approach a setup-script request written for Node.js: the lifecycle matters before the SDK syntax. The executable example below uses Go and defines an application contract rather than assuming a particular image service's API.</p>
+<p>Start with the dispatch deadline. If every accepted photo must be ready before a listing becomes eligible for fulfillment, I would choose upload-triggered processing and make readiness a publication condition. Store the original first, then schedule the transformation. Avoid making the upload connection carry the processing lifetime; an interrupted connection should not become the system's only record of pending work.</p>
+<p>On demand is a reasonable alternative when a large share of uploaded photos will never appear in a listing. It changes the waiting point. The first request must either wait for processing or receive an explicit pending state, and simultaneous requests for the same derivative must converge on the same job. Decide that behavior before deploying the route that serves the photo. Otherwise, a burst of listing views can become a burst of equivalent processing requests.</p>
+<p>Deferred processing needs a waiting experience that the listing can actually support.</p>
+<p>Sources indicate that neither policy removes the need for an idempotency key. In this design, the key contains the source's immutable identity, the named transformation, and its immutable revision. A filename alone is insufficient: replacing a seller's photo at the same path must produce a new source identity. Changing the background-removal recipe must produce a new transformation revision, too.</p>
+<p>A repeated notification should change neither the binding nor the job identity.</p>
+<p>The scheduling trade-off is explicit: upload-triggered work consumes processing capacity before demand is known; on-demand work spends some of the viewer's latency allowance. Compare queue age with the remaining publication window, and compare first-view waiting time with the experience the listing promises. Those measurements, rather than a processing unit price, should decide the policy.</p>
+<p>Sources indicate that the following program is a runnable scheduling model. Save it as main.go and run it with go run main.go. It uses only the standard library. It does not remove pixels, store originals, or provide a production queue; the originalStored argument marks an external storage precondition. Its purpose is to make the setup and scheduling decisions executable before connecting a processor.</p>
+<p>Step 1 is setup: create a named, revisioned definition and reject an attempt to reuse that revision for different settings. Step 2 is accept: record which definition applies to the upload and schedule it immediately when the policy is atUpload. Step 3 is demand: reuse that recorded definition to schedule deferred work. The assertions at the end check the duplicate-delivery case and the deferred case.</p>
+<p>It has been revealed that the definition selects PNG because a cutout needs an output format that can retain transparency; MDN's image format guide documents PNG's alpha-channel support. That choice preserves the possibility of a transparent background. It indicates nothing about segmentation quality. Validate the produced image as a separate condition, including dimensions, decodability, and the intended treatment of transparent pixels.</p>
+<p id="sec-mid-1001284">A transparent output can still be the wrong cutout for the product.</p>
+<p>There is an intentional boundary here: remove-background is an application operation identifier. It is not a claim that Go has a background-removal function or that a remote service accepts this recipe. A processor adapter must implement the operation, and a production recipe should pin its relevant model and settings. Changing those settings requires a latest revision. The example's fixed operation and output checks keep an unsupported definition from quietly entering the scheduling model.</p>
+<p>Recent findings suggest that in a deployment, repeat setup safely, confirm the stored definition matches, then activate the upload binding. Have every intake path call the same binding logic, including bulk imports and administrative uploads.</p>
+<p>A web form default alone cannot enforce an every-upload rule.</p>
+<p>The program's mutex protects one process. Nothing survives exit. Treat those limits as the next implementation boundary: persist the binding and a pending job in one transaction, with a uniqueness constraint on the complete job identity. Have a dispatcher deliver pending rows to workers and record delivery progress. If the process stops after storing the original but before that transaction, a reconciler needs a durable inventory of accepted originals from which to recover the missing binding. Without that recovery path, the word “every” is an assumption.</p>
+<p>Now run the worker side against the same identity. It should load the pinned recipe, claim the job with an expiring lease, process the stored source, validate the result, and commit the result reference before marking the job ready. A duplicate delivery should find the existing ready result and acknowledge it. If a worker loses its lease, require a matching lease generation when it commits so that an older attempt cannot replace a newer result. This is where the scheduling model stops being sufficient. A single pending flag cannot distinguish an abandoned attempt from a finished one, and a deduplicated enqueue does not establish exactly-once processing. Use durable job states and make result publication conditional. Retrying a timed-out computation may be acceptable; publishing a derivative against the wrong source revision is not. For example, if attempt A pauses until its lease expires and attempt B completes the same job, resuming A must not give it permission to overwrite B's committed result. Check that permission at commit time, not merely when A starts.</p>
+<p>An expired worker must lose its right to publish.</p>
+<p>For the walkthrough, expect two distinct job identities despite repeated notifications. Keep the deferred upload pending until demand schedules it. Add integration checks that interrupt a worker after writing its output but before committing its result, and that replace a source photo while an older revision is processing. The expected outcome is precise: the replacement listing never becomes ready because an older source finished.</p>
+<p>Measure the boundary users care about: elapsed time from original acceptance to a validated, publishable photo. Break it into queue wait and processing duration so that an operator can tell which part consumed the dispatch window. Track the oldest pending job, failed validations, retry attempts, and listings waiting on a derivative. Keep individual source identities in job records or logs rather than making each one a metric label.</p>
+<p>For rollout, assign a small cohort of upcoming uploads to the new recipe revision and inspect both image quality and readiness time before widening it. Retain previous revision bindings for work already accepted. Rolling back the active definition should change future bindings; it should not silently change the meaning of queued jobs. This makes the setup script a release boundary with an observable result, rather than an unexamined prerequisite.</p>
+<p>Don't require a cutout before publication if the listing explicitly permits the original photo while processing continues. In that case, give the original and processed derivative distinct states and references so the fallback is intentional. Similarly, an archive whose photos are rarely viewed may justify on-demand scheduling even when upload-triggered work would shorten first-view latency.</p>
+<p>The final decision belongs to the listing contract: must the photo be ready before dispatch, or may the first viewer wait? Choose the trigger from that answer. Keep the immutable recipe binding, duplicate suppression, and committed-result check in either design. Scheduling can change; the identity of the promised photo must remain unambiguous.</p>
+<p id="sec-end-1001284">The image format reference supports the transparency decision. The language references describe the standard-library primitives used in the executable scheduling model.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-leading-digital-transformation-when-you-dont-contro-701946.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Leading digital transformation when you don’t control every business decision</a></li><li><a href="breaking-celtics-stifle-listless-spurs-to-secure-nba-cup-jayson-t-1000041.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Celtics stifle listless Spurs to secure NBA Cup; Jayson Tatum named MVP</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/zorvyngale1729/dispatch-cutouts-how-to-apply-a-named-transformation-at-every-upload-1fko" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-internal-health-dashboard-vs-external-uptime-monito-1001282.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1001282. Latest Update: Internal Health Dashboard vs External Up</a></div>
+        <div><a href="i-was-the-human-relay-passing-formulas-between-ais-last-year-micr-1001286.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1001286. I was the human relay passing formulas between AIs last &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-leading-digital-transformation-when-you-dont-contro-701946.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #701946. Latest Update: Leading digital transformation when you don’t control every business decision
+        </a>
+        
+        <a href="latest-update-grocery-store-loyalty-is-decreasing-and-every-visit-1002085.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1002085. Latest Update: Grocery Store Loyalty Is Decreasing And Every Visit Is A Chance To Win Customers Back
+        </a>
+        
+        <a href="why-health-insurance-eligibility-data-goes-stale-every-january-1002052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1002052. Why Health Insurance Eligibility Data Goes Stale Every January
+        </a>
+        
+        <a href="tech-report-we-wont-stop-every-attack-australia-under-siege-as-ha-1002004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1002004. Tech Report: "We Won't Stop Every Attack": Australia Under Siege As Hacks Spread To Banking, Retail, And Government
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
