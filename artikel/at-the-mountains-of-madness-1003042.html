@@ -194,7 +194,7 @@
 <p>It has been revealed that it will also violently explode if not built with position-independent code, which is a little unusual for an executable. The reason for this is interesting â it turns out that the kernel will map the program that is to be loaded into the address space of the loader itself, even though it will never run there. No, I donât know why the kernel does this.</p>
 <p>Great, no standard library. We will write a C program like God intended: using raw system calls, intrinsics, and a little inline assembly. Unfortunately that is not the most productive programming environment, so we cheat and have our meta-loader actually just bootstrap the loading process, and defer all the hard work to aâ¦ shell script which we exec. This totally works. Yes, after all that it really genuinely works. This program has never let us down. If you want to try it, weâve open-sourced it here and turned it into a tiny NixOS module thatâs trivial to enable. Enjoy!</p>
 <p id="sec-end-1003042">Well, it almost works. When you do this you suddenly create a new problem for yourself â if the original command was run with LD_PRELOAD set, you want that to apply to the program youâre launching, not the shell you spawn to run phase 2 of your meta-loader. The solution is this wonderful line of code.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="eritreans-flee-to-the-mountains-as-military-call-up-intensifies-901751.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Eritreans flee to the mountains as military call-up intensifies</a></li><li><a href="latest-update-man-lost-in-mountains-for-three-days-drinks-his-own-903580.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Man lost in mountains for three days drinks his own sweat to survive after being attacked by bees</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-mountains-never-speak-faith-and-righteousness-echo--1004710.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Mountains Never Speak, Faith and Righteousness Echo Across Time</a></li><li><a href="eritreans-flee-to-the-mountains-as-military-call-up-intensifies-901751.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Eritreans flee to the mountains as military call-up intensifies</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://antithesis.com/blog/madness/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -224,6 +224,10 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-mountains-never-speak-faith-and-righteousness-echo--1004710.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1004710. Latest Update: Mountains Never Speak, Faith and Righteousness Echo Across Time
+        </a>
+        
         <a href="latest-update-man-lost-in-mountains-for-three-days-drinks-his-own-903580.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #903580. Latest Update: Man lost in mountains for three days drinks his own sweat to survive after being attacked by bees
         </a>
@@ -234,10 +238,6 @@
         
         <a href="brighton-were-cruising-against-monaco-then-came-two-minutes-of-ma-901875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #901875. Brighton were cruising against Monaco. Then came two minutes of madness
-        </a>
-        
-        <a href="eritreans-flee-to-the-mountains-as-military-call-up-intensifies-901751.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #901751. Eritreans flee to the mountains as military call-up intensifies
         </a>
         
     </div>

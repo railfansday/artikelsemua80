@@ -4,7 +4,7 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 12 Dec 2026 22:37:05 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 13:28:52 -0000</lastBuildDate>
     
             <item>
                 <title>How we ship terabyte LLM models 50x faster</title>
@@ -61,6 +61,12 @@
                 <description>Sources indicate that AI is now a resource every tech giant has to manage, much like compute or energy. The difference is how swiftly it has arrived. Coding agents have spread across engineering teams in a matter of months, and many enterprise AI cost graphs now look like hockey ...</description>
             </item>
             <item>
+                <title>Placer.ai goes real-time with Databricks</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/placerai-goes-real-time-with-databricks-1004718.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/placerai-goes-real-time-with-databricks-1004718.html</guid>
+                <description>According to recent reports, placer.ai helps retailers, commercial real estate firms and local governments understand how people move through the physical world. To serve those insights in its product, Placer.ai ran several serving systems next to its lakehouse: an embedded Spark...</description>
+            </item>
+            <item>
                 <title>Tech Report: AI agents are finding deception technology hard to resist</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-ai-agents-are-finding-deception-technology-hard-to-re-204011.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-ai-agents-are-finding-deception-technology-hard-to-re-204011.html</guid>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/4-practices-to-help-balance-ai-implementation-203969.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/4-practices-to-help-balance-ai-implementation-203969.html</guid>
                 <description>Organizations are entering a latest phase of AI adoption. Experimenting with emerging technology has paved the way for AI to become a foundational part of how a business operates. That means putting the technology in the hands of employees across functions, integrating it into ev...</description>
-            </item>
-            <item>
-                <title>Breaking: Spotting an AI policy nobody can use</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/breaking-spotting-an-ai-policy-nobody-can-use-203960.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/breaking-spotting-an-ai-policy-nobody-can-use-203960.html</guid>
-                <description>According to recent reports, this summer, EY surveyed 202 senior AI decision-makers at US public companies with more than $1 billion in revenue and found that 98% had a formal AI governance process in place. Nearly half bypassed that process when a deployment was urgent. Industry...</description>
             </item>
 </channel>
 </rss>
