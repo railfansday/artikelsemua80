@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Astro Performance Workflows Reviewable with perf-astro</title>
+    <meta name="description" content="According to recent reports, an Astro page can be small in source code and still ship too much work to the browser. Render-blocking CSS, an unhelpful font ">
+    <meta name="keywords" content="make, astro, performance, workflows, reviewable, perf">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html">
+    <meta property="og:title" content="Make Astro Performance Workflows Reviewable with perf-astro">
+    <meta property="og:description" content="According to recent reports, an Astro page can be small in source code and still ship too much work to the browser. Render-blocking CSS, an unhelpful font ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Feylhv9sw2brle2mwc7yj.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Make Astro Performance Workflows Reviewable with perf-astro", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Feylhv9sw2brle2mwc7yj.png"], "datePublished": "2026-12-15T10:09:38", "dateModified": "2026-12-15T10:11:47.686436", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Make Astro Performance Workflows Reviewable with perf-astro", "item": "https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Make Astro Performance Workflows Reviewable with perf-astro?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, an Astro page can be small in source code and still ship too much work to the browser. Render-blocking CSS, an unhelpful font loading strategy, a large LCP image, or an analytics script that loads before the reader interacts can turn a fast-looking project into a slow fi"}}, {"@type": "Question", "name": "What are the key details about Make Astro Performance Workflows Reviewable with perf-astro?", "acceptedAnswer": {"@type": "Answer", "text": "Tech Leads Club Agent Skills gives AI coding agents repeatable workflows for problems like this. The perf-astro skill is a focused playbook for Astro projects: it turns performance advice into a review of the Astro integration setup, document head, build output, and measurement plan."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T10:09:38">
+    <meta property="article:modified_time" content="2026-12-15T10:11:47.686436">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Make Astro Performance Workflows Reviewable with perf-astro</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 5 min read (1026 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Make Astro Performance Workflows Reviewable with perf-astro%20https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Make Astro Performance Workflows Reviewable with perf-astro&url=https://railfansday.github.io/artikelsemua80/artikel/make-astro-performance-workflows-reviewable-with-perf-astro-1103398.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, an Astro page can be small in source code and still ship too much work to the browser.</li><li style='margin-bottom:6px;'>Tech Leads Club Agent Skills gives AI coding agents repeatable workflows for problems like this.</li><li style='margin-bottom:6px;'>Sources indicate that the skill is for Astro-specific optimization, not a generic Lighthouse lecture.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1103398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1103398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1103398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Make Astro Performance Workflows Reviewable with perf-astro" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Feylhv9sw2brle2mwc7yj.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1103398">According to recent reports, an Astro page can be small in source code and still ship too much work to the browser. Render-blocking CSS, an unhelpful font loading strategy, a large LCP image, or an analytics script that loads before the reader interacts can turn a fast-looking project into a slow first visit.</p>
+<p>Tech Leads Club Agent Skills gives AI coding agents repeatable workflows for problems like this. The perf-astro skill is a focused playbook for Astro projects: it turns performance advice into a review of the Astro integration setup, document head, build output, and measurement plan.</p>
+<p>Sources indicate that the skill is for Astro-specific optimization, not a generic Lighthouse lecture. Its documented boundary is key: use it for an Astro site, use perf-web-optimization for broader web performance work, and use perf-lighthouse when the main task is running or interpreting audits.</p>
+<p>Given an Astro project, the skill directs the agent to check five concrete areas:.</p>
+<p>The useful result is a review tied to project files: missing checks, proposed edits, build evidence, and a measurement command. The skill itself does not produce a magic score or replace a real audit. After the agent's work, a person still needs to inspect the generated page, confirm that the integrations fit the deployment mode, compare measurements under a consistent device and network profile, and decide whether visual or behavioral tradeoffs are acceptable.</p>
+<p>Sources indicate that imagine a marketing site built with Astro. The page is mostly static, but the hero uses a large image, the layout imports a global stylesheet, Google Fonts are loaded in the head, and an analytics snippet is included on every page. The team reports that the page feels slow on mobile even though the repository is small.</p>
+<p>Industry observers note that A generic prompt might produce a grab bag of suggestions. perf-astro gives the agent a tighter investigation:.</p>
+<p>That sequence matters because a minified bundle cannot fix a blocking stylesheet, and preloading every image can make resource contention worse. The agent should explain which evidence supports each change.</p>
+<p>According to recent reports, the official supported-agent catalog lists the current targets and their project directories. This tutorial uses OpenAI Codex, whose project skills live in .codex/skills.</p>
+<p>From the root of an Astro project, run:.</p>
+<p>The current CLI installation was smoke-tested with version 1.6.3 and created .codex/skills/perf-astro/SKILL.md. Appending --global installs the skill for every project on the machine instead of only the current project.</p>
+<p>According to recent reports, in the Codex chat, use the exact skill name and describe the outcome you want. $perf-astro is the explicit Codex skill invocation; it is not a terminal command.</p>
+<p>According to recent reports, if you use another supported agent, follow that agent's current selection mechanism from the catalog. Do not assume that $perf-astro, a slash command, or plain text selects a skill in every IDE.</p>
+<p>Industry observers note that the skill's quick setup uses two integrations. The first targets critical CSS, while the second compresses final output:.</p>
+<p id="sec-mid-1103398">Industry observers note that this is a starting point, not a universal patch. The Astro integrations guide confirms that integrations are added through the integrations array and that package-specific configuration still matters. The Compress documentation also notes that it processes generated output and should be placed last in the integration list for best results. Ask the agent to reconcile those details with the project's existing integrations before accepting an edit.</p>
+<p>Industry observers note that the layout review is equally specific. A useful head section can provide a font fallback, load remote fonts without blocking the initial render, preload the actual hero image, and defer analytics until interaction or a timeout. The skill's example looks like this:.</p>
+<p>It has been revealed that do not paste this blindly. The font family, hero path, language, fallback behavior, and analytics policy belong to the application. A good agent response should identify those project-specific decisions instead of claiming that the example is already correct.</p>
+<p>The following is an illustrative shape for an agent response, not a captured result from a particular repository:.</p>
+<p>Industry observers note that the crucial property is traceability. Every recommendation should point to a file, a build artifact, or a measurement. "Make it faster" is not a verification criterion.</p>
+<p>Run the project's production build first:.</p>
+<p>According to recent reports, look for the integration output and inspect the generated HTML and CSS. astro-critters should report what it inlined during the build. Confirm that the result contains the expected critical styles and that the rest of the stylesheet is still available to the page.</p>
+<p>Then measure a deployed or locally served production page:.</p>
+<p>In a recent development, the Lighthouse documentation describes the report as a set of indicators and explains that failed audits point toward possible improvements. Capture a baseline and a post-change run with the same URL, device mode, and test conditions. Check the LCP element, render-blocking resources, font behavior, and total transfer rather than focusing only on the headline score.</p>
+<p>Human verification still matters:.</p>
+<p>Once the first pass is complete, keep the agent inside the skill's boundaries with focused follow-ups:.</p>
+<p>The value is not that the agent knows the words "LCP" or "critical CSS." The value is the bounded checklist and the Astro context: the integration points, the Layout.astro patterns, the output of the production build, and the explicit distinction between optimizing an Astro project and running a Lighthouse audit.</p>
+<p>In a recent development, that boundary also prevents a common failure mode. If the project is not Astro, perf-astro is the wrong tool. If the task is to interpret a report, use the performance-audit skill instead. If the task spans caching, bundles, images, and framework-agnostic Core Web Vitals, choose a broader performance skill.</p>
+<p>This tutorial was researched and drafted with AI assistance. The installation command, skill behavior, supported-agent links, and examples were checked against the current Tech Leads Club Agent Skills pages and the linked Astro, Compress, and Lighthouse documentation. Review generated code and measure your own production pages before deploying changes.</p>
+<p id="sec-end-1103398">Which Astro route would you audit first: the page with the largest LCP image, the page with the most third-party code, or the page with the clearest mobile regression?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="diagnosing-serverless-job-performance-a-practitioners-guide-to-qu-301547.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Diagnosing serverless job performance: A practitioner&#x27;s guide to query performance insights</a></li><li><a href="industry-news-water-firms-to-knock-209m-off-household-bills-over--1104527.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Water firms to knock £209m off household bills over poor performance – Ofwat</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/techleadsclub/make-astro-performance-workflows-reviewable-with-perf-astro-1b61" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="asset-triage-for-cve-2026-133303-versions-cpe-support-and-hidden--1103394.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1103394. Asset Triage for CVE-2026-133303: Versions, CPE, Suppor</a></div>
+        <div><a href="correlating-zendesk-csat-and-stripe-churn-without-bi-tools-1103399.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1103399. Correlating Zendesk CSAT and Stripe Churn Without BI To &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-finger-gate-olympic-gold-rock-league-upcoming-lineu-1104555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1104555. Latest Update: Finger-Gate, Olympic gold, Rock League, upcoming lineups make for intriguing curling year
+        </a>
+        
+        <a href="industry-news-water-firms-to-knock-209m-off-household-bills-over--1104527.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1104527. Industry News: Water firms to knock £209m off household bills over poor performance – Ofwat
+        </a>
+        
+        <a href="next-gen-leadership-readiness-confidence-is-not-performance-1104472.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1104472. Next-Gen Leadership Readiness: Confidence Is Not Performance
+        </a>
+        
+        <a href="tech-report-how-ai-can-make-wealth-management-advisors-more-valua-1104403.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1104403. Tech Report: How AI can make wealth management advisors more valuable
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604263. Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer</a></li><li style="margin-bottom:5px;"><a href="fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604266. FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees</a></li><li style="margin-bottom:5px;"><a href="databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801443. Databricks Expands Middle East Presence with Latest Office in the UAE</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

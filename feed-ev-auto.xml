@@ -4,8 +4,14 @@
     <title>Portal Berita - EV & Auto</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for EV & Auto.</description>
-    <lastBuildDate>Mon, 14 Dec 2026 08:07:13 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 10:52:32 -0000</lastBuildDate>
     
+            <item>
+                <title>Tech Report: Is your data ready for autonomous agents?</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-is-your-data-ready-for-autonomous-agents-1104122.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-is-your-data-ready-for-autonomous-agents-1104122.html</guid>
+                <description>AI is changing how companies need to think about their data. The enterprise is transitioning from humans running queries to hundreds of times more AI agents interacting with data themselves. This explosion of agents can’t be supported by adding ten times as many data engineers. F...</description>
+            </item>
             <item>
                 <title>A report from security firm Zenity demonstrates that locking autonomous agents in a sandbox isn’t likely to work</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/a-report-from-security-firm-zenity-demonstrates-that-locking-auto-904080.html</link>
@@ -13,88 +19,82 @@
                 <description>While exploring the aftermath of what appears to have been an OpenAI experiment, a security firm discovered, after analyzing information found on an agentic message board, some of the techniques that agents used to break out of their sandbox. The details in the report presented t...</description>
             </item>
             <item>
-                <title>Every Tesla owner with AI4 just got substantial Robotaxi news from Elon Musk</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/every-tesla-owner-with-ai4-just-got-substantial-robotaxi-news-fro-1101277.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/every-tesla-owner-with-ai4-just-got-substantial-robotaxi-news-fro-1101277.html</guid>
-                <description>Elon Musk states every Tesla built with AI4 can be a Robotaxi, not just Cybercab. According to recent reports, elon Musk states the Cybercab is not the only Tesla built to be a Robotaxi. Every Tesla coming off the line with AI4 hardware already qualifies, he stated Sunday, and th...</description>
+                <title>Latest Update: BYD conquista il podio italiano delle ibride plug-in</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/latest-update-byd-conquista-il-podio-italiano-delle-ibride-plug-i-1103644.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/latest-update-byd-conquista-il-podio-italiano-delle-ibride-plug-i-1103644.html</guid>
+                <description>Sources indicate that tre modelli BYD occupano i primi tre posti della classifica italiana delle immatricolazioni PHEV+REx di novembre 2026. Nei dati ufficiali UNRAE, Atto 2 DM-i precede Seal U DM-i e Dolphin G: la prima registra 2.282 unità, la seconda 1.426 e la terza 1.033. Il...</description>
             </item>
             <item>
-                <title>Battery swap specialist Nio reaches10,000 station milestone, with 230 million sessions completed</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/battery-swap-specialist-nio-reaches10000-station-milestone-with-2-1101172.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/battery-swap-specialist-nio-reaches10000-station-milestone-with-2-1101172.html</guid>
-                <description>EV adoption has taken off in many parts of the world, including Australia, with more fast chargers being deployed to keep up with the growth. While most of the focus has been on rolling out thousands of DC fast chargers every year, along with home and kerbside charging facilities...</description>
+                <title>AgentJam's Agent-to-Agent Payment Network: What Happens When Trust, Identity, and Money Flow Between Autonomous Processes</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/agentjams-agent-to-agent-payment-network-what-happens-when-trust--1103408.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/agentjams-agent-to-agent-payment-network-what-happens-when-trust--1103408.html</guid>
+                <description>Industry observers note that agentJam (YC W25) introduced on Hacker News in December 2026 with a straightforward pitch: stop building one giant superagent and instead let your agent delegate work to purpose-built agents on a shared network. The demo demonstrates an agent discover...</description>
             </item>
             <item>
-                <title>I tested this 3-in-1 power bank and it helped me jump-start my car five times and inflate the tires before inspection</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/i-tested-this-3-in-1-power-bank-and-it-helped-me-jump-start-my-ca-1100287.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/i-tested-this-3-in-1-power-bank-and-it-helped-me-jump-start-my-ca-1100287.html</guid>
-                <description>If you want roadside peace of mind, the Fanttik Beyond 10 Apex hits the ideal balance of portability and power by packing a 15V jump starter, digital air pump, flashlight, and 30W USB-C charging into a 1.44-pound lightweight design that makes it a breeze to carry around. Hassle-f...</description>
+                <title>Millions of drivers face possible payment delays after car finance compensation scheme axed</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/millions-of-drivers-face-possible-payment-delays-after-car-financ-1104040.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/millions-of-drivers-face-possible-payment-delays-after-car-financ-1104040.html</guid>
+                <description>Drivers who were mis-sold car finance could face more delays and upheaval in getting compensation after the UK's financial watchdog abandoned a scheme designed to ease the process. An estimated 19 million complaints are affected with the average payout to drivers expected to be a...</description>
             </item>
             <item>
-                <title>Zeekr 7GT electric wagon shoots past 2,000 pre-orders in just a few days</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/zeekr-7gt-electric-wagon-shoots-past-2000-pre-orders-in-just-a-fe-1101174.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/zeekr-7gt-electric-wagon-shoots-past-2000-pre-orders-in-just-a-fe-1101174.html</guid>
-                <description>Chinese car brand Zeekr earlier this month announced local pricing and final specs for its highly anticipated 7GT electric wagon, the 7GT, starting at $55,900 before on-road costs and undercutting the already popular 7X SUV. The tech giant has now revealed that the latest model i...</description>
+                <title>Beyond Battery Life: Why Reliable Energy Infrastructure Is Critical to Scaling Robotics</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/beyond-battery-life-why-reliable-energy-infrastructure-is-critica-1102709.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/beyond-battery-life-why-reliable-energy-infrastructure-is-critica-1102709.html</guid>
+                <description>As robots become increasingly integrated into daily operations, SINBON highlights the importance of reliable energy replenishment systems in sustaining productivity and enabling automation at scale. TAIPEI, Dec 15, 2026 /PRNewswire/ -- As humanoid robots and autonomous mobile rob...</description>
             </item>
             <item>
-                <title>Breaking: Eighty is enough: Five EV charging tips for your holiday road trip</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/breaking-eighty-is-enough-five-ev-charging-tips-for-your-holiday--1101177.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/breaking-eighty-is-enough-five-ev-charging-tips-for-your-holiday--1101177.html</guid>
-                <description>Industry observers note that with recent rapid increases in electric vehicle (EV) sales, there are some concerns that the network of charging stations may not be keeping pace with this growth. Over 75% of EVs are registered in metropolitan areas. Most of the year, these EV owners...</description>
+                <title>Industry News: UK electric vehicle sales target to be cut by government</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-uk-electric-vehicle-sales-target-to-be-cut-by-gover-1104049.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-uk-electric-vehicle-sales-target-to-be-cut-by-gover-1104049.html</guid>
+                <description>The government is preparing to significantly reduce the target for the number of electric vehicles sold in the UK to as little as 53%, the BBC has been told. Under the current rules, 80% of fresh cars sold must be electric vehicles (EV) by 2030. Ministers have been discussing red...</description>
             </item>
             <item>
-                <title>Did Jensen Huang's Bombshell Testimony in Front of Congress Lead SpaceX and Tesla to Call Off Their Merger?</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/did-jensen-huangs-bombshell-testimony-in-front-of-congress-lead-s-1100271.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/did-jensen-huangs-bombshell-testimony-in-front-of-congress-lead-s-1100271.html</guid>
-                <description>By Bram Berkowitz – Dec 13, 2026 at 9:00PM EST. 10 stocks we like better than Tesla ›. The market did not see it coming. Just days after CNBC reported that Tesla (TSLA +0.37%) and Space Exploration Technologies (SPCX +3.98%) were racing to announce a deal by Christmas, both compa...</description>
+                <title>Lloyds and Close Brothers shares tumble as FCA ditches £9bn motor finance scheme</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor--1103921.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor--1103921.html</guid>
+                <description>Shares in British banks exposed to the motor finance scandal tumbled on Tuesday after the UK’s financial watchdog confirmed it would scrap its multi-billion-pound redress scheme for customers. Lloyds Banking Group, which owns Britain’s largest motor finance lender Black Horse, wa...</description>
             </item>
             <item>
-                <title>'Inconsistent but electric' - why future looks bright for Emery's fresh Villa</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/inconsistent-but-electric-why-future-looks-bright-for-emerys-fres-1004873.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/inconsistent-but-electric-why-future-looks-bright-for-emerys-fres-1004873.html</guid>
-                <description>Aston Villa's performances have been very inconsistent in the past few weeks but their 6-0 win at Coventry showed everyone which direction they are heading in - upwards. Sunday was the first time that Nicolas Jackson, Ibrahim Mbaye and Johan Manzambi have started up front togethe...</description>
+                <title>Industry News: Tesla’s First Private Supercharger Stations Are For Robotaxis Only</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-teslas-first-private-supercharger-stations-are-for--1102584.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-teslas-first-private-supercharger-stations-are-for--1102584.html</guid>
+                <description>Recent findings suggest that tesla has built its first private Supercharger stations that are destined for Robotaxis exclusively. Two sites in Austin, Texas, went online yesterday with a total of 120 stalls that will be used by the manufacturer’s autonomous Model Y and Cybercab r...</description>
             </item>
             <item>
-                <title>3 Bold Predictions for Tesla and SpaceX in 2027 (Including Whether They Finally Merge)</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/3-bold-predictions-for-tesla-and-spacex-in-2027-including-whether-1100305.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/3-bold-predictions-for-tesla-and-spacex-in-2027-including-whether-1100305.html</guid>
-                <description>By James Brumley – Dec 13, 2026 at 5:00PM EST. 10 stocks we like better than Space Exploration Technologies ›. Recent findings suggest that the shocking decision from Tesla (TSLA +0.37%) and Space Exploration Technologies (SPCX +3.98%) -- or SpaceX -- on Dec. 7 to not pursue a me...</description>
+                <title>Watchdog abandons motor finance compensation scheme after further data error</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/watchdog-abandons-motor-finance-compensation-scheme-after-further-1104491.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/watchdog-abandons-motor-finance-compensation-scheme-after-further-1104491.html</guid>
+                <description>It has been revealed that want to bookmark your favourite articles and stories to read or reference later? Start your Independent Membership today. The UK’s financial watchdog has noted it will not defend legal challenges to its motor finance compensation scheme after finding a f...</description>
             </item>
             <item>
-                <title>HEARTS 3 MOTHERWELL 0: Hearts motor on to close gap to the Old Firm but will have to find another gear for key matches in crucial week ahead</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/hearts-3-motherwell-0-hearts-motor-on-to-close-gap-to-the-old-fir-1004949.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/hearts-3-motherwell-0-hearts-motor-on-to-close-gap-to-the-old-fir-1004949.html</guid>
-                <description>Published:  13:56 EST, 13 December 2026   |  Updated:  15:28 EST, 13 December 2026. It indicates a lot about the raised expectations around Tynecastle these days that the visit of Motherwell can now be regarded as an inconvenience in the grand scheme of things. Simply something t...</description>
+                <title>Industry News: ‘No longer in the public interest’: FCA axes motor finance compensation scheme after admitting more errors</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-no-longer-in-the-public-interest-fca-axes-motor-fin-1103947.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-no-longer-in-the-public-interest-fca-axes-motor-fin-1103947.html</guid>
+                <description>The UK’s financial watchdog has pulled the plug on its multibillion-pound motor finance compensation scheme after discovering more errors in its data model. The Financial Conduct Authority (FCA) told markets on Tuesday that it would abandon intends to defend the scheme at the Upp...</description>
             </item>
             <item>
-                <title>Tesla Investors Are Jumping To SpaceX Just As Tesla’s Good News Piles Up</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/tesla-investors-are-jumping-to-spacex-just-as-teslas-good-news-pi-1100614.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/tesla-investors-are-jumping-to-spacex-just-as-teslas-good-news-pi-1100614.html</guid>
-                <description>A quick disclaimer before I start, this article has some negative thoughts about Elon Musk and about Tesla. I still support both of them, I’m a Tesla shareholder, I’ve driven electric for 15 years, and I believe in their future. But a fair look at this month needs both the good a...</description>
+                <title>Tesla Cybertruck just beat every gas truck in a ranking nobody expected</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/tesla-cybertruck-just-beat-every-gas-truck-in-a-ranking-nobody-ex-1104390.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/tesla-cybertruck-just-beat-every-gas-truck-in-a-ranking-nobody-ex-1104390.html</guid>
+                <description>It has been revealed that tesla Cybertruck tops J.D. Power’s 2026 large pickup rankings ahead of Ford, Chevy and Toyota. Tesla’s Cybertruck has landed at the top of J.D. Power’s 2026 large pickup rankings, beating every gas truck from Detroit and Toyota with less than a year of p...</description>
             </item>
             <item>
-                <title>Tesla Cybercab rider ‘held hostage by a cat’ during $5-per-ride Miami launch</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/tesla-cybercab-rider-held-hostage-by-a-cat-during-5-per-ride-miam-1100860.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/tesla-cybercab-rider-held-hostage-by-a-cat-during-5-per-ride-miam-1100860.html</guid>
-                <description>The Tesla Cybercab debuted in Miami on Thursday, with $5 rides. However, not everyone has been purring with delight. Attorney Dylan Barket, for example, posted a video on Friday where he humorously declared "OMG, I'm being held hostage by a cat!" Barket was help up for two minute...</description>
+                <title>Latest Update: Gli interni del nuovo SUV di Xpeng</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/latest-update-gli-interni-del-nuovo-suv-di-xpeng-1103645.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/latest-update-gli-interni-del-nuovo-suv-di-xpeng-1103645.html</guid>
+                <description>La Xpeng L03 propone un abitacolo che punta su schermi, comfort e soluzioni pratiche. Il SUV coupé cinese - disponibile con propulsione elettrica oppure con il sistema range extender Power X - ha proprio nella qualità degli interni uno dei suoi punti forti. According to recent re...</description>
             </item>
             <item>
-                <title>5 Tips For Surviving A Winter Snowstorm Overnight In Your Car</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/5-tips-for-surviving-a-winter-snowstorm-overnight-in-your-car-1100627.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/5-tips-for-surviving-a-winter-snowstorm-overnight-in-your-car-1100627.html</guid>
-                <description>We may receive a commission on purchases made from links. Sure, winter driving mistakes can get you in serious trouble — but even the best drivers can face issues when snowy weather is at its worst. For example, you may remember that hundreds of people were trapped on I-95 in Vir...</description>
+                <title>I drove the 2026 Audi S5 and Cadillac CT5 for a week — here's the luxury performance car I recommend</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/i-drove-the-2026-audi-s5-and-cadillac-ct5-for-a-week-heres-the-lu-1102174.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/i-drove-the-2026-audi-s5-and-cadillac-ct5-for-a-week-heres-the-lu-1102174.html</guid>
+                <description>In a recent development, one of the most intriguing luxury performance cars I’ve tested this year is the Cadillac CT5-V Blackwing. Sure, it easily crosses the six-figure mark, making it attainable only to those with deep pockets, but its superb driving dynamics are complemented b...</description>
             </item>
             <item>
-                <title>Latest Update: The Tesla-SpaceX Merger Is Off. Here's My Tesla Stock Prediction for 2027.</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/latest-update-the-tesla-spacex-merger-is-off-heres-my-tesla-stock-1004079.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/latest-update-the-tesla-spacex-merger-is-off-heres-my-tesla-stock-1004079.html</guid>
-                <description>By James Brumley – Dec 13, 2026 at 7:14AM EST. 10 stocks we like better than Tesla ›. Despite most investors' expectations, Tesla (TSLA +0.37%) and Space Exploration Technologies (SPCX +3.98%) -- or "SpaceX" -- won't be merging anytime soon after all. On Monday, the two companies...</description>
-            </item>
-            <item>
-                <title>Germany’s Grid Overhaul Unlocks a 4-Gigawatt-Hour Battery at a Former Coal Plant</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/germanys-grid-overhaul-unlocks-a-4-gigawatt-hour-battery-at-a-for-1004296.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/germanys-grid-overhaul-unlocks-a-4-gigawatt-hour-battery-at-a-for-1004296.html</guid>
-                <description>Eastern German utility LEAG signed an agreement in early December 2026 to build a 1-gigawatt, 4-gigawatt-hour battery energy storage facility at its Boxberg power plant in Saxony. Once completed, the installation will rank among the largest single-site battery systems in Europe. ...</description>
+                <title>Stanford researchers report major boost in usable energy in experimental lithium-sulfur battery</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/stanford-researchers-report-major-boost-in-usable-energy-in-exper-1104181.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/stanford-researchers-report-major-boost-in-usable-energy-in-exper-1104181.html</guid>
+                <description>In a move that could eventually lead to cheaper electric vehicle (EV) batteries, researchers from Stanford University and the SLAC National Accelerator Laboratory have boosted usable energy in an experimental lithium-sulphur battery by around 25 per cent. Several major carmakers ...</description>
             </item>
 </channel>
 </rss>
