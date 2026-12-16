@@ -10,6 +10,8 @@
 - [JSON Feed](https://railfansday.github.io/artikelsemua80/feed.json): JSON Feed 1.1 endpoint
 
 ## Latest Articles
+- [Introducing Ontology Manager: The control plane for your enterprise ontology](https://railfansday.github.io/artikelsemua80/artikel/introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html) (Wed, 12/16)
+- [Introducing Unity Ontology: the open, governed context layer for enterprise AI](https://railfansday.github.io/artikelsemua80/artikel/introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html) (Wed, 12/16)
 - [Building Databricks’ cross-cloud billing and rating engine](https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html) (Wed, 12/16)
 - [Latest Update: Running real-time analytics directly on Postgres storage](https://railfansday.github.io/artikelsemua80/artikel/latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html) (Wed, 12/09)
 - [Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse](https://railfansday.github.io/artikelsemua80/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html) (Wed, 12/09)
@@ -208,5 +210,3 @@
 - [Securing the physical flow of commerce: a retail leader’s resilience imperative](https://railfansday.github.io/artikelsemua80/artikel/securing-the-physical-flow-of-commerce-a-retail-leaders-resilienc-403577.html) (December 2)
 - [Breaking: How to charm your CFO on cybersecurity ROI](https://railfansday.github.io/artikelsemua80/artikel/breaking-how-to-charm-your-cfo-on-cybersecurity-roi-304680.html) (December 2)
 - [Latest Update: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes](https://railfansday.github.io/artikelsemua80/artikel/latest-update-docker-flaw-lets-anthropic-openai-github-keys-slip--304678.html) (December 2)
-- [The flaw arrives on Friday. The authority arrives on Monday](https://railfansday.github.io/artikelsemua80/artikel/the-flaw-arrives-on-friday-the-authority-arrives-on-monday-304668.html) (December 2)
-- [Latest Update: 7 agentic AI pitfalls hiding behind successful pilots](https://railfansday.github.io/artikelsemua80/artikel/latest-update-7-agentic-ai-pitfalls-hiding-behind-successful-pilo-304665.html) (December 2)

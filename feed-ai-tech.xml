@@ -4,8 +4,14 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 06:36:29 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 17:55:31 -0000</lastBuildDate>
     
+            <item>
+                <title>Introducing Unity Ontology: the open, governed context layer for enterprise AI</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html</guid>
+                <description>The gap in enterprise AI isn't model intelligence — it's business context. Models can reason, write code and orchestrate workflows, yet they still guess at how your business actually works. Give them the right context and the difference is dramatic: this year, Genie, powered by G...</description>
+            </item>
             <item>
                 <title>Building Databricks’ cross-cloud billing and rating engine</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/as-artex-fuels-machine-speed-attacks-microsoft-unveils-ai-agents--204002.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/as-artex-fuels-machine-speed-attacks-microsoft-unveils-ai-agents--204002.html</guid>
                 <description>Microsoft has issued fresh details on ARTEX, the open-source AI tool suspected of being used in the recent breach of an unclassified CIA system, while showing how its newly launched multi-agent offering, Microsoft Perception, can help identify exposure and prioritize remediation....</description>
-            </item>
-            <item>
-                <title>Trojanized AI coding skills steal credentials and propagate malware</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/trojanized-ai-coding-skills-steal-credentials-and-propagate-malwa-203993.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/trojanized-ai-coding-skills-steal-credentials-and-propagate-malwa-203993.html</guid>
-                <description>A security firm is reporting a massive malicious AI coding skills campaign that delivers a Windows trojan to steal sensitive data and credentials and distribute copies of the malware to its victims. Dubbed TrojanPony by the AIR Research team who discovered it, the campaign, ongoi...</description>
             </item>
 </channel>
 </rss>

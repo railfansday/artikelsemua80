@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design a thread-safe logger: the low-level design interview walkthrough</title>
+    <meta name="description" content="The request to design a thread-safe logger sounds like a one-liner — take a string, stick a timestamp on it, print it. For a single-threaded script that is">
+    <meta name="keywords" content="design, thread, safe, logger, level, interview">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html">
+    <meta property="og:title" content="Design a thread-safe logger: the low-level design interview walkthrough">
+    <meta property="og:description" content="The request to design a thread-safe logger sounds like a one-liner — take a string, stick a timestamp on it, print it. For a single-threaded script that is">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gve86b589i3rbpc9zt9.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Design a thread-safe logger: the low-level design interview walkthrough", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gve86b589i3rbpc9zt9.jpeg"], "datePublished": "2026-12-16T17:28:48", "dateModified": "2026-12-16T17:29:48.126930", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Design a thread-safe logger: the low-level design interview walkthrough", "item": "https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Design a thread-safe logger: the low-level design interview walkthrough?", "acceptedAnswer": {"@type": "Answer", "text": "The request to design a thread-safe logger sounds like a one-liner — take a string, stick a timestamp on it, print it. For a single-threaded script that is exactly what it is. But the interview asks you to build the logging library that sits underneath a service handling thousands of requests at onc"}}, {"@type": "Question", "name": "What are the key details about Design a thread-safe logger: the low-level design interview walkthrough?", "acceptedAnswer": {"@type": "Answer", "text": "The round turns on two decisions that have nothing to do with formatting strings. First, how you shape the classes so a latest destination — a network socket, a database, a cloud sink — can be added without editing the logger itself; that is the difference between a design that bends and one that br"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T17:28:48">
+    <meta property="article:modified_time" content="2026-12-16T17:29:48.126930">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Design a thread-safe logger: the low-level design interview walkthrough</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 10 min read (1982 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Design a thread-safe logger: the low-level design interview walkthrough%20https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Design a thread-safe logger: the low-level design interview walkthrough&url=https://railfansday.github.io/artikelsemua80/artikel/design-a-thread-safe-logger-the-low-level-design-interview-walkth-1204003.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The request to design a thread-safe logger sounds like a one-liner — take a string, stick a timestamp on it, print it.</li><li style='margin-bottom:6px;'>The round turns on two decisions that have nothing to do with formatting strings.</li><li style='margin-bottom:6px;'>It has been revealed that A thread-safe-logger round runs about 60 minutes in a shared editor — you type the classes and interfaces while you talk, and the interviewer interrupts.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1204003"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1204003"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1204003"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Design a thread-safe logger: the low-level design interview walkthrough" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gve86b589i3rbpc9zt9.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1204003">The request to design a thread-safe logger sounds like a one-liner — take a string, stick a timestamp on it, print it. For a single-threaded script that is exactly what it is. But the interview asks you to build the logging library that sits underneath a service handling thousands of requests at once: many threads calling log() at the same instant, multiple destinations for the output, formats that change per environment, and a hard rule that two log lines must never shred into each other on disk. That is an object-modelling and concurrency problem, not a print statement — which is why thread safe logger low level design is one of the most common LLD prompts.</p>
+<p>The round turns on two decisions that have nothing to do with formatting strings. First, how you shape the classes so a latest destination — a network socket, a database, a cloud sink — can be added without editing the logger itself; that is the difference between a design that bends and one that breaks on the first follow-up. Second, what happens when a hundred threads log at once: do you wrap every write in a lock and make callers wait on disk I/O, or do you hand the lines to a queue and let one background thread do the writing so the request path never blocks? This walkthrough follows the path a strong candidate types out — requirements, the core classes, the class design, then the deep dives — and at each step it names the follow-up the interviewer uses to tell a memorised answer from an engineer who has actually built this.</p>
+<p>It has been revealed that A thread-safe-logger round runs about 60 minutes in a shared editor — you type the classes and interfaces while you talk, and the interviewer interrupts. It is a favourite because the one-line problem opens onto deep water fast: the moment you write logger.log(level, message), the question becomes where does that line go, who else is calling this right now, and what stops two of them colliding — and every answer after that (sinks, formatters, filtering, locking, async) compounds. Get the class boundaries and the concurrency story clean and you have shown the whole discipline in one problem.</p>
+<p>The interviewer rarely lets "format the string and write it to a file" stand. "Two threads call log() at the same microsecond — walk me through what lands in the file, character by character." That question — correctness under concurrency on a design that is otherwise just a formatter — is the one a copied answer can never rehearse, and the one this round is really testing.</p>
+<p>The rounds here are modelled on how the loop runs, not scraped from any candidate's recall. What matters for prep is the shape: a blank editor, a clock, and a follow-up after every class you name.</p>
+<p>Every low-level design answer fits the same spine. Say it out loud at the start so the interviewer knows you have a strategy, then walk it:.</p>
+<p>The score is not "right or wrong design." A good LLD debrief reads on four dimensions, and every move below maps to one: problem solving (did you model a sink as an interface so a latest destination is a new class, not an edit), communication (did you say why the logger is a singleton in one sentence), technical execution (is the write actually thread-safe, and does async not drop lines on shutdown), and time management (did you spend your 60 minutes on extensibility and concurrency, not on the timestamp format). Reading a walkthrough teaches the design; it does not teach you to deliver it on the clock while someone pushes back.</p>
+<p>Spend the first few minutes here. Jumping to classes before you have scoped the problem is the fastest way to design the wrong logger.</p>
+<p>The sentence that earns points: "The formatting is the easy part — the system is really an extensible pipeline from many calling threads to many destinations, and it has to stay correct when they all fire at once." Say that and you have framed the entire design before naming a class.</p>
+<p>Name the nouns first, interfaces before implementations. The whole design is six pieces, and each has one job:.</p>
+<p>Calling Appender and Formatter interfaces out loud is the move the interviewer is listening for — it is what lets the next two decisions (newly introduced sinks, new formats) happen without touching Logger.</p>
+<p>Now the wiring. Logger has-a list of Appender, each Appender has-a Formatter, and both Appender and Formatter are interfaces with concrete implementations — composition over inheritance throughout.</p>
+<p>The skeleton, with the level-threshold check and the fan-out made explicit:.</p>
+<p>Note what Logger.log does not do: it never formats a string and never touches a file. It checks the threshold, wraps the line in an immutable LogMessage, and fans out. Every concrete decision lives behind an interface — which is exactly what makes the deep dives possible.</p>
+<p>According to recent reports, this is the first decision that actually decides the round, because it is where extensibility is won or lost. Three patterns carry the design, and naming each with the problem it solves is the senior signal.</p>
+<p>"I want to add a destination that ships logs to a monitoring service over the network — how much of your code changes?" The right answer is "one fresh class implementing Appender, registered in the factory config — Logger, the formatters and the other appenders are untouched." That is Strategy plus open/closed doing its job; a candidate whose Logger has an if (type == FILE) branch cannot give that answer.</p>
+<p id="sec-mid-1204003">LLD
+Amazon · Thread-Safe Logger · 60 min
+Defend the logger's class design and patterns out loud.</p>
+<p>This is the core of the round, and the decision most candidates under-think. The class design can be perfect and you still fail here if two threads can corrupt a line. There are two answers, and the strong candidate offers both and names the tradeoff.</p>
+<p>The synchronous answer: serialize the write. The shared mutable state is the destination — one file, one console stream. If two threads call write at once, their bytes interleave. The minimal fix is to make each appender's append method synchronized (or guard the write with a lock), so one line is fully written before the next begins. This is correct and simple, and for low-volume logging it is enough. The follow-up that breaks it: "Now the write is to a slow disk and ten threads are blocked waiting on the lock while serving requests — what did logging just cost you?" The answer is latency — every caller now waits on I/O.</p>
+<p>The better answer: producer-consumer with a single writer. Decouple the calling threads from the I/O. Each call to log() builds the LogMessage and enqueues it on a thread-safe queue (a BlockingQueue) — a fast, non-blocking-ish operation — and returns immediately. A single background writer thread drains the queue and writes to the appenders. Because exactly one thread ever touches the destination, writes are naturally serialized with no per-call lock on the hot path, and callers never wait on disk. Two details the interviewer will dig for:.</p>
+<p>"Logging is on my request's critical path and it is making p99 latency spike — fix it without losing lines." Move to the producer-consumer design: callers enqueue and return, one writer thread does the I/O off the hot path, the queue is bounded with an explicit full-policy, and a shutdown drain guarantees nothing in flight is lost. Name the single-writer-serializes-writes insight — that is the whole point.</p>
+<p>LLD
+Amazon · Thread-Safe Logger · 60 min
+Walk the async thread-safe pipeline out loud.</p>
+<p>In a recent development, scan the probes from each deep dive and they rhyme. Master these five and you are ready for a version of the question that is not drawn exactly like this one.</p>
+<p>Each maps to a debrief dimension. Reading this list teaches you the answers; it does not teach you to deliver them while someone interrupts — that only comes from saying them out loud.</p>
+<p>You do not need fifty designs. You need this one cold and the framework automatic, so the next "design X" LLD is just upcoming nouns in the same four steps.</p>
+<p>Recent findings suggest that this logging library is the LLD cousin of the distributed logging system HLD round — same word, different altitude; you can find that walkthrough and the rest of the design catalogue in the Zynter blog. Once the logger is automatic, the same spine carries the other LLD prompts.</p>
+<p>Recent findings suggest that follow the four-step LLD framework. Clarify requirements (log at DEBUG/INFO/WARN/ERROR, fan out to console and file, pluggable formatting, level filtering, thread-safe, optionally async); identify the core classes (Logger, LogLevel, LogMessage, the Appender and Formatter interfaces with concrete implementations, LoggerFactory); design the relationships (Logger has-many Appender, each Appender has-a Formatter, both are interfaces); then deep-dive the two decisions that matter — the patterns that keep it extensible and the concurrency model that keeps it correct. Finish on the follow-ups about network sinks, blocking I/O and shutdown.</p>
+<p>Industry observers note that the shared mutable state is the destination — one file or one stream — so two threads writing at once can interleave their bytes. The simple fix is to serialize each appender's write with a lock or a synchronized method, so one line finishes before the next starts. The stronger design decouples callers from I/O: each log() call enqueues an immutable LogMessage on a thread-safe bounded queue and returns, and a single background writer thread drains the queue and writes. Because exactly one thread ever touches the destination, writes are serialized with no lock on the caller's hot path.</p>
+<p>Three carry it. Singleton (usually via a factory) gives one shared, configured logger across the process. Strategy makes Formatter and Appender interfaces, so a new format or destination is a new class plugged in at configuration time — the open/closed principle in practice, with Logger never changing. Level filtering can be a single threshold comparison or, when rules stack, a Chain of Responsibility where each filter decides pass, drop or next. Naming each pattern with the problem it solves is what separates a senior answer from a memorised list.</p>
+<p>Sources indicate that synchronous logging puts disk or network I/O on the caller's critical path, so under load every request thread waits on the logger and p99 latency spikes. Asynchronous logging moves the I/O off the hot path: callers enqueue a message and return, and a background thread writes. The risks are two, and an interviewer will probe both — the queue can grow without bound under a log storm, so it must be bounded with an explicit full-policy (block, drop-newest, or drop-oldest-and-count), and lines still in the queue can be lost if the process exits, so a clean shutdown must drain the queue and flush every appender.</p>
+<p>Reading a walkthrough is not the same as defending a design while someone interrupts. On Zynter, the LLD track runs live voice rounds modelled on how real low-level design loops run — you type the classes and interfaces while a voice interviewer pushes with the follow-ups above one at a time, then gives you a debrief on problem solving, communication, technical execution, and time management. The score is a practice signal, not a hiring decision.</p>
+<p>Recent findings suggest that pick the Thread-Safe Logger round, type the `Logger → Appender → Formatter` design in the editor, and defend it out loud to a voice interviewer that keeps asking "how much changes to add a sink?" and "two threads log at once — do the lines interleave?" — then read the debrief. Zynter.ai is on-demand mock interviews modelled on real company loops, with 150+ rounds across 20 companies including the LLD design track (Sep 2026).</p>
+<p id="sec-end-1204003">Practise the Thread-Safe Logger LLD round →
+Browse all interview tracks.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="omari-kellyman-interview-xabi-alonso-told-me-to-show-my-true-leve-1200090.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Omari Kellyman interview: ‘Xabi Alonso told me to show my true level away from Chelsea’</a></li><li><a href="industry-news-a-marvel-employee-responded-to-funny-thread-about-p-1102394.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: A Marvel Employee Responded To Funny Thread About People Who Know Who Is Gonna Die In Doomsday</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gowthampotureddi/design-a-thread-safe-logger-the-low-level-design-interview-walkthrough-6g5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="mountains-to-sea-trail-fully-reopens-2-years-and-tens-of-thousand-1203919.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1203919. Mountains to Sea Trail Fully Reopens 2 Years and Tens o</a></div>
+        <div><a href="my-cdn-was-on-and-not-one-of-my-pages-came-from-cache-1204005.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1204005. My CDN was on, and not one of my pages came from cache &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="omari-kellyman-interview-xabi-alonso-told-me-to-show-my-true-leve-1200090.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1200090. Omari Kellyman interview: ‘Xabi Alonso told me to show my true level away from Chelsea’
+        </a>
+        
+        <a href="soft-data-finally-catches-down-us-manufacturing-pmi-plunges-to-10-1204796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204796. "Soft" Data Finally Catches Down: US Manufacturing PMI Plunges To 10-Month Low As Factory Output Falls
+        </a>
+        
+        <a href="latest-update-trumps-handling-of-ai-gets-low-marks-from-most-vote-1204777.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204777. Latest Update: Trump's handling of AI gets low marks from most voters, CNBC survey shows
+        </a>
+        
+        <a href="industry-news-salesforce-named-a-leader-in-the-2026-gartner-magic-1204723.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204723. Industry News: Salesforce Named a Leader in the 2026 Gartner® Magic Quadrant™ for AI-Augmented Low-Code Application Platforms
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

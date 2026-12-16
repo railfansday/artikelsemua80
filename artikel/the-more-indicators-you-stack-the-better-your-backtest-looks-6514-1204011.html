@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control</title>
+    <meta name="description" content="Every trading chat has the same screenshot: three indicators on a chart, a list of arrows, and a winrate somewhere between 75 and 90%. The rule is always a">
+    <meta name="keywords" content="indicators, stack, better, backtest, looks, rules">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html">
+    <meta property="og:title" content="The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control">
+    <meta property="og:description" content="Every trading chat has the same screenshot: three indicators on a chart, a list of arrows, and a winrate somewhere between 75 and 90%. The rule is always a">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy93gywz8jff3eu77zq3a.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy93gywz8jff3eu77zq3a.png"], "datePublished": "2026-12-16T17:26:55", "dateModified": "2026-12-16T17:29:49.870313", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control", "item": "https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding The more indicators you stack, the better your backtest looks: 65,143 rules and ?", "acceptedAnswer": {"@type": "Answer", "text": "Every trading chat has the same screenshot: three indicators on a chart, a list of arrows, and a winrate\nsomewhere between 75 and 90%. The rule is always a stack — \"RSI leaves the zone, Stochastic agrees, price is\nabove the middle band\" — and the settings are always slightly unusual: RSI 21 instead "}}, {"@type": "Question", "name": "What are the key details about The more indicators you stack, the better your backtest looks: 65,143 rules and ?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that we wanted to know what such a stack is worth, so we did what the screenshot authors do, only on purpose and\nat scale: took every indicator a trading chart offers, tried their settings, built rules from one, two and\nthree of them, and kept the best. 65,143 rules. Then we che"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T17:26:55">
+    <meta property="article:modified_time" content="2026-12-16T17:29:49.870313">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 6 min read (1231 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control%20https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control&url=https://railfansday.github.io/artikelsemua80/artikel/the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Every trading chat has the same screenshot: three indicators on a chart, a list of arrows, and a winrate
+somewhere between 75 and 90%.</li><li style='margin-bottom:6px;'>It has been revealed that we wanted to know what such a stack is worth, so we did what the screenshot authors do, only on purpose and
+at scale: took every indicator a trading chart offers, tried their settings, built rules from one, two and
+three of them, and kept the best.</li><li style='margin-bottom:6px;'>Industry observers note that the short version is in one picture.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1204011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1204011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1204011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy93gywz8jff3eu77zq3a.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1204011">Every trading chat has the same screenshot: three indicators on a chart, a list of arrows, and a winrate
+somewhere between 75 and 90%. The rule is always a stack — "RSI leaves the zone, Stochastic agrees, price is
+above the middle band" — and the settings are always slightly unusual: RSI 21 instead of 14, levels 40/60
+instead of 30/70.</p>
+<p>It has been revealed that we wanted to know what such a stack is worth, so we did what the screenshot authors do, only on purpose and
+at scale: took every indicator a trading chart offers, tried their settings, built rules from one, two and
+three of them, and kept the best. 65,143 rules. Then we checked the winners on data they hadn't seen,
+and ran the whole search a second time on a market where we know there is nothing to find.</p>
+<p>Industry observers note that the short version is in one picture. The rest of the post is how the search was built so that the picture
+can be trusted.</p>
+<p>About 2.96 million one-minute candles: 101 synthetic "OTC" assets (quotes generated by the broker, not
+taken from an exchange) and 21 regular currency pairs, recorded from a trading chart between July 24 and
+September 17, 2026. Two-, three- and five-minute bars are built from the minutes. A trade is a fixed-time
+bet on direction: it opens at a bar's close and is settled 1 or 3 bars later. With the payout of those
+assets you need to win about 53 trades out of 100 to break even, so every rule is measured against 53%,
+not 50%.</p>
+<p>The chart offers 31 indicators. We added two composites drawn from the same lines (a fast/slow moving
+average cross and the ADX lines). Each indicator gets a few events and a few settings — periods and zone
+levels — and that gives 310 variants of "event + settings".</p>
+<p>They come in two kinds, and mixing them up is the first trap:.</p>
+<p>Industry observers note that A rule is one trigger plus zero, one or two confirmations. An earlier version of our search allowed
+"trigger + trigger", which means two rare events on the very same bar. Such rules fire a few times a month,
+their winrate is pure noise, and they float to the top of every ranking. Only states confirm now.</p>
+<p>Four indicators are left out altogether: fractals, ZigZag, the Ichimoku cloud and Fractal Chaos Bands. Their point on the chart becomes known only several bars after the bar it's drawn on. On a finished chart
+they look prophetic, and testing them honestly needs a full recalculation on every bar.</p>
+<p>Recent findings suggest that all triples of 310 variants with all directions, timeframes and expiries come to tens of millions of rules. The problem isn't the run time. With that many attempts the best row is guaranteed to be noise, and no
+statistics afterwards will tell you which one isn't. So the search is a funnel, and every step looks only
+at the first half of the data:.</p>
+<p>The second half is not touched until the verdict.</p>
+<p>In a recent development, the first version of the funnel ranked by winrate, and the top was always the same kind of row: 500
+trades, 56%. Its 95% interval runs from about 51 to 60 — it's a rule we know almost nothing about. Ranking
+by the lower bound of the interval moves rules with many trades up and lucky small samples down:.</p>
+<p>The second line matters too. A rule that is reliably wrong is as good as one that is reliably right: you
+just trade the opposite. So inverted rules compete on equal terms, which doubles the chances of fooling
+ourselves and has to be paid for in the verdict.</p>
+<p id="sec-mid-1204011">Sources indicate that the halves are split by the number of bars, not by calendar. Our archive has a recording gap, and a
+split by date would have given one half far fewer bars than the other.</p>
+<p>This is the part we'd keep if we could keep only one. Every third asset gets a twin: an honest random walk
+with the same timestamps, the same starting price, the same spread of returns and the same price step. The next bar's direction depends on nothing at all. Then the whole funnel runs on the twins — its own
+selection on the first half, its own verdict on the second.</p>
+<p>If the search finds anything there, the search is broken, and its findings on the real data mean nothing. A unit test on a hand-made case checks one function. This checks the interaction of all of them: the split,
+the selection, the inversions, the thresholds.</p>
+<p>Recent findings suggest that on the OTC assets, 170,362 rows (rule × timeframe × expiry × direction) passed the selection on the first
+half. Edges confirmed on the second half: 0. Inverse edges: 0. Regular pairs: 0 and 0. The control
+found nothing either, so the zeros can be trusted.</p>
+<p>Industry observers note that the interesting number isn't the zero. It's how the winners behaved. For each step of the funnel we took
+the 15 best rules and compared their average winrate on the half they were picked on with the half they
+weren't:.</p>
+<p>Every indicator added to the stack buys a few points of winrate on the half it was fitted to. On the
+other half all three groups fall back to a coin. And the random walk, which has no structure by
+construction, produces the same staircase: 52, 56, 59% on the selection half.</p>
+<p>It has been revealed that so the extra points don't measure the indicators. They measure the size of the search. A third indicator
+with its settings multiplies the number of rules you try, and the maximum of more tries is higher. That is
+the whole mechanism behind the screenshot with 80%: a selection winrate shown as a result.</p>
+<p>The natural reply is that one rule can't fit everything, but every asset has its own. We checked that too:
+for each OTC asset its own best rule on the first half, judged on the second.</p>
+<p>Sources indicate that A quarter of the OTC assets "kept" their rule. Taken alone, those 24 assets would make a nice article. The
+random walk kept its rules on almost half of its assets. With 100–200 trades per asset per half, a run of
+luck above 53% is common, and it's exactly as common on noise. A list of "assets where the rule still works"
+is a list of coin flips that landed well.</p>
+<p>Sources indicate that one requirement made this section possible at all: a rule enters the per-asset cut only if it gives at
+least 40 trades per half on an average asset. The best three-indicator rules fire about once a day per
+asset, which is some thirty trades in four weeks. Our first run let them in and the per-asset table came out
+empty: no asset had enough trades to be judged.</p>
+<p>According to recent reports, our previous post used the same split-and-control approach on a betting system:
+180 martingale setups on 3 million candles. Questions about the method are welcome in the comments.</p>
+<p id="sec-end-1204011">This article was written with the help of AI: the measurements, the code and the decisions are ours, the
+AI helped to put them into words and to translate.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="sovereign-ai-strategic-control-across-your-stack-403557.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Sovereign AI: Strategic control across your stack</a></li><li><a href="the-11-most-interesting-and-random-gta-6-side-quests-satan-aliens-1202708.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The 11 most interesting (and random) GTA 6 side-quests: Satan, aliens, dog island, and more</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/7trade/the-more-indicators-you-stack-the-better-your-backtest-looks-65143-rules-and-a-random-walk-1442" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="show-dev-spek-ai-agents-for-app-store-and-google-play-optimizatio-1204010.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1204010. Show DEV: Spek – AI agents for App Store and Google Pla</a></div>
+        <div><a href="breaking-why-is-your-website-so-slow-my-cat-wants-answers-1204012.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1204012. Breaking: Why Is Your Website So Slow? My Cat Wants Ans &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="sovereign-ai-strategic-control-across-your-stack-403557.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #403557. Sovereign AI: Strategic control across your stack
+        </a>
+        
+        <a href="breaking-air-line-pilots-push-to-reverse-fatigue-rules-exemption--1204877.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204877. Breaking: Air line pilots push to reverse fatigue rules exemption for some airlines
+        </a>
+        
+        <a href="industry-news-ford-pushes-carney-for-stronger-home-invasion-self--1204875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204875. Industry News: Ford pushes Carney for stronger home invasion self-defence rules in letter
+        </a>
+        
+        <a href="breaking-how-to-gain-a-competitive-business-advantage-through-bet-1204829.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204829. Breaking: How To Gain A Competitive Business Advantage Through Better Decision-Making
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

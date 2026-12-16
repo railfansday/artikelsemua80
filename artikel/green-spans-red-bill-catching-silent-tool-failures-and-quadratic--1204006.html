@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing</title>
+    <meta name="description" content="Sentry Agent Tracing Challenge Submission. According to recent reports, the dashboard highlighted zero errors. All four model calls finished with stop. All">
+    <meta name="keywords" content="green, spans, bill, catching, silent, tool">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html">
+    <meta property="og:title" content="Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing">
+    <meta property="og:description" content="Sentry Agent Tracing Challenge Submission. According to recent reports, the dashboard highlighted zero errors. All four model calls finished with stop. All">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7fjwczn3i2a8giz13s8o.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7fjwczn3i2a8giz13s8o.png"], "datePublished": "2026-12-16T17:28:11", "dateModified": "2026-12-16T17:29:48.878142", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing", "item": "https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the dashboard highlighted zero errors. All four model calls finished with stop. All eight tool spans were green. Yet by Turn 3 of a routine HTTP 504 investigation, the incident triage agent had burned 31,261 tokens on gemini-3.5-flash-lite to answer three short on-call q"}}, {"@type": "Question", "name": "What are the key details about Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, two bugs were working together, and neither demonstrated up in top-level request monitoring. A defensive tool wrapper was catching UnknownService lookup errors and returning an empty list with span.status = \"ok\", hiding broken retries behind green spans. At the same time"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T17:28:11">
+    <meta property="article:modified_time" content="2026-12-16T17:29:48.878142">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 9 min read (1877 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing%20https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing&url=https://railfansday.github.io/artikelsemua80/artikel/green-spans-red-bill-catching-silent-tool-failures-and-quadratic--1204006.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, the dashboard highlighted zero errors.</li><li style='margin-bottom:6px;'>According to recent reports, two bugs were working together, and neither demonstrated up in top-level request monitoring.</li><li style='margin-bottom:6px;'>Recent findings suggest that instrumenting the agent with sentry-sdk==3.1.0 Agent Tracing (gen_ai.invoke_agent, gen_ai.execute_tool, gen_ai.chat, and gen_ai.conversation.id) isolated both bugs in the span waterfall and Conversations replay.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1204006"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1204006"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1204006"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Green Spans, Red Bill: Catching Silent Tool Failures and Quadratic Token Growth with Sentry Agent Tracing" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7fjwczn3i2a8giz13s8o.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1204006">Sentry Agent Tracing Challenge Submission.</p>
+<p>According to recent reports, the dashboard highlighted zero errors. All four model calls finished with stop. All eight tool spans were green. Yet by Turn 3 of a routine HTTP 504 investigation, the incident triage agent had burned 31,261 tokens on gemini-3.5-flash-lite to answer three short on-call questions, and Turn 3 alone was feeding 10,809 input tokens back into the model.</p>
+<p>According to recent reports, two bugs were working together, and neither demonstrated up in top-level request monitoring. A defensive tool wrapper was catching UnknownService lookup errors and returning an empty list with span.status = "ok", hiding broken retries behind green spans. At the same time, the conversation loop was appending raw tool JSON verbatim across turns, turning a single fallback log dump into quadratic input-token growth.</p>
+<p>Recent findings suggest that instrumenting the agent with sentry-sdk==3.1.0 Agent Tracing (gen_ai.invoke_agent, gen_ai.execute_tool, gen_ai.chat, and gen_ai.conversation.id) isolated both bugs in the span waterfall and Conversations replay. Fixing them surfaced the masked UnknownService failure and cut live input tokens by roughly 80% while keeping diagnostic accuracy intact.</p>
+<p>IncidentTriage is a three-turn SRE triage agent in Python 3.12 investigating a synthetic production alert (AL-482: an elevated HTTP 504 rate on POST /v2/checkout/confirm starting around 14:00Z), structured so masked tool errors and uncompacted context compound across turns:.</p>
+<p>The agent queries three deterministic local telemetry tools (query_logs, get_deploy_diff, get_metrics) backed by fixtures/checkout_timeout.json. The telemetry store also models a valid zero-row service (payments-ledger, verified in the unit tests) so healthy empty queries stay distinct from lookup failures. Three interchangeable backends are supported: live Google Gemini REST (gemini-3.5-flash-lite), any OpenAI-compatible local GPU server (vLLM, Ollama, llama.cpp), and an offline deterministic httpx.MockTransport for $0 CI verification and causal ablations.</p>
+<p>All 13 unit tests, span invariants, and offline ablations run locally with zero API keys:.</p>
+<p>To stream a live matched Baseline vs. Fixed pair into Sentry using gemini-3.5-flash-lite (hard-capped at &lt;= 14 LLM calls with pacing):.</p>
+<p>Instrumenting the harness against sentry-sdk==3.1.0 surfaced four SDK details worth knowing before shipping an agent to production.</p>
+<p>Sources indicate that in SDK 3.x with Span Streaming enabled (trace_lifecycle: "stream" on ingested spans), sentry_sdk.start_span() no longer takes op= as a keyword argument. Operation names belong in attributes["sentry.op"], using OP.GEN_AI_INVOKE_AGENT, OP.GEN_AI_EXECUTE_TOOL, and OP.GEN_AI_CHAT, alongside OpenTelemetry GenAI semantic attributes (gen_ai.operation.name, gen_ai.agent.name, gen_ai.tool.name, gen_ai.usage.*).</p>
+<p>One catch from reading the SDK source: data_collection={"gen_ai": {"inputs": True, "outputs": True}} is only checked automatically by built-in integrations, not by manual sentry_sdk.start_span() calls. Manual spans must inspect sentry_sdk.get_client().options["data_collection"]["gen_ai"] themselves if you want opt-out redaction to work reliably.</p>
+<p>Inspecting sentry-sdk==3.1.0's installed integrations showed why mixing auto-instrumentation with a hand-rolled tool loop gets messy. Both GoogleGenAIIntegration and OpenAIIntegration still emit legacy gen_ai.request.messages and gen_ai.response.text attributes, neither owns custom invoke_agent wrappers, and both only patch their official Python client libraries rather than raw httpx REST adapters (which would instead emit HTTPXIntegration spans under default_integrations=True).</p>
+<p>To keep one OpenTelemetry GenAI schema across Gemini, OpenAI-compatible local models, and offline CI tests, I initialized Sentry with default_integrations=False, disabled provider retries so every gen_ai.chat span maps 1:1 to a real outbound generation attempt, and emitted the span tree manually (src/triage/tracing.py):.</p>
+<p>The custom CapturingTransport wraps Sentry's standard HttpTransport so the test suite can inspect serialized v2 span envelopes locally while live runs stream identical envelopes to Sentry.</p>
+<p>Passing raw Python list or dict values into gen_ai.input.messages or gen_ai.output.messages falls through the SDK's attribute formatter to safe_repr, emitting Python string syntax instead of valid JSON. Serializing message arrays, gen_ai.system_instructions, gen_ai.tool.definitions, gen_ai.tool.call.arguments, and gen_ai.tool.call.result with json.dumps(..., ensure_ascii=False) keeps every payload parseable in Sentry's AI Spans and Conversations views.</p>
+<p>I also set server_name="incident-triage-worker" and stripped process.command_args in before_send_span so local workstation paths never leave the process.</p>
+<p>Each user turn opens an isolated scope, binds the conversation ID, checks the data_collection flags, and starts a segment root gen_ai.invoke_agent span (parent_span=None), passing that span as parent_span to child gen_ai.execute_tool and gen_ai.chat spans (src/triage/tracing.py):.</p>
+<p>According to recent reports, one SDK detail showed up in the captured wire spans: sentry_sdk.new_scope() inherits the active propagation context's trace_id, so segments created inside a single CLI run shared one trace_id (each still marked is_segment=True and parent_span_id=None), while gen_ai.conversation.id still separated triage_baseline_... and triage_fixed_... into two distinct multi-turn entries in Sentry Conversations.</p>
+<p>Sentry AI Agents overview for the live matched gemini-3.5-flash-lite pair (29 ingested spans across both conversations, zero synthetic error events).</p>
+<p>Running one live matched pair (run_tag: 20261212_044721_61399c) streamed 29 spans (6 invoke_agent, 15 execute_tool, 8 chat) into Sentry; all 29 were confirmed via Sentry's backend span API. Both modes made 4 outbound LLM calls and surfaced all three ground-truth incident facts (deploy #482's 800 ms -&gt; 80 ms timeout change, DeadlineExceededError logs on checkout calling payments-gateway, and canary v2.14.8 vs. control v2.14.7 metrics plus the revision 481 rollback command).</p>
+<p>Breaking the live pair down turn by turn highlights where the input budget went:.</p>
+<p id="sec-mid-1204006">In a recent development, seeing 0% errors, 40.96 s of wall time, and 31,261 tokens on the baseline summary, my first hunch was either runaway output/reasoning tokens or a multi-step retry loop. Sentry's token split killed both assumptions in seconds: output totaled 1,525 tokens (4.9%), while input tokens made up 29,736 (95.1%).</p>
+<p>Two subtler details also stood out in the raw spans:.</p>
+<p>Baseline Turn 1 waterfall: two execute_tool query_logs spans for retired alias checkout-api finish green (span.status = "ok"), followed by an 8,103 B team-wide fallback log dump.</p>
+<p>Opening the Turn 1 waterfall for triage_baseline_20261212_044721_61399c exposed both bugs in sequence.</p>
+<p>1. Defensive tool wrapping turned a lookup error into green ok spans. Alert AL-482 passed service="checkout-api" to query_logs. The index rejected checkout-api as an unknown service, but the baseline wrapper swallowed the error and returned a benign empty-rows object (125 B):.</p>
+<p>Recent findings suggest that because the wrapper never marked the Sentry span as failed, Sentry recorded span.status = "ok" on execute_tool query_logs. The caller then checked whether rows was empty instead of checking an explicit error field, assumed the 15-minute window was too narrow, widened it to 60 minutes (producing a second green 125 B failure on checkout-api), and fell back to query_logs(team="payments", window_minutes=30, severity=["ERROR", "WARN", "INFO"]). That fallback pulled 8,103 B of mixed-service logs, including unrelated payments-ledger batch reconciliation INFO records and repeated full Python stack frames.</p>
+<p>2. Unprojected tool outputs compounded across every subsequent turn. Each tool returned raw operational JSON into the model transcript: 8,103 B for the fallback team query, 4,767 B for checkout 30-minute logs, 1,706 B for get_deploy_diff (mostly unchanged Helm env vars, pod annotations, and SHA digests), and 1,191 B for get_metrics (full per-AZ tables and latency histogram buckets).</p>
+<p>Because Baseline appended every prior turn verbatim to persistent_history, Turn 1's 8,103 B dump was re-sent in Turn 2 (19,823 B, 7,136 initial tokens). In Turn 2, gemini-3.5-flash-lite also autonomously called get_metrics(window_minutes=15), pushing Turn 2's second model call to 7,792 input tokens (14,928 input tokens in Turn 2 alone). Turn 3 then re-sent both Turn 1 and Turn 2 verbatim alongside fresh logs and metrics (30,175 B, 10,809 input tokens). Across T turns of average payload size B, append-only history scales quadratically as B * T * (T + 1) / 2.</p>
+<p>Fixed Turn 1 waterfall: execute_tool query_logs on checkout-api turns red with error.type = "UnknownService", triggering a single canonical retry on checkout.</p>
+<p>Both fixes target the evidence boundary rather than tweaking prompt wording.</p>
+<p>Recent findings suggest that fix 1: Fail-loud tool spans with typed recovery hints. When query_logs hits an unknown service alias, the tool emits a typed UnknownService payload carrying canonical_service: "checkout" (168 B), and record_tool_span() flags the span as an error:.</p>
+<p>It has been revealed that valid empty queries (covered by unit tests against payments-ledger with zero ERROR events) still finish with status="ok" and total_matches: 0, so alerting on gen_ai.execute_tool errors catches genuine contract bugs without paging on quiet services. On Turn 1, the caller reads the typed canonical_hint and runs one targeted query_logs(service="checkout", window_minutes=15) call instead of widening the window and querying the entire payments team.</p>
+<p>Sources indicate that fix 2: Split trace diagnostics from prompt projections, compact turns, and guard against in-turn duplicates. Shrinking prompts does not require stripping your traces. Fixed mode keeps the full raw diagnostic payload (4,296 B logs, 1,706 B deploy diff, 1,191 B metrics, bounded to 16 KiB UTF-8) on Sentry's gen_ai.tool.call.result attribute so human responders can inspect stack traces and per-AZ metrics inside Sentry, while projecting compact evidence cards into the model prompt:.</p>
+<p>It has been revealed that after each turn completes, persistent_history drops raw evidence JSON and stores only the user question, assistant summary, and verified IDs ([verified_evidence_ids: ev_logs_checkout_30m, ev_deploy_checkout_482]). Fixed mode also tracks a normalized (tool_name, args) dedup set per turn (covered by test_providers_and_bench.py); in this live run dedup_skips stayed 0, so all live tool savings came from eliminating the 60-minute retry and team fallback.</p>
+<p>Industry observers note that causal Ablation Check (Offline Deterministic Harness). Because the live pair applies both fixes together, I ran two intermediate modes (status_only and projection_only) on the $0 offline deterministic harness (execution_mode: "offline_simulated", where mock token counts scale linearly from serialized prompt bytes) to separate each mechanism:.</p>
+<p>The ablations show the two fixes address orthogonal halves of the problem. status_only eliminates hidden failures (2 -&gt; 0) and drops the 8,103 B team fallback, yet Turn 1–3 prompt size still climbs to 40,516 B as raw logs and diffs accumulate across turns. Conversely, projection_only cuts 84.57% of prompt bytes while leaving both UnknownService calls green and invisible in Sentry.</p>
+<p>Sentry Conversations view (Explore -&gt; Agents -&gt; Conversations) stitching all three turns for triage_fixed_20261212_044721_61399c alongside error attribution, tool calls, and token totals.</p>
+<p>Industry observers note that single-turn waterfalls show what broke inside Turn 1; opening Explore -&gt; Agents -&gt; Conversations puts both full three-turn sessions side by side (0 errors / 31,261 tokens / $0.00999 for Baseline vs. 1 error / 7,031 tokens / $0.00430 for Fixed) and exposes how cross-turn choices play out.</p>
+<p>Replaying the fixed conversation turn by turn surfaced a compaction trade-off I had not expected before running live. At the end of Turn 2, Fixed compacted get_deploy_diff down to [verified_evidence_ids: ev_logs_checkout_30m, ev_deploy_checkout_482] once the assistant summarized the timeout change (800 -&gt; 80). When Turn 3 asked for full supporting evidence across logs, deploy diff, and metrics plus the rollback command, gemini-3.5-flash-lite decided to confirm the exact config file path (deploy/checkout/config.prod.yaml) by issuing one autonomous follow-up call to get_deploy_diff(service="checkout", deploy_id="482").</p>
+<p>Industry observers note that in the trace, that voluntary re-fetch cost 0.03 ms of tool execution, a 1.60 s tool-selection call (1,660 input tokens, 28 output tokens), and a second synthesis call carrying 2,002 input tokens (+342 tokens for the re-fetched projected diff, 525 output tokens, 3.01 s). The model even cited the compacted evidence IDs (ev_logs_checkout_15m, ev_deploy_checkout_482, ev_metrics_checkout_30m) in its final answer. Even paying for that extra call, Fixed Turn 3 spent 3,662 total input tokens across two calls compared with Baseline Turn 3's 10,809 in one call. Seeing that behavior in Conversations is far better than guessing compaction thresholds blind: aggressive pruning can trigger an occasional cheap re-fetch, which still beats dragging multi-kilobyte log dumps across every turn.</p>
+<p id="sec-end-1204006">Disclosure: Parts of the test harness, boilerplate refactoring, and copy editing were assisted by AI coding tools; architecture, sentry-sdk==3.1.0 source verification, live telemetry capture, and all reported measurements were executed and verified directly against live Gemini and Sentry endpoints.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-google-limits-antigravity-bans-to-the-coding-tool-spells-304640.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Google limits Antigravity bans to the coding tool, spells out banned agent setups</a></li><li><a href="price-the-task-not-the-token-how-to-evaluate-models-for-ai-agents-704581.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Price the task, not the token: How to evaluate models for AI agents</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/llr_fb1f21d3e3001285e/green-spans-red-bill-catching-silent-tool-failures-and-quadratic-token-growth-with-sentry-agent-2lbn" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="oswald-pereira-on-climbing-himlung-solo-in-december-1203920.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1203920. Oswald Pereira on Climbing Himlung Solo in December</a></div>
+        <div><a href="farm-bill-clears-house-as-congress-races-to-send-it-to-senate-1204305.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1204305. Farm Bill Clears House as Congress Races to Send It to  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-google-limits-antigravity-bans-to-the-coding-tool-spells-304640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #304640. Breaking: Google limits Antigravity bans to the coding tool, spells out banned agent setups
+        </a>
+        
+        <a href="businesses-report-worryingly-sharp-slowdown-in-growth-before-chri-1204926.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204926. Businesses report ‘worryingly’ sharp slowdown in growth before Christmas
+        </a>
+        
+        <a href="port-of-montreal-on-track-for-unexpected-growth-as-european-shipp-1204923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204923. Port of Montreal on track for unexpected growth as European shipping demand surges
+        </a>
+        
+        <a href="budget-bill-would-give-government-new-powers-to-set-airport-priva-1204908.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204908. Budget bill would give government new powers to set airport privatization in motion
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li><li style="margin-bottom:5px;"><a href="fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604262. FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
