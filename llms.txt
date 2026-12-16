@@ -10,6 +10,7 @@
 - [JSON Feed](https://railfansday.github.io/artikelsemua80/feed.json): JSON Feed 1.1 endpoint
 
 ## Latest Articles
+- [Building Databricks’ cross-cloud billing and rating engine](https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html) (Wed, 12/16)
 - [Latest Update: Running real-time analytics directly on Postgres storage](https://railfansday.github.io/artikelsemua80/artikel/latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html) (Wed, 12/09)
 - [Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse](https://railfansday.github.io/artikelsemua80/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html) (Wed, 12/09)
 - [How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router](https://railfansday.github.io/artikelsemua80/artikel/how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html) (Wed, 12/09)
@@ -21,6 +22,9 @@
 - [FDA Launches the Rare Disease Framework Initiative to Develop a Holistic, Fit-For-Purpose Framework for Rare Disease Drug Development](https://railfansday.github.io/artikelsemua80/artikel/fda-launches-the-rare-disease-framework-initiative-to-develop-a-h-604262.html) (Wed, 10/14)
 - [Tech Report: FDA Approves First Treatment for Certain People With BCG-Unresponsive Bladder Cancer](https://railfansday.github.io/artikelsemua80/artikel/tech-report-fda-approves-first-treatment-for-certain-people-with--604263.html) (Wed, 10/14)
 - [FDA Launches Nationwide Effort to Expand Scientific Expertise and Consumer Voices to Advisory Committees](https://railfansday.github.io/artikelsemua80/artikel/fda-launches-nationwide-effort-to-expand-scientific-expertise-and-604266.html) (Wed, 09/30)
+- [Breaking: How EOS built an AI agent for field service](https://railfansday.github.io/artikelsemua80/artikel/breaking-how-eos-built-an-ai-agent-for-field-service-1202398.html) (Tue, 12/15)
+- [Breaking: Building self-improving agents with Issue Detection powered by MLflow](https://railfansday.github.io/artikelsemua80/artikel/breaking-building-self-improving-agents-with-issue-detection-powe-1202401.html) (Tue, 12/15)
+- [Ask don’t wait: four ways organizations are putting Databricks Genie to work](https://railfansday.github.io/artikelsemua80/artikel/ask-dont-wait-four-ways-organizations-are-putting-databricks-geni-1202402.html) (Tue, 12/15)
 - [Databricks Expands Middle East Presence with Latest Office in the UAE](https://railfansday.github.io/artikelsemua80/artikel/databricks-expands-middle-east-presence-with-latest-office-in-the-801443.html) (Tue, 12/08)
 - [Tech Report: SQL: The Supply Chain Scanner Gets a Sequel](https://railfansday.github.io/artikelsemua80/artikel/tech-report-sql-the-supply-chain-scanner-gets-a-sequel-801446.html) (Tue, 12/08)
 - [Breaking: Your Next Growth Channel: Bring Your App to Databricks Marketplace](https://railfansday.github.io/artikelsemua80/artikel/breaking-your-next-growth-channel-bring-your-app-to-databricks-ma-704818.html) (Tue, 12/08)
@@ -206,7 +210,3 @@
 - [Latest Update: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes](https://railfansday.github.io/artikelsemua80/artikel/latest-update-docker-flaw-lets-anthropic-openai-github-keys-slip--304678.html) (December 2)
 - [The flaw arrives on Friday. The authority arrives on Monday](https://railfansday.github.io/artikelsemua80/artikel/the-flaw-arrives-on-friday-the-authority-arrives-on-monday-304668.html) (December 2)
 - [Latest Update: 7 agentic AI pitfalls hiding behind successful pilots](https://railfansday.github.io/artikelsemua80/artikel/latest-update-7-agentic-ai-pitfalls-hiding-behind-successful-pilo-304665.html) (December 2)
-- [The era of tokenmaxxing is over. Now comes the hard part](https://railfansday.github.io/artikelsemua80/artikel/the-era-of-tokenmaxxing-is-over-now-comes-the-hard-part-304660.html) (December 2)
-- [The product shipped. Who owned the launch?](https://railfansday.github.io/artikelsemua80/artikel/the-product-shipped-who-owned-the-launch-304657.html) (December 2)
-- [Your data platform wasn’t built for AI. Here’s how to fix it](https://railfansday.github.io/artikelsemua80/artikel/your-data-platform-wasnt-built-for-ai-heres-how-to-fix-it-304655.html) (December 2)
-- [AI development life cycle: how to move from pilots to real value](https://railfansday.github.io/artikelsemua80/artikel/ai-development-life-cycle-how-to-move-from-pilots-to-real-value-304652.html) (December 2)

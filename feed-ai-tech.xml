@@ -4,13 +4,25 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 10:52:32 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:36:29 -0000</lastBuildDate>
     
+            <item>
+                <title>Building Databricks’ cross-cloud billing and rating engine</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html</guid>
+                <description>It has been revealed that every Databricks customer expects one bill, even when their usage spans AWS, Azure, and Google Cloud. Behind that bill are billions of usage events, priced against contracts negotiated one customer at a time. Turning that usage into dollars is called rat...</description>
+            </item>
             <item>
                 <title>How we ship terabyte LLM models 50x faster</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/how-we-ship-terabyte-llm-models-50x-faster-403968.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/how-we-ship-terabyte-llm-models-50x-faster-403968.html</guid>
                 <description>Databricks Unity Gateway provides capacity for frontier LLMs such as Kimi, GLM, and Qwen, hosted on our own inference services and GPUs. We operate at a massive scale, serving more than 125T tokens per year across all our models. It has been revealed that to make new frontier mod...</description>
+            </item>
+            <item>
+                <title>Breaking: How EOS built an AI agent for field service</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/breaking-how-eos-built-an-ai-agent-for-field-service-1202398.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/breaking-how-eos-built-an-ai-agent-for-field-service-1202398.html</guid>
+                <description>When an EOS machine goes down at a customer site, the fix has often been found before, by another engineer in another country. Finding it again could take 15 to 30 minutes across five systems. EOS built a custom AI agent for field service on Databricks that searches more than 130...</description>
             </item>
             <item>
                 <title>cellcentric gets more teams building dashboards with Databricks AI/BI</title>
@@ -83,18 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/trojanized-ai-coding-skills-steal-credentials-and-propagate-malwa-203993.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/trojanized-ai-coding-skills-steal-credentials-and-propagate-malwa-203993.html</guid>
                 <description>A security firm is reporting a massive malicious AI coding skills campaign that delivers a Windows trojan to steal sensitive data and credentials and distribute copies of the malware to its victims. Dubbed TrojanPony by the AIR Research team who discovered it, the campaign, ongoi...</description>
-            </item>
-            <item>
-                <title>Tech Report: Let them fly the plane: How AI simulations can rebuild the early-career talent pipeline</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-let-them-fly-the-plane-how-ai-simulations-can-rebuild-203981.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-let-them-fly-the-plane-how-ai-simulations-can-rebuild-203981.html</guid>
-                <description>Recent findings suggest that as a father and CIO, I think a lot about how AI is changing work and what that means for my kids and others just starting their careers. If AI takes on more of the work people traditionally learned by doing, how will the next generation gain the exper...</description>
-            </item>
-            <item>
-                <title>4 practices to help balance AI implementation</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/4-practices-to-help-balance-ai-implementation-203969.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/4-practices-to-help-balance-ai-implementation-203969.html</guid>
-                <description>Organizations are entering a latest phase of AI adoption. Experimenting with emerging technology has paved the way for AI to become a foundational part of how a business operates. That means putting the technology in the hands of employees across functions, integrating it into ev...</description>
             </item>
 </channel>
 </rss>
