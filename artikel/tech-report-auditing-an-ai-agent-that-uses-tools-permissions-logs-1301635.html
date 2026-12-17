@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it</title>
+    <meta name="description" content="It has been revealed that an AI agent that only answers questions can embarrass you. An agent that uses tools can cost you money. Once an agent can send an">
+    <meta name="keywords" content="tech, auditing, agent, uses, tools, permissions">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html">
+    <meta property="og:title" content="Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it">
+    <meta property="og:description" content="It has been revealed that an AI agent that only answers questions can embarrass you. An agent that uses tools can cost you money. Once an agent can send an">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6u68jg4p6xf03q6hhti6.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6u68jg4p6xf03q6hhti6.png"], "datePublished": "2026-12-17T05:39:03", "dateModified": "2026-12-17T05:48:36.752619", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust", "item": "https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Auditing an AI agent that uses tools: permissions, logs and the que?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that an AI agent that only answers questions can embarrass you. An agent that uses tools can cost you money. Once an agent can send an email, patch a record, problem a refund or run a script, the question changes from \"are its answers good?\" to \"what can it do, and who would not"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Auditing an AI agent that uses tools: permissions, logs and the que?", "acceptedAnswer": {"@type": "Answer", "text": "I spent years as a solution architect on fraud-decisioning platforms, where every automated decision had to be explainable after the fact. Today I run a team of 13 Claude Code agents that operates a product of mine, with done-checks, deploy gates and approval steps that only a human can pass. The ha"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T05:39:03">
+    <meta property="article:modified_time" content="2026-12-17T05:48:36.752619">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 4 min read (748 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it%20https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it&url=https://railfansday.github.io/artikelsemua80/artikel/tech-report-auditing-an-ai-agent-that-uses-tools-permissions-logs-1301635.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that an AI agent that only answers questions can embarrass you.</li><li style='margin-bottom:6px;'>I spent years as a solution architect on fraud-decisioning platforms, where every automated decision had to be explainable after the fact.</li><li style='margin-bottom:6px;'>According to recent reports, most audits start by reading the system prompt.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1301635"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1301635"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1301635"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Auditing an AI agent that uses tools: permissions, logs and the questions to ask before you trust it" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6u68jg4p6xf03q6hhti6.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1301635">It has been revealed that an AI agent that only answers questions can embarrass you. An agent that uses tools can cost you money. Once an agent can send an email, patch a record, problem a refund or run a script, the question changes from "are its answers good?" to "what can it do, and who would notice if it did the wrong thing?".</p>
+<p>I spent years as a solution architect on fraud-decisioning platforms, where every automated decision had to be explainable after the fact. Today I run a team of 13 Claude Code agents that operates a product of mine, with done-checks, deploy gates and approval steps that only a human can pass. The habits from both jobs carry straight over to auditing someone else's agent. Here is the order I work in.</p>
+<p>According to recent reports, most audits start by reading the system prompt. I start with a list of everything the agent can touch: every tool, every API key, every database, inbox, folder and third-party account. For each one I write down two things: what the agent is supposed to do with it, and what it is technically able to do with it.</p>
+<p>Sources indicate that the gap between those two columns is where most of the risk sits. An agent that only needs to read invoices but holds a key that can also delete them is one bad instruction away from a very bad day. The prompt notes "never delete". The key says otherwise. Keys win.</p>
+<p>For each tool, I ask whether the agent could do its job with less access:.</p>
+<p>The pattern I build into my own work is simple: read freely, draft freely, but anything that changes data or leaves the building waits for a human. In my bookkeeping pipeline, nothing is auto-approved; uncertain fields go to a review queue, and balances must reconcile before anything is exported. It is slower on paper and much faster in practice, because nobody spends a week cleaning up after a confident mistake.</p>
+<p>Next question: if the agent did something wrong last Tuesday, could you find out exactly what, and why?</p>
+<p id="sec-mid-1301635">Sources indicate that A useful run log answers four things for every run: what triggered it, what it read, what it decided, and what it actually did, with links to the sources. If the logs only say "task completed", the agent is effectively unauditable. In my own setup every agent writes a run note, and "done" means a check passed, not that the agent mentioned so. Agents are very good at declaring victory.</p>
+<p>Permissions and logs tell you what could go wrong. A test set tells you what does go wrong. I collect real questions and tasks the agent gets, write the expected answer or outcome and its source for each, and score every reply: correct, wrong, honest "I don't know", or wrong refusal. Then I group the failures by cause.</p>
+<p>To show what this looks like, I built a small demo on sample data: a simple help-centre bot, 8 sample documents and 30 test questions, 6 of which the documents don't cover. In the demo, the bot as found answered 20 correctly and 10 wrongly, and 6 of those wrong answers were confident replies to questions it had no information about. My first fix made it refuse more often. It stopped the made-up answers, but it also refused 9 questions it used to get right. Without the test set, that fix would have looked like a success. With it, the regression demonstrated up in seconds, and a gentler fix cut wrong answers from 10 to 6 instead.</p>
+<p>That is the whole argument for a test set: every change gets re-run against the same questions, so you find out what a fix broke before your customers do. I learned the same lesson years ago running A/B tests on an account-opening flow, where measured changes lifted conversion by about 15%. Measure first, change second, measure again.</p>
+<p>If the answers are vague, the agent is not ready for more access. It might be ready for less.</p>
+<p>I'm a solutions architect: I design and direct AI agent teams that build and run real workflows, from document and bookkeeping pipelines to Claude agents with approval gates, plus audits of agents other people built. If you'd like to see how this works end to end, I'm happy to walk you through FinMoment, my AI bookkeeping pipeline, on a call.</p>
+<p id="sec-end-1301635">You can find me on Upwork: https://www.upwork.com/freelancers/~0146d40003db2cffd3.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="two-questions-to-ask-before-you-trust-any-2027-stock-market-forec-1202349.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Two questions to ask before you trust any 2027 stock market forecast</a></li><li><a href="industry-news-what-makes-ai-enterprise-grade-six-questions-to-ask-1301266.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: What makes AI enterprise-grade? Six questions to ask before production</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tirumala_rao_42902c822616/auditing-an-ai-agent-that-uses-tools-permissions-logs-and-the-questions-to-ask-before-you-trust-it-1j6i" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="xcmg-lance-la-septime-phase-du-projet-africa-water-cellar-en-thio-1301738.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1301738. XCMG lance la septième phase du projet « Africa Water C</a></div>
+        <div><a href="testing-automatic-recovery-from-primary-replica-inconsistency-in--1301636.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1301636. Testing Automatic Recovery from Primary-Replica Inconsi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="two-questions-to-ask-before-you-trust-any-2027-stock-market-forec-1202349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1202349. Two questions to ask before you trust any 2027 stock market forecast
+        </a>
+        
+        <a href="industry-news-what-makes-ai-enterprise-grade-six-questions-to-ask-1301266.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1301266. Industry News: What makes AI enterprise-grade? Six questions to ask before production
+        </a>
+        
+        <a href="turning-potential-into-value-5-questions-to-ask-before-investing--1204853.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204853. Turning Potential Into Value: 5 Questions To Ask Before Investing In AI
+        </a>
+        
+        <a href="questions-founders-should-ask-before-financing-the-next-stage-of--1202094.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1202094. Questions founders should ask before financing the next stage of growth
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
