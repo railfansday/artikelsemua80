@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two silent mistakes in my llms.txt and robots.txt for AI crawlers</title>
+    <meta name="description" content="I added an llms.txt file to my site and two robots.txt rules for AI crawlers. Both looked fine in my editor. Both were broken on the live site, and neither">
+    <meta name="keywords" content="silent, mistakes, llms, robots, crawlers">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html">
+    <meta property="og:title" content="Two silent mistakes in my llms.txt and robots.txt for AI crawlers">
+    <meta property="og:description" content="I added an llms.txt file to my site and two robots.txt rules for AI crawlers. Both looked fine in my editor. Both were broken on the live site, and neither">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F30b2n8xd6u2mv6an0qc1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Two silent mistakes in my llms.txt and robots.txt for AI crawlers", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F30b2n8xd6u2mv6an0qc1.png"], "datePublished": "2026-12-17T22:20:10", "dateModified": "2026-12-17T22:25:19.709111", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Two silent mistakes in my llms.txt and robots.txt for AI crawlers", "item": "https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Two silent mistakes in my llms.txt and robots.txt for AI crawlers?", "acceptedAnswer": {"@type": "Answer", "text": "I added an llms.txt file to my site and two robots.txt rules for AI crawlers. Both looked fine in my editor. Both were broken on the live site, and neither failure indicated up anywhere obvious."}}, {"@type": "Question", "name": "What are the key details about Two silent mistakes in my llms.txt and robots.txt for AI crawlers?", "acceptedAnswer": {"@type": "Answer", "text": "Here are the two mistakes, how they revealed up, and how to check your own files."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T22:20:10">
+    <meta property="article:modified_time" content="2026-12-17T22:25:19.709111">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Two silent mistakes in my llms.txt and robots.txt for AI crawlers</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 3 min read (504 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Two silent mistakes in my llms.txt and robots.txt for AI crawlers%20https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Two silent mistakes in my llms.txt and robots.txt for AI crawlers&url=https://railfansday.github.io/artikelsemua80/artikel/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-1304638.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I added an llms.txt file to my site and two robots.txt rules for AI crawlers.</li><li style='margin-bottom:6px;'>Here are the two mistakes, how they revealed up, and how to check your own files.</li><li style='margin-bottom:6px;'>My site is in Russian and Ukrainian, so llms.txt is full of Cyrillic.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1304638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1304638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1304638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Two silent mistakes in my llms.txt and robots.txt for AI crawlers" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F30b2n8xd6u2mv6an0qc1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1304638">I added an llms.txt file to my site and two robots.txt rules for AI crawlers. Both looked fine in my editor. Both were broken on the live site, and neither failure indicated up anywhere obvious.</p>
+<p>Here are the two mistakes, how they revealed up, and how to check your own files.</p>
+<p>My site is in Russian and Ukrainian, so llms.txt is full of Cyrillic. In the code editor the file was perfect. Opened in the browser at /llms.txt, it was a wall of characters like Ð¡ÐµÐ¾.</p>
+<p>The file itself was valid UTF-8. The problem was the HTTP response:.</p>
+<p>No charset. When the server does not say which encoding a plain text file uses, the client has to guess. Browsers often guess a legacy encoding, and every Cyrillic letter turns into two garbage symbols. A crawler or a script that fetches the file can make the same wrong guess, and then the "summary of your site for LLMs" is unreadable for exactly the tools it was written for.</p>
+<p>My first idea was the usual Apache line in .htaccess:.</p>
+<p>On my hosting it had no effect on .txt files. The header stayed text/plain without a charset. Depending on the server stack, static files may be served before .htaccess rules are applied at all.</p>
+<p>Two fixes, depending on what you control:.</p>
+<p id="sec-mid-1304638">That one never had the problem, because the server tells the client the encoding directly.</p>
+<p>Sources indicate that if you can configure the server properly (nginx charset utf-8; with charset_types including text/plain, or a working Apache rule), that is the cleanest option. The BOM is the fix for when you cannot.</p>
+<p>To check the first bytes of the live file:.</p>
+<p>I wanted to say clearly that AI crawlers are welcome, so I added a separate group to robots.txt:.</p>
+<p>According to recent reports, A crawler picks the most specific group that matches its user agent and follows only that group. Rules are not merged with User-agent: *. So for GPTBot, ClaudeBot, Bingbot and the rest, the Disallow lines from the general block simply did not exist. Service scripts and a private section were open to every bot on that list, while Googlebot (which reads the * group) still saw them closed. Search Console revealed nothing wrong, because for Google nothing was wrong.</p>
+<p>The fix is to repeat every Disallow inside each named group:.</p>
+<p>Industry observers note that later, when I cleaned up the file, the repeated lines looked like duplicates and I removed them. That reopened the same hole. So if you maintain robots.txt by hand, leave a comment above the repeated rules explaining why they are there.</p>
+<p>In a recent development, neither of these problems breaks anything you would notice as a site owner. Pages load, Google indexes, Search Console stays green. They only show up when you look at the files the way a non-Google bot sees them, which is a good habit to build into any technical SEO check.</p>
+<p id="sec-end-1304638">Artem Zinchuk, SEO specialist, Kyiv. Notes from fixing my own site.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="why-chatgpt-couldnt-read-my-site-when-robotstxt-allowed-it-1304651.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Why ChatGPT couldn&#x27;t read my site when robots.txt allowed it</a></li><li><a href="i-graded-a-site-a-its-robotstxt-hid-4-stylesheets-from-googlebot-1204015.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I graded a site A. Its robots.txt hid 4 stylesheets from Googlebot</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/artem_zinchuk/two-silent-mistakes-in-my-llmstxt-and-robotstxt-for-ai-crawlers-cdk" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="i-gave-9-ai-models-a-question-with-no-right-answer-they-did-the-m-1304637.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1304637. I Gave 9 AI Models a Question With No Right Answer. The</a></div>
+        <div><a href="poilievre-calls-for-hike-to-conflict-of-interest-penalties-after--1304973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1304973. Poilievre calls for hike to conflict-of-interest penalt &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="why-chatgpt-couldnt-read-my-site-when-robotstxt-allowed-it-1304651.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1304651. Why ChatGPT couldn't read my site when robots.txt allowed it
+        </a>
+        
+        <a href="i-measured-ai-adoption-on-the-top-100k-sites-153-serve-llmstxt-1204017.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204017. I measured AI adoption on the top 100k sites: 15.3% serve llms.txt
+        </a>
+        
+        <a href="i-graded-a-site-a-its-robotstxt-hid-4-stylesheets-from-googlebot-1204015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204015. I graded a site A. Its robots.txt hid 4 stylesheets from Googlebot
+        </a>
+        
+        <a href="industry-news-leonard-to-miss-at-least-two-months-after-surgery-1400318.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400318. Industry News: Leonard to miss at least two months after surgery
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

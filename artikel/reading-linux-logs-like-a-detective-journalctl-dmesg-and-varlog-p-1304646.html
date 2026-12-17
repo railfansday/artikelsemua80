@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns</title>
+    <meta name="description" content="In a recent development, when a server misbehaves, my first move is rarely to restart anything. Restarting destroys evidence. My first move is to read, and">
+    <meta name="keywords" content="reading, linux, logs, like, detective, journalctl">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html">
+    <meta property="og:title" content="Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns">
+    <meta property="og:description" content="In a recent development, when a server misbehaves, my first move is rarely to restart anything. Restarting destroys evidence. My first move is to read, and">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fswx5wzzs8z8v2xffml3m.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fswx5wzzs8z8v2xffml3m.png"], "datePublished": "2026-12-17T22:18:03", "dateModified": "2026-12-17T22:25:20.541806", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns", "item": "https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, when a server misbehaves, my first move is rarely to restart anything. Restarting destroys evidence. My first move is to read, and to read in the right order: what happened, when it started, and what changed just before it."}}, {"@type": "Question", "name": "What are the key details about Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns?", "acceptedAnswer": {"@type": "Answer", "text": "Logs reward that discipline. Most production incidents leave a trail, but the trail is buried under thousands of normal lines. The skill is not knowing where the log files are. The skill is narrowing a haystack down to the few lines that actually explain the failure, without guessing."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T22:18:03">
+    <meta property="article:modified_time" content="2026-12-17T22:25:20.541806">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (1054 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns%20https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns&url=https://railfansday.github.io/artikelsemua80/artikel/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-p-1304646.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, when a server misbehaves, my first move is rarely to restart anything.</li><li style='margin-bottom:6px;'>Most production incidents leave a trail, but the trail is buried under thousands of normal lines.</li><li style='margin-bottom:6px;'>Sources indicate that the most common mistake I see is opening a huge log and scrolling.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1304646"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1304646"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1304646"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Reading Linux Logs Like a Detective: journalctl, dmesg and /var/log Patterns" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fswx5wzzs8z8v2xffml3m.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1304646">In a recent development, when a server misbehaves, my first move is rarely to restart anything. Restarting destroys evidence. My first move is to read, and to read in the right order: what happened, when it started, and what changed just before it.</p>
+<p>Logs reward that discipline. Most production incidents leave a trail, but the trail is buried under thousands of normal lines. The skill is not knowing where the log files are. The skill is narrowing a haystack down to the few lines that actually explain the failure, without guessing.</p>
+<p>Sources indicate that the most common mistake I see is opening a huge log and scrolling. Instead, I anchor on time. If a site went down around 02:14, I ask the journal only about that window:.</p>
+<p>Relative windows work too, and they are what I reach for during a live incident:.</p>
+<p>It has been revealed that the -p warning filter is important. Journal priorities run from emerg down to debug, and -p warning demonstrates warning and everything more severe: err, crit, alert and emerg. That single flag often turns ten thousand lines into fifty. If those fifty do not explain it, I widen the net deliberately instead of starting wide and drowning.</p>
+<p>One caution: check the server clock before you trust any timestamp.</p>
+<p>If the clock is wrong, or the server is in a different timezone than the person reporting the problem, every conclusion you draw from "it started at 02:14" is suspect. Timezone confusion has wasted more of my debugging hours than most actual bugs.</p>
+<p>When a specific service is the suspect, I read only that unit:.</p>
+<p>For problems that appear after a reboot, I read the current boot and the one before it:.</p>
+<p>-b -1 is the previous boot, and it is where a server that "randomly rebooted" usually confesses: an OOM kill, a kernel panic, a filesystem error, or a clean shutdown nobody remembers scheduling. Comparing the last lines of the previous boot with the first lines of the current one tells me whether the machine died, was killed, or was restarted on purpose.</p>
+<p>I also check how much space the journal is using, because a journal that has grown without limits eventually becomes its own incident:.</p>
+<p>Application logs tell you what the application believed. The kernel log tells you what actually happened to the hardware and memory underneath it. When a process vanishes without an error, a disk misbehaves, or the network drops, I go to dmesg:.</p>
+<p>The -T flag converts kernel timestamps into human-readable dates, which makes it possible to line kernel events up with application logs. Without it, you are correlating seconds-since-boot against wall-clock time in your head, and you will get it wrong under pressure.</p>
+<p>The lines I hunt for here are specific: Out of memory: Killed process for the OOM killer, I/O error and filesystem remount messages for storage trouble, link up/down messages for network flaps, and segfault lines for crashing binaries. Each of those points at a completely different fix, and none of them will ever appear in your web server's error log.</p>
+<p id="sec-mid-1304646">systemd did not replace every log file, and on WHM/cPanel servers especially, plenty of truth still lives in plain files. The ones I open most:.</p>
+<p>On Debian and Ubuntu the equivalents are /var/log/syslog and /var/log/auth.log. The authentication log deserves special attention: it shows every SSH login, every failed attempt, and every sudo command. When I am investigating whether a server was accessed by someone it should not have been, that file is the first witness I interview:.</p>
+<p>In a recent development, for web problems, the error log matters more than the access log. Access logs tell you traffic arrived; error logs tell you what the server did with it:.</p>
+<p>Sources indicate that rotated logs are part of the trail too. Yesterday's problem may only exist in a compressed file, and zgrep reads those without unpacking them:.</p>
+<p>Recent findings suggest that A single error line is a clue. A pattern is a diagnosis. Three habits turn raw logs into patterns.</p>
+<p>First, count before you read. When a log is full of errors, I want to know which error dominates before I read any of them in detail:.</p>
+<p>In a recent development, the exact fields vary by log format, but the idea holds: group, count, sort. The most frequent error is usually the incident; the rest is noise it created.</p>
+<p>According to recent reports, second, search case-insensitively and search for the family, not the exact string. grep -iE "fail|error|denied|timeout|refused" catches the relatives of the problem you already know about, including the one that actually caused it.</p>
+<p>In a recent development, third, read backwards from the failure, not forwards from the start. The lines immediately before a crash matter more than the crash line itself. Something changed, filled, expired or timed out just before the visible failure, and it is usually sitting a few lines above it. When I find the first occurrence of an error rather than the latest one, I have found where the incident actually began:.</p>
+<p>It has been revealed that my routine is boring on purpose. Confirm the clock. Narrow to a time window. Filter by priority. Read the suspect service, then the kernel, then the plain files. Find the first error, not the loudest one. Only then do I change something, and I change one thing, so the next log lines tell me whether that change mattered.</p>
+<p>In a recent development, that last part is the whole point. Logs are not just history; they are your feedback loop. After a fix, I follow the same log I diagnosed from:.</p>
+<p>If the error lines stop, the fix is real. If they continue, I have learned something cheaply instead of declaring victory and waiting for the next alert. A restart that "fixed it" without a log line explaining why is not a fix. It is a postponement.</p>
+<p>Which log do you open first when a server misbehaves — and has a log ever told you a completely different story than the one you expected?</p>
+<p id="sec-end-1304646">About the author: Sovrab Roy is a Linux System Administrator &amp; Server Engineer with 6+ years of experience managing 50+ production servers at 99.9% uptime. He works with WHM/cPanel, VPS, Docker, networking and server security. More of his field notes: dev.to/sovrab · sovrabroy.online.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="epic-coo-who-said-ai-could-make-a-game-like-gta-doubles-down-indi-1303955.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Epic COO who said AI could make a game like GTA doubles down, indicates it would take &quot;3 to 4 months&quot;</a></li><li><a href="cbs-264-episode-murder-mystery-series-has-aged-like-fine-wine-1303918.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">CBS’ 264-Episode Murder Mystery Series Has Aged Like Fine Wine</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sovrab/reading-linux-logs-like-a-detective-journalctl-dmesg-and-varlog-patterns-5f6i" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="netflix-wins-us-broadcast-rights-to-2030-2034-world-cups-with-rep-1304872.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1304872. Netflix wins U.S. broadcast rights to 2030, 2034 World </a></div>
+        <div><a href="vision-house-shawood-showcases-a-new-measure-of-home-value-1400155.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1400155. VISION House SHAWOOD Showcases a New Measure of Home Va &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="why-peggy-noonans-ai-panic-sounds-like-the-duke-of-wellington-on--1400250.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400250. Why Peggy Noonan's AI Panic Sounds Like The Duke Of Wellington On Railways
+        </a>
+        
+        <a href="down-35-im-watching-this-ftse-100-stock-like-a-hawk-1400141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400141. Down 35%, I’m watching this FTSE 100 stock like a hawk
+        </a>
+        
+        <a href="latest-update-2-uk-stocks-im-avoiding-like-the-plague-along-with--1400134.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400134. Latest Update: 2 UK stocks I’m avoiding like the plague, along with 2 alternatives
+        </a>
+        
+        <a href="what-does-the-2027-mortgage-market-look-like-for-first-time-buyer-1400097.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400097. What does the 2027 mortgage market look like for first-time buyers?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

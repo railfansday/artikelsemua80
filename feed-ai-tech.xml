@@ -4,7 +4,7 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 14:04:33 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 22:57:25 -0000</lastBuildDate>
     
             <item>
                 <title>Introducing Unity Ontology: the open, governed context layer for enterprise AI</title>
@@ -49,6 +49,18 @@
                 <description>It has been revealed that the U.S. Food and Drug Administration today released final guidance establishing a clear framework for how drug companies can develop, distribute, and label apps used alongside their prescription medicines. The guidance ends longstanding uncertainty by p...</description>
             </item>
             <item>
+                <title>Breaking: AI for investment research, built on your own data</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/breaking-ai-for-investment-research-built-on-your-own-data-1400227.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/breaking-ai-for-investment-research-built-on-your-own-data-1400227.html</guid>
+                <description>Earnings just printed. The head of research wants to know which holdings moved furthest from the team's estimates. Consensus data alone can't answer that. The answer lives in the firm's own holdings, estimates and ratings, and pulling it together across attribution systems and re...</description>
+            </item>
+            <item>
+                <title>How Databricks runs 700+ software factories on Omnigent</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/how-databricks-runs-700-software-factories-on-omnigent-1400229.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/how-databricks-runs-700-software-factories-on-omnigent-1400229.html</guid>
+                <description>A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the work, does it, checks it, hands you the result to approve, and continuously improves from prior feedback. At Databricks we’ve...</description>
+            </item>
+            <item>
                 <title>Industry News: Genie Code CLI is Generally Available: A local coding agent for data and AI</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-genie-code-cli-is-generally-available-a-local-codin-904297.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-genie-code-cli-is-generally-available-a-local-codin-904297.html</guid>
@@ -83,18 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/placerai-goes-real-time-with-databricks-1004718.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/placerai-goes-real-time-with-databricks-1004718.html</guid>
                 <description>According to recent reports, placer.ai helps retailers, commercial real estate firms and local governments understand how people move through the physical world. To serve those insights in its product, Placer.ai ran several serving systems next to its lakehouse: an embedded Spark...</description>
-            </item>
-            <item>
-                <title>Tech Report: AI agents are finding deception technology hard to resist</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-ai-agents-are-finding-deception-technology-hard-to-re-204011.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-ai-agents-are-finding-deception-technology-hard-to-re-204011.html</guid>
-                <description>Deception technology is undergoing a radical transformation in the AI era, giving defenders newly introduced tools and techniques to detect and ensnare internal and external AI threat agents. Prior to the AI era, deception technology, or the practice of tricking cyber adversaries...</description>
-            </item>
-            <item>
-                <title>As ARTEX fuels machine-speed attacks, Microsoft unveils AI agents for defense</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/as-artex-fuels-machine-speed-attacks-microsoft-unveils-ai-agents--204002.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/as-artex-fuels-machine-speed-attacks-microsoft-unveils-ai-agents--204002.html</guid>
-                <description>Microsoft has issued fresh details on ARTEX, the open-source AI tool suspected of being used in the recent breach of an unclassified CIA system, while showing how its newly launched multi-agent offering, Microsoft Perception, can help identify exposure and prioritize remediation....</description>
             </item>
 </channel>
 </rss>

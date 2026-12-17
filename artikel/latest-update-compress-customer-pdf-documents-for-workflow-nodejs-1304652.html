@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts</title>
+    <meta name="description" content="Short answer: use a bounded worker batch when an edtech workflow adds watermarks before external sharing. A plain Node.js stream is simpler for one documen">
+    <meta name="keywords" content="compress, customer, documents, workflow, node, streams">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html">
+    <meta property="og:title" content="Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts">
+    <meta property="og:description" content="Short answer: use a bounded worker batch when an edtech workflow adds watermarks before external sharing. A plain Node.js stream is simpler for one documen">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fc5fhzgbzjqsc2arutudp.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifa", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fc5fhzgbzjqsc2arutudp.png"], "datePublished": "2026-12-17T22:14:28", "dateModified": "2026-12-17T22:25:21.328777", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifa", "item": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: use a bounded worker batch when an edtech workflow adds watermarks before external sharing. A plain Node.js stream is simpler for one document, but it gives me fewer controls over memory, retries, and verification once a class export becomes hundreds of PDFs. Keep the original bytes, w"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the choice is a throughput decision. A stream favors low setup overhead. A worker batch favors predictable concurrency and a clear failure boundary. I would start with four workers, measure queue wait and processing time, and change that number from evidence rather than "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T22:14:28">
+    <meta property="article:modified_time" content="2026-12-17T22:25:21.328777">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 4 min read (884 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts%20https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts&url=https://railfansday.github.io/artikelsemua80/artikel/latest-update-compress-customer-pdf-documents-for-workflow-nodejs-1304652.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Short answer: use a bounded worker batch when an edtech workflow adds watermarks before external sharing.</li><li style='margin-bottom:6px;'>According to recent reports, the choice is a throughput decision.</li><li style='margin-bottom:6px;'>A smaller file is not a successful artifact.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1304652"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1304652"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1304652"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Compress Customer PDF Documents for Workflow — Node.js Streams vs Worker Batches, Verify Artifacts" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fc5fhzgbzjqsc2arutudp.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1304652">Short answer: use a bounded worker batch when an edtech workflow adds watermarks before external sharing. A plain Node.js stream is simpler for one document, but it gives me fewer controls over memory, retries, and verification once a class export becomes hundreds of PDFs. Keep the original bytes, write a temporary candidate, then accept it only after structural, visual, and watermark checks pass.</p>
+<p>According to recent reports, the choice is a throughput decision. A stream favors low setup overhead. A worker batch favors predictable concurrency and a clear failure boundary. I would start with four workers, measure queue wait and processing time, and change that number from evidence rather than from a hopeful benchmark. Revenue per hour matters here: time spent repairing a half-valid packet is time I cannot spend shipping the next feature. The trade-off is deliberate: a little queue bookkeeping buys a clear retry boundary, while an unbounded stream turns one expensive scan into everybody's latency problem.</p>
+<p>A smaller file is not a successful artifact. PDF 2.0 defines a document as a structured collection of objects, so a byte count cannot tell me whether pages, resources, or metadata survived. My release check has three signals: the output parses as a PDF, every expected page remains renderable, and the watermark appears on the pages where policy requires it. A fourth check, a size budget, catches accidental expansion without becoming the only goal.</p>
+<p>Recent findings suggest that I keep the input hash and output hash beside the job record. Equal hashes are not automatically wrong, but they flag a no-op path that deserves inspection. I also record page count, output byte length, and the watermark policy version. These fields make a support ticket answerable without opening a customer's document.</p>
+<p>Industry observers note that A useful failure is loud and local. If page 17 cannot render, the job fails with artifact_invalid and the original remains available for a retry. It should never publish a packet whose first pages look fine while a later page is blank.</p>
+<p>A batch gives each input its own lease, temporary directory, timeout, and result row. Four workers can process four documents while the queue absorbs a burst. The bound protects the host from turning a 200-document export into 200 simultaneous decompression and rendering operations. I would raise concurrency only after watching resident memory, event-loop delay, and p95 job duration for a representative export.</p>
+<p>The queue state is deliberately boring: queued, running, verified, or failed. A retry gets a new attempt number and the same source hash. Cleanup runs after verification, with a retention window long enough to inspect a failed candidate. This is the kind of undifferentiated plumbing I would outsource to a standard queue or a small self-hosted service, while keeping the policy and acceptance checks in application code.</p>
+<p id="sec-mid-1304652">Recent findings suggest that here is the shape of a TypeScript worker. The compressor and verifier are interfaces because the document engine can change without rewriting job control.</p>
+<p>The important detail is ordering: produce, inspect, then publish. A queue acknowledgement before inspection creates a race where downstream sharing sees an unchecked file. The publish step should receive the verified path and the report, not discover the file by guessing a name.</p>
+<p>In a recent development, for a single customer upload, a stream can reduce coordination. It fits an API request that has a strict size limit, a short timeout, and no need to resume halfway through a packet. It is also a useful local tool for testing the PDF engine against fixtures.</p>
+<p>Industry observers note that the stream loses its appeal when inputs vary wildly. One scanned 600-page workbook can occupy a worker while 30 small handouts wait behind it. A batch lets me cap per-job work, apply back-pressure, and retry only the failed document. That boundary is more valuable than a clever compression setting.</p>
+<p>Recent findings suggest that compression engines make different trade-offs. Ghostscript exposes many PDF rewrite and image-resolution controls; qpdf focuses on structural transformations and validation; MuPDF provides rendering and inspection libraries. Their output size and rendering behavior depend on fonts, images, forms, and embedded profiles, so I treat each as an interchangeable engine behind the same verifier. A tool name is not a quality guarantee.</p>
+<p>In a recent development, I test with fixtures that resemble the real curriculum: selectable text, a scanned worksheet, an embedded font, a form field, and a page with a large image. The acceptance rule is stable across engines: expected pages, readable render, required watermark, valid metadata, and a size ceiling agreed with the sharing channel.</p>
+<p>In a recent development, ship weekly, but make the artifact gate strict. Before a verified file leaves the system, log the source hash, engine version, policy version, page count, byte length, and verification result. Alert on rising failure rate and p95 duration; sample successful renders so a verifier bug cannot hide behind green job states.</p>
+<p id="sec-end-1304652">According to recent reports, the runner-up, a stream, is right for small synchronous work and for a pipeline with an external batch scheduler already in place. For class exports where throughput is the primary axis, bounded workers give clearer isolation and more useful evidence. The decision is complete when the same checks pass after an engine upgrade, a policy change, and a burst of real document shapes.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-nodejs-26-jsonparse-flaw-could-allow-unauthenticated-rem-1400043.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</a></li><li><a href="i-stopped-sending-every-pdf-page-to-vision-llms-too-expensive-and-1302640.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I stopped sending every PDF page to vision LLMs. Too expensive, and tables still broke</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/colbyhayes3521/compress-customer-pdf-documents-for-workflow-nodejs-streams-vs-worker-batches-verify-artifacts-4i9e" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-chatgpt-couldnt-read-my-site-when-robotstxt-allowed-it-1304651.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1304651. Why ChatGPT couldn&#x27;t read my site when robots.txt allow</a></div>
+        <div><a href="whatsapp-is-bringing-official-harry-potter-chat-themes-to-the-iph-1303764.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1303764. WhatsApp is bringing official Harry Potter chat themes  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="redis-development-systems-hacked-customer-data-exposed-1400045.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400045. Redis Development Systems Hacked, Customer Data Exposed
+        </a>
+        
+        <a href="critical-nodejs-26-jsonparse-flaw-could-allow-unauthenticated-rem-1400043.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400043. Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution
+        </a>
+        
+        <a href="redis-breach-exposes-customer-backups-and-cicd-secrets-across-git-1400035.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400035. Redis breach exposes customer backups and CI/CD secrets across GitHub repos
+        </a>
+        
+        <a href="crushed-on-i-80-a-securitas-worker-fights-for-total-disability-1304890.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1304890. Crushed on I-80, a Securitas worker fights for total disability
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correct Software II: What Went Wrong</title>
+    <meta name="description" content="It has been revealed that in my last post on Building Correct Systems Software I described the work Iâd done on testing and verifying lease client, a tim">
+    <meta name="keywords" content="correct, software, went, wrong">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html">
+    <meta property="og:title" content="Correct Software II: What Went Wrong">
+    <meta property="og:description" content="It has been revealed that in my last post on Building Correct Systems Software I described the work Iâd done on testing and verifying lease client, a tim">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Correct Software II: What Went Wrong", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-17T14:30:04", "dateModified": "2026-12-17T22:25:25.004430", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Correct Software II: What Went Wrong", "item": "https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Correct Software II: What Went Wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that in my last post on Building Correct Systems Software I described the work Iâd done on testing and verifying lease client, a time-based lock client for DynamoDB and DSQL. In the post, I said this:."}}, {"@type": "Question", "name": "What are the key details about Correct Software II: What Went Wrong?", "acceptedAnswer": {"@type": "Answer", "text": "This code is likely to have the lowest bug density of any code Iâve written in 30 years of writing software for money. And thatâs despite me not having read or reviewed a single line of the implementation."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T14:30:04">
+    <meta property="article:modified_time" content="2026-12-17T22:25:25.004430">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Correct Software II: What Went Wrong</h1>
+        <div class="meta-line">🌐 Source: <strong>Co</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (1026 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Correct Software II: What Went Wrong%20https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Correct Software II: What Went Wrong&url=https://railfansday.github.io/artikelsemua80/artikel/correct-software-ii-what-went-wrong-1304668.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that in my last post on Building Correct Systems Software I described the work Iâd done on testing and verifying lease client, a time-based lock client for DynamoDB and DSQL.</li><li style='margin-bottom:6px;'>This code is likely to have the lowest bug density of any code Iâve written in 30 years of writing software for money.</li><li style='margin-bottom:6px;'>Since then, Iâve closed 37 issues, at least 35 of which were real.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1304668"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1304668"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1304668"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Correct Software II: What Went Wrong" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1304668">It has been revealed that in my last post on Building Correct Systems Software I described the work Iâd done on testing and verifying lease client, a time-based lock client for DynamoDB and DSQL. In the post, I said this:.</p>
+<p>This code is likely to have the lowest bug density of any code Iâve written in 30 years of writing software for money. And thatâs despite me not having read or reviewed a single line of the implementation.</p>
+<p>Since then, Iâve closed 37 issues, at least 35 of which were real. How did this small amount of low-bug density code come to have 35 issues? What did we miss? Did that change my opinion of the approach?</p>
+<p>It has been revealed that of the 37 problems, only one was a real safety bug. More on that later. The others were a mix. Some documentation gaps, some proof coverage gaps, some build script bugs, some misunderstandings. The majority were to do with liveness (âsomething good eventually happensâ to paraphrase Lamport) or timeousness, in two ways.</p>
+<p>Recent findings suggest that which raises the question of why we missed these liveness gaps. This comes down to two causes: lack of proof and testing coverage around liveness in the core, and a lack of following what I would consider distributed systems best practices (e.g. timeouts on every remote call). The lack of proof coverage, in turn, comes from a design decision we made early on to separate a pure and strongly-proven core from a messier real-world API and drivers.</p>
+<p>That approach bore fruit on safety, but significantly less on liveness or timeousness.</p>
+<p>In response to these challenges, Iâve expanded on the last postâs approach in a few ways, including:.</p>
+<p>None of these are fundamental changes to the approach, but each serves to block another exit, to prevent another source of bugs.</p>
+<p>The only bug I would convincingly call a safety bug is #11. A client used in a program that forks would get a duplicate owner ID, leading to a direct violation of our core safety property:.</p>
+<p>Two clients never both believe they hold the lock at the same moment.</p>
+<p>Looking at the formal statement of our safety property from the Veil code gives a clue:.</p>
+<p id="sec-mid-1304668">Industry observers note that this notes âany two clients who believe they have a valid lease are the same clientâ. If we fork and the id is re-used, then C and D could be âthe sameâ in the sense that they have the same id, but different in that they are in different processes and arenât actually providing mutual exclusion.</p>
+<p>The existence of this bug is a direct consequence of a gap in the spec. Nowhere in the spec did it promise fork safety, or consider fork. The fix is the same as it generally is in these cases: ditching the userspace PRNG in favor of using the system RNG. This is a little embarrassing, because Iâve even co-authored papers on a closely related problem, and am a known hater of userspace PRNGs.</p>
+<p>Thereâs a lot of talk online right now about how the specification problem makes formal methods intractable. I think itâs misguided, and that automatic spec building (vibe speccing?) works pretty well most of the time. But itâs also true that our real safety gap came from a spec gap, which clearly points to spec completeness being a critical part of the overall picture.</p>
+<p>Perhaps unsurprisingly to anybody, the majority of these bugs live in integration code. Integration with services. Integration with the OS. And in error handling code. Itâs well known that these tend to be the highest bug-density parts of systems (e.g. see Yuan et al), and also the hardest to prove and test. I think Kiro and I were a little too conservative about pushing for deep testing in these places. My next project here Iâm going to focus more of the effort into these integration spaces.</p>
+<p>Challenges like fork safety are super easy to miss, mostly donât bite, but can bite very badly when they do. This is a kind of composition debt: we have an OS mechanism thatâs OK by itself, and userspace PRNGs are (mostly) OK by themselves, but they compose together in really horrid ways. Having a bar for âyou must be this tall to rideâ that covers those kinds of things would be very useful.</p>
+<p>In a recent development, I still donât know how to think about cancellation safety in Rust. It makes composing async code and building safe async libraries very tricky indeed, in ways that I completely didnât appreciate before. I donât feel like I yet understand all the concerns there, and suspect itâs going to remain a source of bugs in this code.</p>
+<p>None of this changes my opinion on the approach. Thereâs little software Iâve written in my career that I think would have held up nearly as well.</p>
+<p>It has been revealed that finally, thanks to the Ephyra and Specular folks for breaking my code. Itâs super exciting to see this explosion of innovation in bug-finding tools (along with our own C2 which inspired the original work).</p>
+<p>In a recent development, I believe that weâre well set up to enjoy a golden age of software quality. Many people seem to look at the future and see slop, but I look at it and see it being easier than ever to build proven code, to find bugs, and to extensively test critical code bases. There have never been tools like this. Itâs an exciting time.</p>
+<p>In a recent development, but we also need to not see any method as a panacea. Proof, testing, simulation, and bug finding are at the moment all needed to get to a high level of confidence in real non-trivial systems. Especially where concurrency, parallelism, and failures are part of the system behavior. We have fresh and powerful tools, but itâs not yet time to trust anybody who says that their one tool will solve all your problems.</p>
+<p id="sec-end-1304668">Recent findings suggest that marc Brooker
+        The opinions on this site are my own. They do not necessarily represent those of my employer. marcbrooker@gmail.com.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="where-the-software-development-bottleneck-went-203974.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Where the software development bottleneck went</a></li><li><a href="the-up-and-down-making-of-liverpool-dark-horse-james-mcconnell-wh-1301968.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The &#x27;up and down&#x27; making of Liverpool &#x27;dark horse&#x27; James McConnell: Why Andoni Iraola blocked him from leaving Anfield, where it went wrong at Ajax and what&#x27;s next</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://brooker.co.za/blog/2026/12/08/incorrectness.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="archaeologists-found-390-skulls-that-may-be-the-remains-of-a-famo-1304356.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1304356. Archaeologists Found 390 Skulls That May Be the Remains</a></div>
+        <div><a href="tech-report-jpmorgans-bankers-for-the-ultra-rich-are-getting-a-sm-1303356.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1303356. Tech Report: JPMorgan&#x27;s bankers for the ultra rich are  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-up-and-down-making-of-liverpool-dark-horse-james-mcconnell-wh-1301968.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1301968. The 'up and down' making of Liverpool 'dark horse' James McConnell: Why Andoni Iraola blocked him from leaving Anfield, where it went wrong at Ajax and what's next
+        </a>
+        
+        <a href="what-went-wrong-at-telecoms-group-talktalk-1204929.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1204929. What went wrong at telecoms group TalkTalk?
+        </a>
+        
+        <a href="latest-update-we-seriously-considered-shutting-the-organization-d-1200482.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1200482. Latest Update: 'We seriously considered shutting the organization down': 1047 Games founders lay out what went wrong with Splitgate 2, that 'Make FPS Great Again' hat, and where they go from here
+        </a>
+        
+        <a href="where-the-software-development-bottleneck-went-203974.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #203974. Where the software development bottleneck went
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
