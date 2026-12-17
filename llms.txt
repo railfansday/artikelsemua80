@@ -10,6 +10,7 @@
 - [JSON Feed](https://railfansday.github.io/artikelsemua80/feed.json): JSON Feed 1.1 endpoint
 
 ## Latest Articles
+- [Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh](https://railfansday.github.io/artikelsemua80/artikel/just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html) (Wed, 12/16)
 - [Introducing Ontology Manager: The control plane for your enterprise ontology](https://railfansday.github.io/artikelsemua80/artikel/introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html) (Wed, 12/16)
 - [Introducing Unity Ontology: the open, governed context layer for enterprise AI](https://railfansday.github.io/artikelsemua80/artikel/introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html) (Wed, 12/16)
 - [Building Databricks’ cross-cloud billing and rating engine](https://railfansday.github.io/artikelsemua80/artikel/building-databricks-cross-cloud-billing-and-rating-engine-1202394.html) (Wed, 12/16)
@@ -209,4 +210,3 @@
 - [Salesforce, OpenAI partner to deliver ChatGPTforce](https://railfansday.github.io/artikelsemua80/artikel/salesforce-openai-partner-to-deliver-chatgptforce-403582.html) (December 2)
 - [Securing the physical flow of commerce: a retail leader’s resilience imperative](https://railfansday.github.io/artikelsemua80/artikel/securing-the-physical-flow-of-commerce-a-retail-leaders-resilienc-403577.html) (December 2)
 - [Breaking: How to charm your CFO on cybersecurity ROI](https://railfansday.github.io/artikelsemua80/artikel/breaking-how-to-charm-your-cfo-on-cybersecurity-roi-304680.html) (December 2)
-- [Latest Update: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes](https://railfansday.github.io/artikelsemua80/artikel/latest-update-docker-flaw-lets-anthropic-openai-github-keys-slip--304678.html) (December 2)
