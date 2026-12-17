@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godot Won't Import Your GIF. A 30-Line Text File Will.</title>
+    <meta name="description" content="Sources indicate that drag a GIF into a Godot 4 project and nothing happens. Try to load it from code and you get this:. It's not a bug and it's not coming">
+    <meta name="keywords" content="godot, import, line, text, file">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html">
+    <meta property="og:title" content="Godot Won't Import Your GIF. A 30-Line Text File Will.">
+    <meta property="og:description" content="Sources indicate that drag a GIF into a Godot 4 project and nothing happens. Try to load it from code and you get this:. It's not a bug and it's not coming">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbd0h7u0k2rnq3wj231md.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Godot Won't Import Your GIF. A 30-Line Text File Will.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbd0h7u0k2rnq3wj231md.png"], "datePublished": "2026-12-17T13:30:00", "dateModified": "2026-12-17T13:32:37.181140", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Godot Won't Import Your GIF. A 30-Line Text File Will.", "item": "https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Godot Won't Import Your GIF. A 30-Line Text File Will.?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that drag a GIF into a Godot 4 project and nothing happens. Try to load it from code and you get this:."}}, {"@type": "Question", "name": "What are the key details about Godot Won't Import Your GIF. A 30-Line Text File Will.?", "acceptedAnswer": {"@type": "Answer", "text": "It's not a bug and it's not coming. GIF isn't in Godot's list of supported image formats, and the proposal to import animated images was closed as not planned back in 2021. Godot wants a PNG sprite sheet."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T13:30:00">
+    <meta property="article:modified_time" content="2026-12-17T13:32:37.181140">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Godot Won't Import Your GIF. A 30-Line Text File Will.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 4 min read (841 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Godot Won't Import Your GIF. A 30-Line Text File Will.%20https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Godot Won't Import Your GIF. A 30-Line Text File Will.&url=https://railfansday.github.io/artikelsemua80/artikel/godot-wont-import-your-gif-a-30-line-text-file-will-1302641.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that drag a GIF into a Godot 4 project and nothing happens.</li><li style='margin-bottom:6px;'>GIF isn't in Godot's list of supported image formats, and the proposal to import animated images was closed as not planned back in 2021.</li><li style='margin-bottom:6px;'>But then you're in the editor, clicking "Add frames from a Sprite Sheet," typing in column and row counts, selecting cells, setting an FPS, and if your GIF had a pause in it, clicking into individual frames to adjust durations.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1302641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1302641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1302641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Godot Won't Import Your GIF. A 30-Line Text File Will." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbd0h7u0k2rnq3wj231md.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1302641">Sources indicate that drag a GIF into a Godot 4 project and nothing happens. Try to load it from code and you get this:.</p>
+<p>It's not a bug and it's not coming. GIF isn't in Godot's list of supported image formats, and the proposal to import animated images was closed as not planned back in 2021. Godot wants a PNG sprite sheet.</p>
+<p>Sources indicate that fine. But then you're in the editor, clicking "Add frames from a Sprite Sheet," typing in column and row counts, selecting cells, setting an FPS, and if your GIF had a pause in it, clicking into individual frames to adjust durations. For one animation that's a minute. For forty, it's an afternoon.</p>
+<p>Here's the thing that changes that: the resource all that clicking produces is a text file. A short one. You can generate it.</p>
+<p>A slime, eight frames, hopping:.</p>
+<p>As a sheet it's a 128×64 PNG, four columns by two rows of 32-pixel cells. Each cell is a rectangle with a position:.</p>
+<p>Godot's AnimatedSprite2D node plays a resource called SpriteFrames. Saved to disk, that's a .tres file, Godot's text resource format. It has three parts.</p>
+<p>First line: this is a SpriteFrames resource in Godot 4's format. load_steps is a count of everything in the file: every external resource, every sub-resource, plus the main resource itself. Here that's 1 texture + 8 frames + 1 = 10.</p>
+<p>Second line: the PNG, as an external resource with the id "1". The path is a res:// path, relative to your project root, not to the .tres file. This is the line that breaks when you move things. Put the PNG somewhere other than where this says and you get:.</p>
+<p>…and six more like it. An AtlasTexture is Godot's way of saying "this texture is actually a window onto a bigger texture." Each one points at the PNG and names a rectangle: x, y, width, height, in pixels from the top-left.</p>
+<p>These are exactly the green boxes in the picture above. Left to right, then down a row.</p>
+<p>This is also why a generated file beats the editor dialog for awkward sheets. The dialog thinks in grids. A Rect2 doesn't care. If your frames are different sizes, or packed irregularly, each region is just whatever rectangle it is.</p>
+<p>(Trimmed to three frames. The real one lists all eight.).</p>
+<p>name is what you pass to play(). The &amp; prefix marks it as a StringName. loop is what it sounds like.</p>
+<p id="sec-mid-1302641">speed and duration are the interesting pair, and they don't mean what you'd guess. speed is frames per second for the whole animation. duration is not in seconds. It's a multiplier. Godot's own formula is:.</p>
+<p>So a frame with duration 1 lasts 1/speed seconds. Duration 2 lasts twice that.</p>
+<p>Now, the slime's GIF had per-frame delays of 140, 90, 70, 70, 80, 80, 70 and 110 milliseconds. To carry those into Godot exactly:.</p>
+<p>Sources indicate that check it: 1.577 ÷ 11.27 = 0.1399 seconds. That's the 140 ms we started with.</p>
+<p>Why average, instead of setting speed to 1 and writing durations in seconds? Either works. But this way an evenly-timed animation comes out with every duration at exactly 1 and a sensible fps, which is what you'd see if you'd built it by hand in the editor. The file looks native.</p>
+<p>Put the .tres and the PNG in your project (PNG at the path the file names). Then either drop the .tres onto an AnimatedSprite2D's Sprite Frames property, or:.</p>
+<p>In a recent development, that play() call matters. An AnimatedSprite2D sits on frame 0 in the running game until something starts it. The preview in the editor panel is only a preview.</p>
+<p>And one setting, once per project, for pixel art: Project Settings → Rendering → Textures → Canvas Textures → Default Texture Filter → Nearest. The default is Linear, which is why your crisp 32-pixel slime looks like it's been left out in the rain.</p>
+<p>A .tres being text has consequences beyond "you can generate it.".</p>
+<p>Recent findings suggest that it diffs. Change one frame's duration and your version control shows a one-line change, not a binary blob. You can review an animation tweak in a pull request.</p>
+<p>It's scriptable from anything. No Godot plugin, no editor running. A build script in any language can turn a folder of sheets into resources.</p>
+<p>And it's readable when it breaks. When a frame shows the wrong cell, you open the file and look at the Rect2. That's a much nicer afternoon than clicking through a dialog wondering which of forty cells you mis-selected.</p>
+<p>The files in this post came out of GIF to Sprite Sheet, which writes the .tres next to the PNG, with durations taken from the GIF. I loaded the result in Godot 4.7 and it plays with the original timing. But you now know everything that's in it, and it's thirty lines. Write your own if you'd rather.</p>
+<p id="sec-end-1302641">What else in your engine turned out to be "just a text file" once you looked?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-command-line-diehards-were-right-all-along-304646.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The command-line diehards were right all along</a></li><li><a href="12-years-later-patrick-stewarts-x-men-line-is-still-the-greatest--1302352.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">12 Years Later, Patrick Stewart&#x27;s X-Men Line Is Still The Greatest Superhero Movie Quote Ever</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fancy39_9841cbc02f99f729c/godot-wont-import-your-gif-a-30-line-text-file-will-3p0e" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nodriver-tutorial-2026-python-browser-automation-without-selenium-1302642.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1302642. nodriver Tutorial (2026): Python Browser Automation Wit</a></div>
+        <div><a href="i-stopped-sending-every-pdf-page-to-vision-llms-too-expensive-and-1302640.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1302640. I stopped sending every PDF page to vision LLMs. Too ex &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="brokerages-that-wont-sell-risk-being-overlooked-by-insurers-1302887.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1302887. Brokerages that won't sell risk being overlooked by insurers
+        </a>
+        
+        <a href="auto-cinesi-negli-usa-stop-a-import-e-produzione-fino-al-2042-ok--1302727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1302727. Auto cinesi negli Usa, stop a import e produzione fino al 2042: ok del Senato
+        </a>
+        
+        <a href="industry-news-epstein-veto-di-trump-a-pubblicazione-di-nuovi-file-1302696.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1302696. Industry News: Epstein, veto di Trump a pubblicazione di nuovi file. Ma il Congresso può aggirarlo: dilemma nel Gop
+        </a>
+        
+        <a href="caso-jeffrey-epstein-trump-mette-il-veto-alla-legge-sulla-pubblic-1302694.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1302694. Caso Jeffrey Epstein, Trump mette il veto alla legge sulla pubblicazione di nuovi file: "Sono notizie vecchie"
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
