@@ -197,7 +197,7 @@
 <p>In a recent development, metering and rating are append-only and scan-heavy, while contract edits and commitment drawdowns require atomic point updates. Databricks runs billions of daily usage records on Delta Lake and Structured Streaming for horizontal scale, and relies on row-level database transactions to keep concurrent draws from overspending a balance.</p>
 <p>Combining event-level deduplication with transactional idempotency tokens ensures every usage event and money-moving request is applied once, regardless of retries. In Databricks’ engine, each pipeline stage deduplicates metering events by upstream ID when writing to Delta tables. Service calls like invoicing and commitment drawdowns save an idempotency token with the upgrade in one transaction, returning the stored result on retry.</p>
 <p id="sec-end-1202394">According to recent reports, retract-and-restate corrections reverse the original billed amount and re-rate under the newly introduced terms through the same rating pipeline as everyday usage, rather than editing past records in place. Each correction is scoped strictly to the affected customer, time window and products so nothing is re-rated blindly. Because every stage is append-only, the ledger preserves the original charge, reversal and restatement along with who changed it and why.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li><a href="tech-report-surface-and-govern-cloud-secrets-with-unity-catalog-904299.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Surface and govern cloud secrets with Unity Catalog</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cellcentric-gets-more-teams-building-dashboards-with-databricks-a-301523.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">cellcentric gets more teams building dashboards with Databricks AI/BI</a></li><li><a href="breaking-building-self-improving-agents-with-issue-detection-powe-1202401.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Building self-improving agents with Issue Detection powered by MLflow</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://www.databricks.com/blog/building-databricks-cross-cloud-billing-and-rating-engine" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -231,16 +231,16 @@
             📰 #301523. cellcentric gets more teams building dashboards with Databricks AI/BI
         </a>
         
-        <a href="latest-update-lovable-opens-beta-for-building-native-ios-and-andr-1400913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1400913. Latest Update: Lovable Opens Beta for Building Native iOS and Android Apps
+        <a href="military-honours-review-panel-finds-no-fresh-evidence-to-merit-aw-1402562.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402562. Military honours review panel finds no fresh evidence to merit awarding Victoria Cross
         </a>
         
-        <a href="databricks-improves-experimental-genie-document-reasoning-1400886.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1400886. Databricks Improves Experimental Genie Document Reasoning
+        <a href="industry-news-bex-attackers-abuse-github-actions-logs-to-steal-cl-1402332.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402332. Industry News: Bex attackers abuse GitHub Actions logs to steal cloud secrets
         </a>
         
-        <a href="tech-report-beyond-the-gpu-coreweaves-vision-for-the-next-generat-1400704.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1400704. Tech Report: Beyond the GPU: CoreWeave’s vision for the next generation of AI cloud infrastructure
+        <a href="latest-update-the-changing-face-of-cloud-lock-in-1402301.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402301. Latest Update: The changing face of cloud lock-in
         </a>
         
     </div>

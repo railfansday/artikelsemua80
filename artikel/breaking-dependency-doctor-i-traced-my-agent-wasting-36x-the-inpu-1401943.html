@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it</title>
+    <meta name="description" content="Sentry Agent Tracing Challenge Submission. This is a submission for the Sentry Agent Tracing Challenge. It has been revealed that dependency Doctor triages">
+    <meta name="keywords" content="dependency, doctor, traced, agent, wasting, input">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html">
+    <meta property="og:title" content="Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it">
+    <meta property="og:description" content="Sentry Agent Tracing Challenge Submission. This is a submission for the Sentry Agent Tracing Challenge. It has been revealed that dependency Doctor triages">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F58yc0o87q3gv4mh0dr05.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F58yc0o87q3gv4mh0dr05.png"], "datePublished": "2026-12-18T13:40:20", "dateModified": "2026-12-18T13:54:48.412380", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it", "item": "https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, th?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that dependency Doctor triages a stale requirements.txt: it flags urgent security bumps (an old Jinja2 with sandbox-escape fixes missing), separates drop-in upgrades from breaking migrations (pydantic v1 → v2), and answers follow-up questions in chat. A free-tier model (OpenRout"}}, {"@type": "Question", "name": "What are the key details about Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, th?", "acceptedAnswer": {"@type": "Answer", "text": "Smart mode runs gen_ai.invoke_agent → gen_ai.execute_tool parse_requirements → gen_ai.execute_tool kb_lookup → one gen_ai.request model call. Naive mode skips the KB tool and calls the model once per package. Spans are manual gen_ai.* spans sent to Sentry, so the same code traces whichever OpenAI-co"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T13:40:20">
+    <meta property="article:modified_time" content="2026-12-18T13:54:48.412380">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 2 min read (304 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it%20https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it&url=https://railfansday.github.io/artikelsemua80/artikel/breaking-dependency-doctor-i-traced-my-agent-wasting-36x-the-inpu-1401943.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This is a submission for the Sentry Agent Tracing Challenge.</li><li style='margin-bottom:6px;'>It has been revealed that dependency Doctor triages a stale requirements.txt: it flags urgent security bumps (an old Jinja2 with sandbox-escape fixes missing), separates drop-in upgrades from breaking migrations (pydantic v1 → v2), and answers follow-up questions in chat.</li><li style='margin-bottom:6px;'>Smart mode runs gen_ai.invoke_agent → gen_ai.execute_tool parse_requirements → gen_ai.execute_tool kb_lookup → one gen_ai.request model call.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1401943"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1401943"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1401943"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Dependency Doctor: I traced my agent wasting 3.6x the input tokens, then fixed it" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F58yc0o87q3gv4mh0dr05.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1401943">Sentry Agent Tracing Challenge Submission.</p>
+<p>This is a submission for the Sentry Agent Tracing Challenge.</p>
+<p>It has been revealed that dependency Doctor triages a stale requirements.txt: it flags urgent security bumps (an old Jinja2 with sandbox-escape fixes missing), separates drop-in upgrades from breaking migrations (pydantic v1 → v2), and answers follow-up questions in chat. A free-tier model (OpenRouter nvidia/nemotron-3.5-lightning:free, no card) does the synthesis; deterministic tools do the parsing and knowledge-base lookup. Repo: https://github.com/sai-pixel1/dependency-doctor · Demo video: https://github.com/sai-pixel1/dependency-doctor/releases/download/v0.1.0/dependency-doctor-demo.mp4.</p>
+<p>Smart mode runs gen_ai.invoke_agent → gen_ai.execute_tool parse_requirements → gen_ai.execute_tool kb_lookup → one gen_ai.request model call. Naive mode skips the KB tool and calls the model once per package. Spans are manual gen_ai.* spans sent to Sentry, so the same code traces whichever OpenAI-compatible provider is configured.</p>
+<p id="sec-mid-1401943">According to recent reports, my first version (--mode naive) sent the whole file to the LLM once per package. In the traced run on 2026-12-18 (all Sentry envelopes returned HTTP 200), Sentry made the waste obvious: 14 model calls, 2,981 input tokens, 19,907 output tokens and 278,516 ms for 14 packages (trace b3b5e75e97804927b42243c2204eb414).</p>
+<p>Industry observers note that the fix was architectural, not prompt tweaking: tools first, model last. Smart mode parses and looks up locally, then makes one synthesis call with only the flagged findings: 1 model call, 822 input tokens, 3,840 output tokens and 50,472 ms in the same traced run (trace 2f41cd6892f84027a65561d987eeefe8) — 72% fewer input tokens, 5.2x fewer output tokens and about 5.5x faster.</p>
+<p>Recent findings suggest that wasted tokens: naive 14 calls (2,981 in, 19,907 out, 278,516 ms); smart 1 call (822 in, 3,840 out, 50,472 ms). Two chat follow-ups together cost 361 in, 2,394 out, 20,847 ms.</p>
+<p id="sec-end-1401943">Industry observers note that AI-assisted build, reviewed and tested by me. Knowledge base is curated and small -- a demo, not a vulnerability database.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-death-of-grid-dependency-and-birth-of-regenerative-data-cente-1204817.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Death Of Grid Dependency And Birth Of Regenerative Data Centers</a></li><li><a href="tech-report-unpatched-orjson-flaws-expose-python-apps-to-code-exe-1003641.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Unpatched orjson flaws expose Python apps to code execution and forged tokens</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sai-pixel1/dependency-doctor-i-traced-my-agent-wasting-36x-the-input-tokens-then-fixed-it-3m2d" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-how-to-list-available-database-snapshots-show-recovery-s-1401940.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1401940. Breaking: How to List Available Database Snapshots: Sho</a></div>
+        <div><a href="how-effective-ai-voice-agents-handle-hinglish-conversations-1401944.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1401944. How Effective AI Voice Agents Handle Hinglish Conversat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="1-in-10-quebec-er-patients-leave-without-seeing-a-doctor-study-fi-1402512.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402512. 1 in 10 Quebec ER patients leave without seeing a doctor, study finds
+        </a>
+        
+        <a href="tech-report-average-fixed-rate-prices-fall-for-third-week-moneyfa-1402362.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402362. Tech Report: Average fixed rate prices fall for third week: Moneyfacts
+        </a>
+        
+        <a href="gitlab-197-adds-safeguards-for-agent-driven-software-development-1402344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402344. GitLab 19.7 adds safeguards for agent-driven software development
+        </a>
+        
+        <a href="do-you-really-need-a-buyers-agent-1402280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1402280. Do you really need a buyers agent?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
