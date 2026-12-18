@@ -129,6 +129,7 @@
 - [Tech Report: FDA Provides Clarity to Support Cell and Gene Therapy Development and Quality](https://railfansday.github.io/artikelsemua80/artikel/tech-report-fda-provides-clarity-to-support-cell-and-gene-therapy-604251.html) (Mon, 11/02)
 - [Breaking: FDA Approves Immunotherapy That May Allow Certain Patients with Rectal Cancer to Avoid Chemotherapy, Radiation and Surgery](https://railfansday.github.io/artikelsemua80/artikel/breaking-fda-approves-immunotherapy-that-may-allow-certain-patien-604260.html) (Mon, 10/19)
 - [FDA Seeks Public Input to Support Ibogaine Research](https://railfansday.github.io/artikelsemua80/artikel/fda-seeks-public-input-to-support-ibogaine-research-604264.html) (Mon, 10/05)
+- [Breaking: Accelerating Full-Text Search in the Lakehouse with Search Optimization](https://railfansday.github.io/artikelsemua80/artikel/breaking-accelerating-full-text-search-in-the-lakehouse-with-sear-1401078.html) (Fri, 12/18)
 - [How Traackr built AI-native creator marketing on Databricks](https://railfansday.github.io/artikelsemua80/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-1001993.html) (Fri, 12/11)
 - [Latest Update: Bosch and Databricks: Shaping the intelligent manufacturing value chain](https://railfansday.github.io/artikelsemua80/artikel/latest-update-bosch-and-databricks-shaping-the-intelligent-manufa-1001997.html) (Fri, 12/11)
 - [Instructed-Retriever-2: frontier-quality search across enterprise data](https://railfansday.github.io/artikelsemua80/artikel/instructed-retriever-2-frontier-quality-search-across-enterprise--1001998.html) (Fri, 12/11)
@@ -209,4 +210,3 @@
 - [Non-deterministic AI demands a fresh model for production operations](https://railfansday.github.io/artikelsemua80/artikel/non-deterministic-ai-demands-a-fresh-model-for-production-operati-403556.html) (December 3)
 - [Should CIOs wait for agentic AI before replacing their ERP?](https://railfansday.github.io/artikelsemua80/artikel/should-cios-wait-for-agentic-ai-before-replacing-their-erp-403554.html) (December 3)
 - [Industry News: The missing SRE control plane: How to govern AI agent actions in production](https://railfansday.github.io/artikelsemua80/artikel/industry-news-the-missing-sre-control-plane-how-to-govern-ai-agen-403551.html) (December 3)
-- [Industry News: Salesforce releases new AI agent infrastructure capabilities](https://railfansday.github.io/artikelsemua80/artikel/industry-news-salesforce-releases-new-ai-agent-infrastructure-cap-403549.html) (December 3)

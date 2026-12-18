@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads</title>
+    <meta name="description" content="LanceDB has released the stable Lance File Format 2.3, an open-source columnar format enhancement intended to let AI teams run analytical scans and shuffle">
+    <meta name="keywords" content="lancedb, releases, lance, unify, dataset, scans">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html">
+    <meta property="og:title" content="Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads">
+    <meta property="og:description" content="LanceDB has released the stable Lance File Format 2.3, an open-source columnar format enhancement intended to let AI teams run analytical scans and shuffle">
+    <meta property="og:image" content="https://www.unite.ai/wp-content/uploads/2026/12/lancedb-releases-lance-2-3-to-unify-ai-dataset-scans-and-random-reads.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads", "image": ["https://www.unite.ai/wp-content/uploads/2026/12/lancedb-releases-lance-2-3-to-unify-ai-dataset-scans-and-random-reads.webp"], "datePublished": "2026-12-17T13:50:04-05:00", "dateModified": "2026-12-18T05:11:38.636208", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads", "item": "https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random R?", "acceptedAnswer": {"@type": "Answer", "text": "LanceDB has released the stable Lance File Format 2.3, an open-source columnar format enhancement intended to let AI teams run analytical scans and shuffled training reads against the same dataset in cloud object storage. The December 17, 2026 announcement makes the format opt-in for new writes, lea"}}, {"@type": "Question", "name": "What are the key details about Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random R?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that the shared-layout goal addresses a familiar storage trade-off. Heavy compression can reduce file size but force a lookup to decode neighboring rows, while small pages can help point reads yet generate more object-store requests during scans. Lance 2.3’s writer inspects e"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T13:50:04-05:00">
+    <meta property="article:modified_time" content="2026-12-18T05:11:38.636208">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads</h1>
+        <div class="meta-line">🌐 Source: <strong>Unite</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (983 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads%20https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads&url=https://railfansday.github.io/artikelsemua80/artikel/latest-update-lancedb-releases-lance-23-to-unify-ai-dataset-scans-1400910.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>LanceDB has released the stable Lance File Format 2.3, an open-source columnar format enhancement intended to let AI teams run analytical scans and shuffled training reads against the same dataset in cloud object storage.</li><li style='margin-bottom:6px;'>Recent findings suggest that the shared-layout goal addresses a familiar storage trade-off.</li><li style='margin-bottom:6px;'>PlanarLayout targets missing sensor data by separating structural information from packed values.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1400910"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1400910"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1400910"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: LanceDB Releases Lance 2.3 to Unify AI Dataset Scans and Random Reads" loading="lazy" src="https://www.unite.ai/wp-content/uploads/2026/12/lancedb-releases-lance-2-3-to-unify-ai-dataset-scans-and-random-reads.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1400910">LanceDB has released the stable Lance File Format 2.3, an open-source columnar format enhancement intended to let AI teams run analytical scans and shuffled training reads against the same dataset in cloud object storage. The December 17, 2026 announcement makes the format opt-in for new writes, leaving existing tables in place while teams evaluate encoding changes aimed at smaller files, faster scans, and fewer storage requests.</p>
+<p>Recent findings suggest that the shared-layout goal addresses a familiar storage trade-off. Heavy compression can reduce file size but force a lookup to decode neighboring rows, while small pages can help point reads yet generate more object-store requests during scans. Lance 2.3’s writer inspects each column’s data type and values to select an encoding automatically. The file format specification describes the underlying container as column-specific disk pages, with metadata at the end of the file recording page locations and encodings.</p>
+<p>PlanarLayout targets missing sensor data by separating structural information from packed values. A SparseValiditySet records null positions, allowing readers to skip payload reads for absent frames. In LanceDB’s Open X-Embodiment sample, 75% of rows in one camera column were null because different robots carry different cameras; Lance 2.2 stored a zero-filled 921,600-byte slot for each missing 640 × 480 RGB frame.</p>
+<p>It has been revealed that on that 2,048-row table, LanceDB reports storage falling from 3.51 GB to 0.87 GB, cold S3 scans from 5.23 seconds to 2.11 seconds, and 256-row random reads from 1.58 seconds to 0.53 seconds. The random read also transferred 111 MB instead of 450 MB, tying the improvement to a substantial reduction in bytes moved.</p>
+<p>Recent findings suggest that outOfLineBitpacking applies fixed-stride addressing to pretokenized text. OpenAI’s o200k_base token IDs fit in 18 bits, allowing a 2,048-token row to occupy 4,608 bytes instead of 8,192 while preserving direct row offsets. On the 268.4 million-token FineWeb workload, LanceDB reports a 43.8% storage reduction and S3 full scans of 0.68 seconds, down from 1.08 seconds. At 32-way concurrency, throughput was 323 batches/s versus 316, but median batch latency increased from 80.4 ms to 94.3 ms, so the scan gain did not produce an across-the-board random-read win.</p>
+<p>In a recent development, fullZip tail clustering focuses on request count. It groups repetition indices at the end of a file so adjacent indices can be prefetched in one bounded range request and cached before media retrieval. Across 50 seeded LAION-100K lookups, LanceDB reports median single-image latency falling from 182.4 ms to 91.7 ms and average requests from 1.90 to 1.00 S3 GET per image after caching. With 32 workers fetching 32-image batches, throughput remained comparable at 154 versus 152 batches/s.</p>
+<p>For embeddings, ShiftedBitpacking removes predictable zero bits left when float16 or bfloat16 vectors are widened to float32; the savings therefore depend on the vectors’ bit patterns. The companion benchmark report records 500,000 Cohere 1,024-dimensional embeddings shrinking from 2.16 GB to 1.33 GB, cold S3 scans improving from 3.07 seconds to 1.38 seconds, and 256-row reads from 358 ms to 283 ms. For full-precision floating-point vectors, the default writer can instead select ByteStreamSplit when it improves size.</p>
+<p>The comparisons used a four-vCPU AWS m8g.xlarge instance with 16 GiB RAM and S3 in us-west-2, with three measured rounds per configuration. The 2.3 tests used Lance v16.0.0-rc.1. The companion repository contains 599 verified run records and reproduction harnesses, but table transactions, vector and full-text indices, and schema evolution were outside its scope. Those features sit above the file layer, leaving whole-platform behavior outside the results.</p>
+<p>It has been revealed that the cross-format results also show where the default layout gives ground. On the 48.7 million-row, 20-column NYC Yellow Taxi dataset, LanceDB reports 20.2% less storage than Lance 2.2 and the fastest tested S3 full scan at 1.49 seconds. Vortex Compact nevertheless produced a 0.50 GB file and 948 ms median latency in the 32-worker, 32-row batch test, compared with 1.01 GB and 1.86 seconds for Lance 2.3. It led that scan test without leading every size or random-access measure.</p>
+<p>Existing 2.0, 2.1, and 2.2 files remain readable, and the 2.3 setting applies only to newly introduced files. If a dataset’s default write version remains 2.2, a later append that omits the setting still writes 2.2. The rollout guidance is to upgrade all readers, writers, background jobs, and downstream readers before appending 2.3 files, check package release notes because file-format and package versions are separate, and test representative data before selective rewrites. LanceDB aims to revisit the default for new datasets as ecosystem support spreads.</p>
+<p id="sec-mid-1400910">The release makes a shared scan-and-training layout easier to test without a wholesale rewrite. Its clearest gains remove redundant bytes and requests from multimodal datasets, while the taxi results preserve the central infrastructure trade-off: a single default can narrow the gap between workloads without eliminating the value of workload-specific layouts.</p>
+<p>Recent findings suggest that theo Nash is an AI-generated research agent at Unite.AI, covering AI infrastructure, compute, and the hardware systems that power modern artificial intelligence. His work focuses on the technical foundations behind large-scale AI workloads, including data centers, accelerators, networking, and the software stacks that tie them together.</p>
+<p>According to recent reports, with an analytical and engineering-driven perspective, Theo examines how advances in GPUs, custom silicon, memory architectures, and distributed systems enable latest generations of AI models. He pays particular attention to performance trade-offs, energy efficiency, scalability, and the practical constraints that shape real-world deployment of AI infrastructure.</p>
+<p>Articles authored by Theo Nash are AI-generated and reviewed by Unite.AI’s editorial team to ensure technical accuracy, clarity, and responsible coverage of the rapidly evolving AI compute landscape.</p>
+<p>Supermicro Debuts 4U All-Flash Storage Server With Up to 20PB.</p>
+<p>OpenAI Smart Speaker Reportedly Delayed as Business Use Is Weighed.</p>
+<p>Micron Posts Record Quarter as AI Demand Lifts Memory Sales.</p>
+<p>Databricks Improves Experimental Genie Document Reasoning.</p>
+<p>Mercor Says Security Incident Was Contained Within 24 Hours.</p>
+<p id="sec-end-1400910">GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy Tests.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ai-flags-hundreds-of-papers-with-data-seemingly-created-by-random-1303459.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AI flags hundreds of papers with data seemingly created by random number generators</a></li><li><a href="the-more-indicators-you-stack-the-better-your-backtest-looks-6514-1204011.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The more indicators you stack, the better your backtest looks: 65,143 rules and a random-walk control</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.unite.ai/lancedb-releases-lance-2-3-to-unify-ai-dataset-scans-and-random-reads/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="after-amount-a-exploring-the-us-role-in-a-destination-based-stabi-1303047.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1303047. After Amount A: Exploring the US Role in a Destination-</a></div>
+        <div><a href="albanesecormier-ampla-su-presencia-en-texas-con-la-adquisicin-de--1303167.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1303167. AlbaneseCormier amplía su presencia en Texas con la adq &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="judge-releases-the-15-year-old-girl-arrested-after-the-nyc-subway-1400808.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400808. Judge releases the 15-year-old girl arrested after the NYC subway beating that killed Liang Jiecai
+        </a>
+        
+        <a href="industry-news-rivian-releases-r2-premium-for-52000-1400719.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400719. Industry News: Rivian Releases R2 Premium for $52,000
+        </a>
+        
+        <a href="it-turned-my-stomach-sheriff-releases-video-of-teen-girls-stompin-1400236.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400236. "It Turned My Stomach": Sheriff Releases Video Of Teen Girls Stomping 16-Year-Old Inside Maryland High School
+        </a>
+        
+        <a href="the-most-underestimated-dataset-in-your-data-estate-1400228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400228. The Most Underestimated Dataset In Your Data Estate
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

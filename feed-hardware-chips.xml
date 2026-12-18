@@ -4,13 +4,85 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua80/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 22:57:25 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:31:19 -0000</lastBuildDate>
     
             <item>
                 <title>Beyond retrieval: Improving document reasoning with Databricks and NVIDIA</title>
                 <link>https://railfansday.github.io/artikelsemua80/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-1400223.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-1400223.html</guid>
                 <description>In a recent development, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to internal reports. As AI agents become increasingly capable of answering questions over enterprise data, we need to ensure that they can ...</description>
+            </item>
+            <item>
+                <title>Zero GPU Tweak III Titles Against 1,006 Body Mentions: A Utility That Hides Behind Desktops</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/zero-gpu-tweak-iii-titles-against-1006-body-mentions-a-utility-th-1400866.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/zero-gpu-tweak-iii-titles-against-1006-body-mentions-a-utility-th-1400866.html</guid>
+                <description>Industry observers note that GPU Tweak III is a desktop tuning utility, and public web indexing reflects that form factor. A count-only ZoomEye measurement on 2026-12-17T21:51:19Z returned 0 assets for title="GPU Tweak III" and 1,006 for http.body="GPU Tweak III". The observation...</description>
+            </item>
+            <item>
+                <title>Latest Update: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/latest-update-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-1400864.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/latest-update-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-1400864.html</guid>
+                <description>If the prompt already states “Use Arabic script only,” does it matter whether it’s written in English or Arabic? For Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was 19.9% lower with the Ara...</description>
+            </item>
+            <item>
+                <title>Tech Report: Prediction: A $5,000 Investment in Nvidia Now Will Be Worth This Much by the End of 2027</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-prediction-a-5000-investment-in-nvidia-now-will-be-wo-1400498.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-prediction-a-5000-investment-in-nvidia-now-will-be-wo-1400498.html</guid>
+                <description>By Bram Berkowitz – Dec 17, 2026 at 10:24PM EST. 10 stocks we like better than Nvidia ›. The artificial intelligence chip giant Nvidia (NVDA +11.75%) has not had a good year, down nearly 37% (as of Dec. 15). The scandal surrounding CEO Jensen Huang and allegations that the organi...</description>
+            </item>
+            <item>
+                <title>Lawmakers press Howard Lutnick on failures to prevent Nvidia chip smuggling, calling for his resignation</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/lawmakers-press-howard-lutnick-on-failures-to-prevent-nvidia-chip-1400697.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/lawmakers-press-howard-lutnick-on-failures-to-prevent-nvidia-chip-1400697.html</guid>
+                <description>UPDATED 21:12 EST / DECEMBER 17 2026. U.S. Commerce Secretary Howard Lutnick today exchanged fire with lawmakers on Capitol Hill over his department’s handling of the Nvidia Corp. chip-smuggling scandal, facing accusations that officials failed to act on evidence that advanced Am...</description>
+            </item>
+            <item>
+                <title>Not Jensen Huang. Not China. This Is the Biggest Risk for Nvidia Stock in 2027.</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/not-jensen-huang-not-china-this-is-the-biggest-risk-for-nvidia-st-1400518.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/not-jensen-huang-not-china-this-is-the-biggest-risk-for-nvidia-st-1400518.html</guid>
+                <description>By Adam Spatacco – Dec 17, 2026 at 9:00PM EST. Industry observers note that for much of the artificial intelligence (AI) revolution, Nvidia (NVDA +11.75%) seemed virtually untouchable. However, recent revelations surrounding CEO Jensen Huang's extramarital relationships, investig...</description>
+            </item>
+            <item>
+                <title>Nvidia Sold $6.5 Billion of Intel Stock and Bought More SpaceX Stock. Here’s Which One I’d Buy.</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/nvidia-sold-65-billion-of-intel-stock-and-bought-more-spacex-stoc-1400533.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/nvidia-sold-65-billion-of-intel-stock-and-bought-more-spacex-stoc-1400533.html</guid>
+                <description>By Keithen Drury – Dec 17, 2026 at 7:06PM EST. 10 stocks we like better than Space Exploration Technologies ›. Nvidia (NVDA +11.75%) isn't just one of the largest companies on Earth; it's also an avid investor. The giant chipmaker owns stakes in numerous companies, some of which ...</description>
+            </item>
+            <item>
+                <title>Senate Delivers Bipartisan Flogging to Howard Lutnick on Nvidia Chips Flowing to China: “Not Nice!”</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/senate-delivers-bipartisan-flogging-to-howard-lutnick-on-nvidia-c-1400593.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/senate-delivers-bipartisan-flogging-to-howard-lutnick-on-nvidia-c-1400593.html</guid>
+                <description>Commerce Secretary Howard Lutnick walked into a hearing room on Capitol Hill—the same one where Nvidia CEO Jensen Huang faced the wrath of the Senate exactly two weeks before—and personally greeted the various Republicans and Democrats preparing to skewer him with an enormous gri...</description>
+            </item>
+            <item>
+                <title>US Commerce chief Howard Lutnick denies criticism over Nvidia scandal</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/us-commerce-chief-howard-lutnick-denies-criticism-over-nvidia-sca-1400358.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/us-commerce-chief-howard-lutnick-denies-criticism-over-nvidia-sca-1400358.html</guid>
+                <description>US Commerce Secretary Howard Lutnick on Thursday denied accusations that he is "soft on national security" and resisted calls to resign over his role in the Nvidia scandal. In an ill-tempered and at times fiery Senate hearing, Lutnick repeatedly tried to shift blame to other seni...</description>
+            </item>
+            <item>
+                <title>Is Nvidia Stock a Bargain or a Falling Knife?</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/is-nvidia-stock-a-bargain-or-a-falling-knife-1400541.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/is-nvidia-stock-a-bargain-or-a-falling-knife-1400541.html</guid>
+                <description>By Adam Spatacco – Dec 17, 2026 at 6:00PM EST. 10 stocks we like better than Nvidia ›. Few companies have experienced a more dramatic reversal of fortune than Nvidia (NVDA +11.75%). For much of the artificial intelligence (AI) revolution, Nvidia was hailed as the king of AI while...</description>
+            </item>
+            <item>
+                <title>Industry News: Nvidia shares surge 12%. Is this the start of a V-shaped recovery?</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-nvidia-shares-surge-12-is-this-the-start-of-a-v-sha-1401053.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-nvidia-shares-surge-12-is-this-the-start-of-a-v-sha-1401053.html</guid>
+                <description>Nvidia Corp (NASDAQ: NVDA) shares surged 12% overnight, marking the organization's strongest single trading session since CEO Jensen Huang was reinstated. While the rally is a major win for Nvidia shareholders, its ripple effects extended far beyond the chipmaker itself. Given Nv...</description>
+            </item>
+            <item>
+                <title>Cloudflare CEO Thomas Seifert Just Delivered Great News for Intel, AMD, and Arm</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/cloudflare-ceo-thomas-seifert-just-delivered-great-news-for-intel-1400548.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/cloudflare-ceo-thomas-seifert-just-delivered-great-news-for-intel-1400548.html</guid>
+                <description>By Jeremy Bowman – Dec 17, 2026 at 5:24PM EST. 10 stocks we like better than Intel ›. Cloudflare (NET +5.03%) has established itself as one of the winners in the AI boom. The stock has nearly doubled this year, as it's extended its content delivery network foundation into an inte...</description>
+            </item>
+            <item>
+                <title>JPMorgan names 68 top growth stock picks for 2027, and Nvidia is not one of them</title>
+                <link>https://railfansday.github.io/artikelsemua80/artikel/jpmorgan-names-68-top-growth-stock-picks-for-2027-and-nvidia-is-n-1401073.html</link>
+                <guid>https://railfansday.github.io/artikelsemua80/artikel/jpmorgan-names-68-top-growth-stock-picks-for-2027-and-nvidia-is-n-1401073.html</guid>
+                <description>Single-stock lists like this rarely move markets on their own, though smaller drug developers and other less widely followed names can react more than the giants. The broader message is about rotation. If other investors follow the same logic, money could spread from a handful of...</description>
             </item>
             <item>
                 <title>investingLive Americas market news wrap: Nvidia leads a monster stock market rebound</title>
@@ -23,78 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-us-commerce-secretary-rejects-blame-for-nvidia-chips--1303289.html</link>
                 <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-us-commerce-secretary-rejects-blame-for-nvidia-chips--1303289.html</guid>
                 <description>Key moments: Lutnick grilled in Senate over Nvidia chips. US Commerce Secretary Howard Lutnick has rejected blame for the smuggling of advanced AI chips to China and denied being weak on national security during a fiery congressional hearing in which he faced calls to resign. Ove...</description>
-            </item>
-            <item>
-                <title>Micron (MU) Stock: Rally as $25B Chip Project Promises 18,000 Jobs</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/micron-mu-stock-rally-as-25b-chip-project-promises-18000-jobs-1400113.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/micron-mu-stock-rally-as-25b-chip-project-promises-18000-jobs-1400113.html</guid>
-                <description>Micron Technology (MU) shares surged 5.35% to $844.67 following an early intraday pullback. The semiconductor manufacturer announced looks to invest $25 billion in an advanced memory packaging facility in Marcy, Fresh York. The project could create approximately 18,000 jobs while...</description>
-            </item>
-            <item>
-                <title>Lutnick stands by embattled Nvidia CEO Jensen Huang</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang-1303281.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang-1303281.html</guid>
-                <description>Sources indicate that united States Secretary of Commerce Howard Lutnick stood by Nvidia CEO Jensen Huang as he testified before the Senate Banking Committee on Thursday. Across three hours of questioning, Lutnick maintained that he knows of no way in which Huang put national sec...</description>
-            </item>
-            <item>
-                <title>Industry News: What we learned from Howard Lutnick's Senate testimony on NVIDIA</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-what-we-learned-from-howard-lutnicks-senate-testimo-1303293.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-what-we-learned-from-howard-lutnicks-senate-testimo-1303293.html</guid>
-                <description>The Commerce Secretary repeatedly blamed others during a combative hearing. Commerce Secretary Howard Lutnick spent more than three hours testifying before the Senate Banking Committee about NVIDIA, Megaspeed and whether he did enough to address suspected chip smuggling. It was a...</description>
-            </item>
-            <item>
-                <title>Nvidia's whiplash weeks: What caused the chipmaker's selloff, and what's behind its latest rally</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/nvidias-whiplash-weeks-what-caused-the-chipmakers-selloff-and-wha-1304205.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/nvidias-whiplash-weeks-what-caused-the-chipmakers-selloff-and-wha-1304205.html</guid>
-                <description>Nvidia's stock swung through a CEO resignation and reinstatement, a record gain, a delayed filing, and congressional scrutiny of China chip sales. Benjamin Fanjoy / Stringer via Getty Images. It has been revealed that nvidia shares climbed sharply on Thursday as chip stocks led a...</description>
-            </item>
-            <item>
-                <title>‘Smuggling Happens’: Lutnick Throws Up Hands as Senators Grill Him on Nvidia Fiasco</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/smuggling-happens-lutnick-throws-up-hands-as-senators-grill-him-o-1303857.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/smuggling-happens-lutnick-throws-up-hands-as-senators-grill-him-o-1303857.html</guid>
-                <description>In a recent development, whichever way you look at it, something went wrong with Nvidia and China. Over the past few years, the personal actions and corporate policies of CEO Jensen Huang have sent a steady stream of supposedly restricted U.S. technology into China’s tech sector ...</description>
-            </item>
-            <item>
-                <title>Two charged after police recover $200 million worth of Nvidia chips from stolen trailers</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/two-charged-after-police-recover-200-million-worth-of-nvidia-chip-1304699.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/two-charged-after-police-recover-200-million-worth-of-nvidia-chip-1304699.html</guid>
-                <description>California police have recovered more than $200 million worth of stolen Nvidia chips after tracking down two trailers and arresting two suspects. The theft occurred on December 9 in Ontario, California, prompting an investigation involving multiple law enforcement agencies across...</description>
-            </item>
-            <item>
-                <title>Industry News: Lutnick states smuggled Nvidia chips went from Dell and Supermicro to China</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/industry-news-lutnick-states-smuggled-nvidia-chips-went-from-dell-1304676.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/industry-news-lutnick-states-smuggled-nvidia-chips-went-from-dell-1304676.html</guid>
-                <description>Sources indicate that commerce Secretary Howard Lutnick has told the U.S. Senate that Nvidia probably did not sell chips directly to Megaspeed, saying that the company likely went through another company that packaged the chips being delivered to customers and end-owners. The sec...</description>
-            </item>
-            <item>
-                <title>Breaking: From Bank To Landlord: Nvidia Now Wants To Own The Chips, Rent Them To Its Customers... And Keep The First $5 An Hour</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/breaking-from-bank-to-landlord-nvidia-now-wants-to-own-the-chips--1400231.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/breaking-from-bank-to-landlord-nvidia-now-wants-to-own-the-chips--1400231.html</guid>
-                <description>On Tuesday we learned that Nvidia gives Amazon 364 days to pay. On Thursday we learned what it has in mind for the customers who may not be able to pay at all: it will keep the chips, and they can send it the rent. *NVIDIA PROPOSES REVENUE SHARING TO CLOUD FIRMS FOR LATEST CHIPS....</description>
-            </item>
-            <item>
-                <title>Tech Report: Prediction: Taiwan Semiconductor's Stock Will Be Worth This Much by 2030</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/tech-report-prediction-taiwan-semiconductors-stock-will-be-worth--1303788.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/tech-report-prediction-taiwan-semiconductors-stock-will-be-worth--1303788.html</guid>
-                <description>By Stefon Walters – Dec 17, 2026 at 3:10PM EST. 10 stocks we like better than Taiwan Semiconductor Manufacturing ›. In a recent development, if all you were looking at about Taiwan Semiconductor Manufacturing Manufacturer (TSM +7.10%) was its stock performance over the past two m...</description>
-            </item>
-            <item>
-                <title>Warren Buffett Remarked to Be Greedy When Others Are Fearful. Is Nvidia the Ultimate Test?</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/warren-buffett-remarked-to-be-greedy-when-others-are-fearful-is-n-1303791.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/warren-buffett-remarked-to-be-greedy-when-others-are-fearful-is-n-1303791.html</guid>
-                <description>By Adam Spatacco – Dec 17, 2026 at 3:00PM EST. 10 stocks we like better than Nvidia ›. Sources indicate that the last several weeks have been nothing short of a nightmare for Nvidia (NVDA +11.75%) investors. Reports are swirling about CEO Jensen Huang's personal conduct, investig...</description>
-            </item>
-            <item>
-                <title>Steam's Winter Sale Is Live With the Last Good PC Gaming Sale of 2026</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/steams-winter-sale-is-live-with-the-last-good-pc-gaming-sale-of-2-1303906.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/steams-winter-sale-is-live-with-the-last-good-pc-gaming-sale-of-2-1303906.html</guid>
-                <description>According to recent reports, you didn't think Valve was going to end 2026 without one last jab at your wallet, did you? The organization behind the leading PC gaming platform has officially introduced its final seasonal sale of the year, and it's as packed as ever. And unlike at ...</description>
-            </item>
-            <item>
-                <title>Howard Lutnick Tells Senators the Nvidia Scandal Is Everyone’s Fault but His Own</title>
-                <link>https://railfansday.github.io/artikelsemua80/artikel/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fau-1303334.html</link>
-                <guid>https://railfansday.github.io/artikelsemua80/artikel/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fau-1303334.html</guid>
-                <description>Commerce Secretary Howard Lutnick came in for an intense, bipartisan grilling by the Senate Banking Committee on Thursday morning, and he followed a familiar playbook: deny, deflect, and distract. Lutnick, a former Wall Street executive, repeatedly laid the blame for the metastas...</description>
             </item>
 </channel>
 </rss>

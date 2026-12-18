@@ -201,7 +201,7 @@
 <p>In a recent development, the longer-term fix is to stop writing the shim by hand. I counted the shim's function bodies: 72% of them are the same few lines, cast the handle, check for null, convert the arguments, call one method, convert the result. Those had drifted, too. The first eight files I looked at had three different ideas of what a null parent means, and two of what a null string means. So the mechanical ones now get generated at build time from short spec files, with winnow parsing the specs and minijinja writing the C++. Eight widgets have been converted so far, and nine more are in review.</p>
 <p>Recent findings suggest that paperback is 503 Rust files now. The only header in the whole repo is PaperbackBridgingHeader.h, and that's for Swift.</p>
 <p id="sec-end-1204023">According to recent reports, I rewrote Paperback in Rust to get away from C++ memory bugs, and it worked: I haven't written a use-after-free in it since. I just spent the rest of the year fixing them in the C++ underneath it instead.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-scientists-are-rewriting-the-rules-of-manufacturing-o-1304370.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Scientists Are Rewriting the Rules of Manufacturing, One Atom at a Time</a></li><li><a href="zurich-accused-of-rewriting-life-insurance-rules-after-the-fact-1302881.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Zurich accused of rewriting life insurance rules after the fact</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anthropic-indicates-it-moved-its-claude-api-from-python-to-rust-w-203948.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anthropic indicates it moved its Claude API from Python to Rust with no downtime</a></li><li><a href="gcc-clang-and-rust-string-sorting-is-quadratically-slow-1400607.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">GCC, Clang and Rust string sorting is quadratically slow</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://quin.fyi/posts/paperback-rust.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -231,20 +231,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="ariescom-launches-native-desktop-trading-app-written-in-rust-1400691.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400691. Aries.com Launches Native Desktop Trading App Written in Rust
+        </a>
+        
+        <a href="gcc-clang-and-rust-string-sorting-is-quadratically-slow-1400607.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1400607. GCC, Clang and Rust string sorting is quadratically slow
+        </a>
+        
         <a href="dems-hand-trump-six-more-months-of-warrantless-spying-and-this-is-1400253.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #1400253. Dems Hand Trump Six More Months Of Warrantless Spying, And This Is What They Got In Return
         </a>
         
         <a href="china-can-have-our-ai-chip-hand-me-downs-when-weve-outgrown-them--1304660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #1304660. China can have our AI chip hand-me-downs when we've outgrown them, states Uncle Sam's bean counter
-        </a>
-        
-        <a href="3-ingredient-appetizers-for-mostly-stress-free-entertaining-1304514.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1304514. 3-Ingredient Appetizers for (Mostly) Stress-Free Entertaining
-        </a>
-        
-        <a href="fifth-circuit-rules-media-matters-doesnt-have-to-hand-over-donor--1304471.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1304471. Fifth Circuit rules Media Matters doesn’t have to hand over donor records in X lawsuit
         </a>
         
     </div>
