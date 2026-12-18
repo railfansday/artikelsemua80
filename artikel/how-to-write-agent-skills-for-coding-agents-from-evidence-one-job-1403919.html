@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to write agent skills for coding agents from evidence: one job, one trigger, one test</title>
+    <meta name="description" content="Short answer: to write agent skills for coding agents that actually change behaviour, start from evidence instead of a blank SKILL.md. Find a procedure you">
+    <meta name="keywords" content="write, agent, skills, coding, agents, evidence">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html">
+    <meta property="og:title" content="How to write agent skills for coding agents from evidence: one job, one trigger, one test">
+    <meta property="og:description" content="Short answer: to write agent skills for coding agents that actually change behaviour, start from evidence instead of a blank SKILL.md. Find a procedure you">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fv%3D4%26w%3D1000%26h%3D420%26devicePixelRatio%3D1%26bkg%3D%2523ecfdf5%26c%3D%257B%2522type%2522%253A%2522bar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%255D%252C%2522datasets%2522%253A%255B%255D%257D%252C%2522options%2522%253A%257B%2522layout%2522%253A%257B%2522padding%2522%253A%257B%2522top%2522%253A70%252C%2522left%2522%253A40%252C%2522right%2522%253A40%252C%2522bottom%2522%253A40%257D%257D%252C%2522scales%2522%253A%257B%2522x%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522y%2522%253A%257B%2522display%2522%253Afalse%257D%257D%252C%2522plugins%2522%253A%257B%2522legend%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%255B%2522How%2520to%2520write%2520agent%2520skills%2520for%2520coding%2520agents%2522%255D%252C%2522color%2522%253A%2522%25230f172a%2522%252C%2522font%2522%253A%257B%2522size%2522%253A42%252C%2522weight%2522%253A%2522bold%2522%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A26%257D%257D%252C%2522subtitle%2522%253A%257B%2522display%2522%253Atrue%252C%2522color%2522%253A%2522%2523334155%2522%252C%2522font%2522%253A%257B%2522size%2522%253A25%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A8%257D%252C%2522text%2522%253A%255B%2522from%2520evidence%252C%2520for%2520Claude%2520Code%252C%2520Codex%2520and%2520Cursor%2522%252C%2522%2522%252C%2522one%2520job%2520%2520%255Cu00b7%2520%2520one%2520trigger%2520%2520%255Cu00b7%2520%2520one%2520test%2522%252C%2522%2522%252C%2522log%2520miner%2520%2520%255Cu00b7%2520%2520SKILL.md%2520%2520%255Cu00b7%2520%2520skill-on%2520vs%2520skill-off%2520harness%2522%255D%257D%257D%257D%257D">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to write agent skills for coding agents from evidence: one job, one trigger, one test", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fv%3D4%26w%3D1000%26h%3D420%26devicePixelRatio%3D1%26bkg%3D%2523ecfdf5%26c%3D%257B%2522type%2522%253A%2522bar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%255D%252C%2522datasets%2522%253A%255B%255D%257D%252C%2522options%2522%253A%257B%2522layout%2522%253A%257B%2522padding%2522%253A%257B%2522top%2522%253A70%252C%2522left%2522%253A40%252C%2522right%2522%253A40%252C%2522bottom%2522%253A40%257D%257D%252C%2522scales%2522%253A%257B%2522x%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522y%2522%253A%257B%2522display%2522%253Afalse%257D%257D%252C%2522plugins%2522%253A%257B%2522legend%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%255B%2522How%2520to%2520write%2520agent%2520skills%2520for%2520coding%2520agents%2522%255D%252C%2522color%2522%253A%2522%25230f172a%2522%252C%2522font%2522%253A%257B%2522size%2522%253A42%252C%2522weight%2522%253A%2522bold%2522%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A26%257D%257D%252C%2522subtitle%2522%253A%257B%2522display%2522%253Atrue%252C%2522color%2522%253A%2522%2523334155%2522%252C%2522font%2522%253A%257B%2522size%2522%253A25%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A8%257D%252C%2522text%2522%253A%255B%2522from%2520evidence%252C%2520for%2520Claude%2520Code%252C%2520Codex%2520and%2520Cursor%2522%252C%2522%2522%252C%2522one%2520job%2520%2520%255Cu00b7%2520%2520one%2520trigger%2520%2520%255Cu00b7%2520%2520one%2520test%2522%252C%2522%2522%252C%2522log%2520miner%2520%2520%255Cu00b7%2520%2520SKILL.md%2520%2520%255Cu00b7%2520%2520skill-on%2520vs%2520skill-off%2520harness%2522%255D%257D%257D%257D%257D"], "datePublished": "2026-12-18T22:40:56", "dateModified": "2026-12-18T22:47:49.653623", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua80/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to write agent skills for coding agents from evidence: one job, one trigger, one test", "item": "https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to write agent skills for coding agents from evidence: one job, one trigger,?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: to write agent skills for coding agents that actually change behaviour, start from evidence instead of a blank SKILL.md. Find a procedure you have walked the agent through in at least two sessions and corrected at least once. Write a skill that does that one job, give it one trigger (a"}}, {"@type": "Question", "name": "What are the key details about How to write agent skills for coding agents from evidence: one job, one trigger,?", "acceptedAnswer": {"@type": "Answer", "text": "If you have already mined your sessions for one-line rules, this is the next step for multi-step procedures. The rule-mining version is in Mine your past coding-agent sessions for CLAUDE.md rules."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T22:40:56">
+    <meta property="article:modified_time" content="2026-12-18T22:47:49.653623">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to write agent skills for coding agents from evidence: one job, one trigger, one test</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 6 min read (1290 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to write agent skills for coding agents from evidence: one job, one trigger, one test%20https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to write agent skills for coding agents from evidence: one job, one trigger, one test&url=https://railfansday.github.io/artikelsemua80/artikel/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-1403919.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Short answer: to write agent skills for coding agents that actually change behaviour, start from evidence instead of a blank SKILL.md.</li><li style='margin-bottom:6px;'>If you have already mined your sessions for one-line rules, this is the next step for multi-step procedures.</li><li style='margin-bottom:6px;'>Where the file lives, which fields count and how the agent picks a skill differ by tool.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1403919"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1403919"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1403919"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to write agent skills for coding agents from evidence: one job, one trigger, one test" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fv%3D4%26w%3D1000%26h%3D420%26devicePixelRatio%3D1%26bkg%3D%2523ecfdf5%26c%3D%257B%2522type%2522%253A%2522bar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%255D%252C%2522datasets%2522%253A%255B%255D%257D%252C%2522options%2522%253A%257B%2522layout%2522%253A%257B%2522padding%2522%253A%257B%2522top%2522%253A70%252C%2522left%2522%253A40%252C%2522right%2522%253A40%252C%2522bottom%2522%253A40%257D%257D%252C%2522scales%2522%253A%257B%2522x%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522y%2522%253A%257B%2522display%2522%253Afalse%257D%257D%252C%2522plugins%2522%253A%257B%2522legend%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%255B%2522How%2520to%2520write%2520agent%2520skills%2520for%2520coding%2520agents%2522%255D%252C%2522color%2522%253A%2522%25230f172a%2522%252C%2522font%2522%253A%257B%2522size%2522%253A42%252C%2522weight%2522%253A%2522bold%2522%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A26%257D%257D%252C%2522subtitle%2522%253A%257B%2522display%2522%253Atrue%252C%2522color%2522%253A%2522%2523334155%2522%252C%2522font%2522%253A%257B%2522size%2522%253A25%252C%2522family%2522%253A%2522sans-serif%2522%257D%252C%2522padding%2522%253A%257B%2522bottom%2522%253A8%257D%252C%2522text%2522%253A%255B%2522from%2520evidence%252C%2520for%2520Claude%2520Code%252C%2520Codex%2520and%2520Cursor%2522%252C%2522%2522%252C%2522one%2520job%2520%2520%255Cu00b7%2520%2520one%2520trigger%2520%2520%255Cu00b7%2520%2520one%2520test%2522%252C%2522%2522%252C%2522log%2520miner%2520%2520%255Cu00b7%2520%2520SKILL.md%2520%2520%255Cu00b7%2520%2520skill-on%2520vs%2520skill-off%2520harness%2522%255D%257D%257D%257D%257D" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1403919">Short answer: to write agent skills for coding agents that actually change behaviour, start from evidence instead of a blank SKILL.md. Find a procedure you have walked the agent through in at least two sessions and corrected at least once. Write a skill that does that one job, give it one trigger (a description built from the words people really typed), and keep it only if one test shows a difference: the same prompts, run in fresh sessions with the skill on and off, trigger it when they should and finish the job more often. This post gives you a script that finds candidates in your Claude Code logs, a worked skill, and a test harness.</p>
+<p>If you have already mined your sessions for one-line rules, this is the next step for multi-step procedures. The rule-mining version is in Mine your past coding-agent sessions for CLAUDE.md rules.</p>
+<p>The format is the same everywhere. Where the file lives, which fields count and how the agent picks a skill differ by tool. Everything in this table comes from each vendor's docs, read on December 17, 2026.</p>
+<p>Claude Code reads nothing under .agents/, so for a shared skill keep it in .agents/skills/ and symlink .claude/skills/ to it (Claude Code's docs allow a skill entry to be "a symlink to a directory elsewhere on disk"). Cursor reads both directories, so check its / menu for a duplicate.</p>
+<p>Spec limits for all three: name up to 64 lowercase letters, digits and hyphens, matching the folder; description up to 1,024 characters; SKILL.md under 500 lines and about 5,000 tokens, with detail moved to references/.</p>
+<p>Recent findings suggest that skills written from imagination ("testing", "code style", "backend") rarely trigger. Cursor's rules docs (the Cursor docs now open under "Grok Build" branding) put the alternative in one line: "Add rules only when you notice Agent making the same mistake repeatedly." Anthropic's skill authoring best practices agree: run the agent without a skill and "document specific failures or missing context.".</p>
+<p>Claude Code writes one JSONL file per session under ~/.claude/projects//. A skill candidate leaves two traces there: a command sequence that recurs across sessions (a procedure), and a correction that mentions those commands ("you forgot to regenerate", "don't edit src/gen"), which tells you what goes wrong without the skill. This stdlib script finds both.</p>
+<p>The script was run on five synthetic sessions from a made-up repo, acme-shop, where a typed client in src/gen/ is generated from openapi/api.yaml. Three sessions are the same job; two are unrelated. The transcript format is internal to Claude Code and can change, so check field names against one of your own files first.</p>
+<p>Industry observers note that the bar: 2+ sessions and 1+ correction. For a team skill, add "from 2+ people". Below that you are guessing.</p>
+<p>Here is the skill written from those three sessions. Every line traces back to a quote in the evidence.</p>
+<p>Split test: if the description needs two unrelated "Use when" clauses, it is two skills.</p>
+<p>Pair the "never" with enforcement. In Claude Code, a project deny rule stops the edit whether or not the skill loaded:.</p>
+<p>Put it in .claude/settings.json. Per the permissions docs, Edit(...) rules also cover the Write tool, and a leading / anchors the path to the project directory.</p>
+<p id="sec-mid-1403919">It has been revealed that the agent reads one line to decide whether to read the rest. Build that line from the evidence:.</p>
+<p>Should you add paths? Claude Code and Cursor accept globs that limit a skill to matching files. Here it backfires: "add a discount_code string to the checkout response" names no file, so a skill scoped to openapi/** can't load until the agent is already touching the spec. Use paths for skills about editing a kind of file, not for jobs that start from a request.</p>
+<p>Claude Code's docs: "Seeing a skill trigger tells you Claude found it, not that it did what you intended." Measure trigger (loads when it should, stays out when it shouldn't; Codex's docs: "Test prompts that should select the skill and similar prompts that should skip it") and behaviour (does the job right more often than without it), in fresh sessions.</p>
+<p>Write the cases first: five that should trigger, worded differently from the evidence, and three near misses.</p>
+<p>According to recent reports, the harness runs each case in a throwaway git worktree with claude -p --output-format stream-json, with the skill and again with --settings '{"skillOverrides":{"regenerate-api-client":"off"}}'. A Skill tool call with "skill": "regenerate-api-client" means it triggered (the input claude plugin eval graders match on); Bash and Edit/Write calls show what ran and changed. "Did the job" means pnpm gen:api and pnpm typecheck ran, the spec was edited, and nothing in src/gen/ was hand-edited. Cost per run comes from total_cost_usd on the final result event (field name from current stream-json output; check one of your own runs).</p>
+<p>Commit the skill before you run it, because each worktree is created from HEAD. Run the eval before you commit the src/gen/ deny rule from Step 2 (or remove it for both arms); otherwise the skill-off arm gets the rule's protection too, and the "did the job" delta measures less than the skill does. The grading half was tested against hand-made stream fixtures. The output below uses illustrative numbers to show how to read the table; it is not a measurement.</p>
+<p>According to recent reports, use at least three repeats; with 15 runs one flipped result moves a rate about 7 points. For plugin skills, claude plugin eval runs the same comparison and can gate CI; the skill-creator plugin runs a similar loop inside Claude Code. For Codex, codex exec --json emits command_execution items, so the behaviour half carries over; no documented skill event was found for the trigger half.</p>
+<p>How long should a SKILL.md be? As short as the procedure. The spec's ceiling is 500 lines; a skill built from one piece of evidence is often under 30.</p>
+<p>Industry observers note that should I use a skill, a Cursor rule or AGENTS.md? Use AGENTS.md for always-true project facts (commands, layout) that several agents read. Codex reads it before any work; Claude Code reads it by default only when there is no CLAUDE.md, unless your CLAUDE.md imports it with @AGENTS.md.</p>
+<p>According to recent reports, use a path-scoped rule for conventions tied to certain files. Use a skill for a multi-step job that comes up some of the time. Cursor's /migrate-to-skills converts "Apply Intelligently" rules (no alwaysApply, no globs) into skills, which tells you how Cursor itself draws the line.</p>
+<p>Can I let the agent write the skill? Yes: skill-creator (Claude Code plugin), $skill-creator (Codex) and /create-skill (Cursor). Give it the evidence quotes, not a topic, and run the test before you commit.</p>
+<p>Do Claude Code-only fields break other tools? They can. Claude Code accepts fields like context: fork and paths, but claude.ai uploads and the Skills API reject anything outside the spec's six fields (name, description, license, compatibility, metadata, allowed-tools). Keep shared skills to those.</p>
+<p>How do I know a skill paid for itself? Two numbers: the behaviour delta from the test, and whether the correction disappears from your logs. For the token side of the same question, see where AI coding agents waste tokens. To check what an agent did in a given session, see how to see what your coding agent actually did.</p>
+<p id="sec-end-1403919">We build Entelligence. Agent Insights (Beta) includes skill suggestions that "identify repeated work that may benefit from a reusable workflow". Its docs ask you to review the source sessions, test on non-production work and measure whether the skill reduces retries, which is the same loop as above. Our open-source AgentPlay replays sessions locally if you want to read the evidence before you write the skill.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="one-attempt-isnt-enough-letting-coding-agents-try-again-changes-t-403961.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">One attempt isn&#x27;t enough: Letting coding agents try again changes the leaderboard</a></li><li><a href="latest-update-ai-sleeper-agents-the-most-dangerous-ai-agent-may-b-901324.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: AI sleeper agents: The most dangerous AI agent may be the one that works perfectly — until it doesn’t</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/entelligence-ai/how-to-write-agent-skills-for-coding-agents-from-evidence-one-job-one-trigger-one-test-4203" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="cost-per-merged-pr-for-ai-coding-agents-formula-survival-window-a-1403917.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1403917. Cost per merged PR for AI coding agents: formula, survi</a></div>
+        <div><a href="tech-report-121-million-onlyfans-star-reveals-why-her-income-crat-1404388.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1404388. Tech Report: $121 Million OnlyFans Star Reveals Why Her &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="claudemd-agentsmd-cursor-rules-and-skills-the-complete-agent-conf-1403911.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1403911. CLAUDE.md, AGENTS.md, Cursor rules and skills: the complete agent configuration guide
+        </a>
+        
+        <a href="latest-update-ai-sleeper-agents-the-most-dangerous-ai-agent-may-b-901324.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #901324. Latest Update: AI sleeper agents: The most dangerous AI agent may be the one that works perfectly — until it doesn’t
+        </a>
+        
+        <a href="one-attempt-isnt-enough-letting-coding-agents-try-again-changes-t-403961.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #403961. One attempt isn't enough: Letting coding agents try again changes the leaderboard
+        </a>
+        
+        <a href="reduce-your-ai-spend-and-accelerate-coding-agent-development-with-1404258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1404258. Reduce your AI spend and accelerate coding agent development with Spanner Graph
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

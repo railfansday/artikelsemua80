@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback</title>
+    <meta name="description" content="Recent findings suggest that short answer: AI coding spend attribution by team and repo needs three keys on every costed agent session: who ran it, which r">
+    <meta name="keywords" content="coding, spend, attribution, team, repo, identity">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html">
+    <meta property="og:title" content="AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback">
+    <meta property="og:description" content="Recent findings suggest that short answer: AI coding spend attribution by team and repo needs three keys on every costed agent session: who ran it, which r">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F076l6iary03802pr6dkw.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F076l6iary03802pr6dkw.png"], "datePublished": "2026-12-18T22:41:12", "dateModified": "2026-12-18T22:47:48.638070", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua80/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua80/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua80/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback", "item": "https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding AI coding spend attribution by team and repo (and PR): identity mapping, repo in?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that short answer: AI coding spend attribution by team and repo needs three keys on every costed agent session: who ran it, which repository it ran in, and which commits it produced. Map the person to a team with a dated mapping table, read the repo from the git origin remote"}}, {"@type": "Question", "name": "What are the key details about AI coding spend attribution by team and repo (and PR): identity mapping, repo in?", "acceptedAnswer": {"@type": "Answer", "text": "The team total is the easy part, covered in How to attribute Claude Code spend by team (OpenTelemetry labels plus a task split by work type). This post goes one level down: the joins that make repo and PR attribution correct, the edge cases that break them (reorgs, shared keys, forks, monorepos, squ"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-18T22:41:12">
+    <meta property="article:modified_time" content="2026-12-18T22:47:48.638070">
+    <script data-cfasync="false" src="https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 7 min read (1353 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback%20https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback&url=https://railfansday.github.io/artikelsemua80/artikel/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapp-1403915.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that short answer: AI coding spend attribution by team and repo needs three keys on every costed agent session: who ran it, which repository it ran in, and which commits it produced.</li><li style='margin-bottom:6px;'>The team total is the easy part, covered in How to attribute Claude Code spend by team (OpenTelemetry labels plus a task split by work type).</li><li style='margin-bottom:6px;'>The pages that rank for this query agree on the basics and differ on the hard parts.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1403915"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1403915"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1403915"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="AI coding spend attribution by team and repo (and PR): identity mapping, repo inference and chargeback" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F076l6iary03802pr6dkw.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1403915">Recent findings suggest that short answer: AI coding spend attribution by team and repo needs three keys on every costed agent session: who ran it, which repository it ran in, and which commits it produced. Map the person to a team with a dated mapping table, read the repo from the git origin remote, and join commit SHAs to pull requests through the GitHub API. Then report two team views, "team that spent" and "team that owns the code", plus a per-PR view, and keep an explicit untracked line so every total still equals the provider invoice.</p>
+<p>The team total is the easy part, covered in How to attribute Claude Code spend by team (OpenTelemetry labels plus a task split by work type). This post goes one level down: the joins that make repo and PR attribution correct, the edge cases that break them (reorgs, shared keys, forks, monorepos, squash merges), and a 68-line script that turns costed sessions into a chargeback table. The example data is illustrative; attribute names, endpoints and code were checked against vendor docs on December 14, 2026.</p>
+<p>The pages that rank for this query agree on the basics and differ on the hard parts.</p>
+<p>What none of them walk through: what happens when a person changes teams mid-month, how to find the PR for a squash-merged commit, how to choose between charging a cross-team fix to the team that spent and the team that owns the code (Faros's page uses both phrasings), and how to keep unattributed money visible. Those decisions are where attribution reports lose finance's trust.</p>
+<p>In a recent development, every row that names a source for the repo reads it where the agent runs (git remote or session start), not from the invoice. Invoices see an API key or a seat, not a working directory.</p>
+<p>One costed session fans out to three answers. Each arrow is a join that can fail, and each failure gets its own bucket, never a guess.</p>
+<p>Claude Code's standard attributes give you user.email and user.account_uuid when the developer is signed in with a Claude account. user.id is "a random anonymous identifier generated on first run and persisted in ~/.claude.json"; delete the file and the same person gets a latest id. With a direct API key, Bedrock, Google Cloud's Agent Platform or Microsoft Foundry, only user.id and session.id are populated, and the docs tell you to attach identity yourself through OTEL_RESOURCE_ATTRIBUTES, set per user through managed settings or a launch wrapper:.</p>
+<p>According to recent reports, put this in managed or user settings. The docs say Claude Code ignores the exporter variables in a repository's .claude/settings.json, so a repo can't switch telemetry on for you.</p>
+<p>Then keep the mapping from identity to team as a table with effective dates, not a lookup that you overwrite:.</p>
+<p>In a recent development, join on identity and session_start BETWEEN effective_from AND effective_to. Overwrite instead, and a reorg on the 16th silently moves the first half of November to the latest team after finance has closed the month.</p>
+<p>Recent findings suggest that with OTEL_METRICS_INCLUDE_REPOSITORY=true (Claude Code v2.1.269 or later), metrics and events carry vcs.repository.url.full, vcs.owner.name, vcs.repository.name and vcs.provider.name, all derived from the session's origin remote. It is off by default. The attributes go only to your own exporters; the docs state that Anthropic's telemetry drops every vcs.* key.</p>
+<p>Edge cases worth handling before the first report:.</p>
+<p>Sources indicate that if you have no telemetry pipeline yet, local transcripts work for a pilot. Claude Code stores them at ~/.claude/projects//.jsonl, where  is the working directory with non-alphanumeric characters replaced by -. That encoding is lossy (/my-app and /my_app collide), so read the working directory from the records inside the file and run git -C  remote get-url origin rather than decoding the folder name. Check one of your own files for the field names, since the transcript format is not a documented API.</p>
+<p>In a recent development, team and repo tell you who and where. The PR tells you what the money produced, and it's a unit a reviewer can open.</p>
+<p>With OTEL_LOG_TOOL_DETAILS=1, a successful git commit run through the Bash tool adds vcs.ref.head.revision (the commit SHA) and vcs.ref.head.name (the branch) to the tool_result event. That flag also logs full Bash commands and tool input, so check it against your data policy before turning it on everywhere.</p>
+<p>To turn a SHA into a PR, GitHub has one endpoint, List pull requests associated with a commit:.</p>
+<p id="sec-mid-1403915">Per the docs, it returns the merged PR that introduced the commit; if the commit isn't on the default branch, it returns merged and open PRs associated with it. That second case is what should save you with squash merges: the session's original SHA never reaches main, but the PR that contained it should still be returned (the docs don't mention squash merges explicitly, so confirm on one squash-merged PR before relying on it). When a branch was rebased or force-pushed and the SHA is gone, fall back to the branch name.</p>
+<p>Then decide the allocation rules and write them down:.</p>
+<p>Once each session has a person and a repo, you have two team answers, and they disagree whenever someone works outside their own codebase.</p>
+<p>A workable default: show back by spender, charge back by owner. Engineers see what their team used, and the budget that benefited pays. Publish the rule before the first invoice goes out.</p>
+<p>The script below runs as-is with the standard library. The six sessions are illustrative. It uses a fixture for the PR lookup unless GITHUB_TOKEN is set, in which case it calls the endpoint above.</p>
+<p>Claude Code labels cost_usd an "estimated cost". CodeTelemetry and PromptConduit say the same of their figures: list-price estimates that won't match invoices with discounts, committed use or seat prepares. Two ways to handle the gap:.</p>
+<p>Seats are a separate line, allocated per head by team. Folded into token spend, they make ten light customers look as expensive as two heavy ones.</p>
+<p>It has been revealed that agent Insights (Beta) follows the same steps, per its docs. Collection comes from the local CLI, a provider connection, OpenTelemetry or an observability connection (setup).</p>
+<p>The local path is entelligence insights index --source local, analyze, then sync --dry-run to preview before anything is uploaded; it syncs computed fields, not raw prompts or tool input and output.</p>
+<p>Provider identities are mapped to members under Settings → Team. The Budget and Outcomes views show project budgets, run rate and an Untracked Spend card (spend not mapped to a budgeted project, which is different from the invoice-minus-telemetry line above), and break spend down by repository, project, member and team.</p>
+<p>The docs also note that totals "can change after identity mapping, project mapping, provider updates, or late-arriving session data", which is the settling-period problem above.</p>
+<p>How do I attribute AI coding spend by repository? Capture the repo where the agent runs. In Claude Code, set OTEL_METRICS_INCLUDE_REPOSITORY=true to get vcs.repository.url.full on metrics and events, normalize the URL, and group cost by it. Admin consoles don't know the working directory.</p>
+<p>Can I attribute Claude Code cost to a pull request? Yes. Turn on OTEL_LOG_TOOL_DETAILS=1 so commit SHAs appear on tool_result events, join each session's SHAs to PRs with GET /repos/{owner}/{repo}/commits/{sha}/pulls, and keep commit-less sessions as "no PR" per repo.</p>
+<p>According to recent reports, should AI spend be charged to the developer's team or the repo's team? Show back by the developer's team and charge back by the repo owner, unless your finance team already allocates by cost center per person. Write the rule down either way.</p>
+<p>In a recent development, why don't my attributed totals match the invoice? Telemetry costs are list-price estimates, some machines don't report, and discounts aren't modeled. Show untracked spend as its own line and reconcile monthly.</p>
+<p>In a recent development, what happens when someone changes teams? Use an identity-to-team table with effective dates and join on the session date, so past months don't move.</p>
+<p id="sec-end-1403915">Sources indicate that we build Entelligence. Agent Insights (Beta) maps agent sessions to members, repositories and projects, with project budgets and unbudgeted spend. The joins and script above work without it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="reduce-your-ai-spend-and-accelerate-coding-agent-development-with-1404258.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Reduce your AI spend and accelerate coding agent development with Spanner Graph</a></li><li><a href="mastercard-and-appzen-team-on-spend-oversight-capabilities-1301089.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Mastercard and AppZen Team on Spend Oversight Capabilities</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/entelligence-ai/ai-coding-spend-attribution-by-team-and-repo-and-pr-identity-mapping-repo-inference-and-5c7m" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-omega-flexs-shares-still-arent-cheap-enough-1403827.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1403827. Tech Report: Omega Flex&#x27;s Shares Still Aren&#x27;t Cheap Eno</a></div>
+        <div><a href="why-i-think-the-ndq-etf-could-make-you-rich-1404285.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1404285. Why I think the NDQ ETF could make you rich &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="reduce-your-ai-spend-and-accelerate-coding-agent-development-with-1404258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1404258. Reduce your AI spend and accelerate coding agent development with Spanner Graph
+        </a>
+        
+        <a href="mastercard-and-appzen-team-on-spend-oversight-capabilities-1301089.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1301089. Mastercard and AppZen Team on Spend Oversight Capabilities
+        </a>
+        
+        <a href="womens-rugby-team-at-bishops-university-raises-over-100k-to-keep--1404481.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1404481. Women’s rugby team at Bishop’s University raises over $100K to keep varsity status
+        </a>
+        
+        <a href="from-better-models-to-faster-inference-with-etched-1404367.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1404367. From better models to faster inference with Etched
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="just-in-time-audiences-with-iterable-and-customerlake-reach-custo-1301269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1301269. Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh</a></li><li style="margin-bottom:5px;"><a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-1204770.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204770. Introducing Ontology Manager: The control plane for your enterprise ontology</a></li><li style="margin-bottom:5px;"><a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-1204769.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1204769. Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></li><li style="margin-bottom:5px;"><a href="building-databricks-cross-cloud-billing-and-rating-engine-1202394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1202394. Building Databricks’ cross-cloud billing and rating engine</a></li><li style="margin-bottom:5px;"><a href="latest-update-running-real-time-analytics-directly-on-postgres-st-901549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901549. Latest Update: Running real-time analytics directly on Postgres storage</a></li><li style="margin-bottom:5px;"><a href="rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--901551.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #901551. Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</a></li><li style="margin-bottom:5px;"><a href="how-we-cut-our-coding-agent-costs-by-50-in-production-with-unity--804179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #804179. How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router</a></li><li style="margin-bottom:5px;"><a href="tech-report-spark-is-now-the-best-engine-for-batch-and-real-time--801441.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #801441. Tech Report: Spark is now the best engine for batch and real-time processing</a></li><li style="margin-bottom:5px;"><a href="incremental-rewind-with-spark-declarative-pipelines-403964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403964. Incremental rewind with Spark Declarative Pipelines</a></li><li style="margin-bottom:5px;"><a href="how-we-ship-terabyte-llm-models-50x-faster-403968.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403968. How we ship terabyte LLM models 50x faster</a></li><li style="margin-bottom:5px;"><a href="scaling-oncology-data-extraction-with-databricks-403970.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #403970. Scaling oncology data extraction with Databricks</a></li><li style="margin-bottom:5px;"><a href="tech-report-fda-approves-first-drug-to-treat-neurological-symptom-604244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #604244. Tech Report: FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -193,7 +193,7 @@
 <p>Plenty of background work mostly reads - nightly CSV exports, a search index rebuild, a newsletter going out to your whole list. When you run them on the primary, these jobs compete with your consumers for CPU and cache, and the app slows down whenever they kick in. If you point them at a replica instead, your users will never notice (and you’ll gain peace of mind).</p>
 <p>In a recent development, the idea behind read replicas was always right. They keep heavy, non-critical read jobs from slowing down production, and they're a way to add compute capacity temporarily. But when Postgres ran as a monolith, that was hard to do in practice: every replica was an expensive physical clone with its own upkeep.</p>
 <p id="sec-end-301548">According to recent reports, the lakebase architecture lets you use read replicas the way they were meant to be used. A read replica is just a compute attached to storage that already exists, so it's ready in seconds, adds no storage, and only costs compute while it's running. Read replicas in the lakebase are finally what they were supposed to be: a lightweight, short-lived way to scale reads without touching the primary.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-aws-european-sovereign-cloud-architecture-assurance-a-501345.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: AWS European Sovereign Cloud: Architecture, Assurance, and Compliance</a></li><li><a href="the-architecture-of-handoffs-where-autonomous-workflows-actually--1301141.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The architecture of handoffs: Where autonomous workflows actually pay off</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-are-you-rethinking-your-ai-roadmap-often-enough-1303019.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Are you rethinking your AI roadmap often enough?</a></li><li><a href="steep-airfares-have-64-of-americans-staying-home-this-season-and--1403540.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Steep Airfares Have 64% of Americans Staying Home This Season, and Rethinking Living Spaces</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://www.databricks.com/blog/rethinking-read-replicas-lakebase-architecture" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -223,20 +223,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
-        <a href="breaking-read-linked-login-identity-in-python-account-settings-wi-1401948.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1401948. Breaking: Read Linked Login Identity in Python Account Settings Without OAuth Exposure (and Why One)
+        <a href="industry-news-using-lakebase-to-make-lakebase-more-reliable-1404384.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1404384. Industry News: Using Lakebase to make Lakebase more reliable
         </a>
         
-        <a href="brazil-in-focus-this-month-in-architecture-cultural-heritage-and--1401916.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1401916. Brazil in Focus: This Month in Architecture, Cultural Heritage and Climate Resilience
+        <a href="our-5-most-read-dining-spaces-of-2026-1403898.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1403898. Our 5 Most-Read Dining Spaces of 2026
         </a>
         
-        <a href="the-most-anticipated-architecture-projects-of-2027-1401908.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1401908. The Most Anticipated Architecture Projects of 2027
+        <a href="tech-report-beyond-the-last-click-rethinking-travel-marketing-roi-1403573.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1403573. Tech Report: Beyond the Last Click: Rethinking Travel Marketing ROI With Incrementality
         </a>
         
-        <a href="the-most-read-vogue-runway-stories-of-2026-1401859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1401859. The Most-Read Vogue Runway Stories of 2026
+        <a href="steep-airfares-have-64-of-americans-staying-home-this-season-and--1403540.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1403540. Steep Airfares Have 64% of Americans Staying Home This Season, and Rethinking Living Spaces
         </a>
         
     </div>
