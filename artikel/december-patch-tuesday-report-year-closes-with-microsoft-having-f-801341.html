@@ -178,7 +178,7 @@
 <p>SAP Security Note #3804938, with a CVSS score of 9.1, patches a memory corruption vulnerability in SAP HANA’s network protocol handler. Onapsis indicates an unauthenticated attacker with access to the SQL port could trigger an indexserver crash and expose a certain number of bytes from the network receive buffer, which may contain incoming traffic such as SQL statements. The patch adds boundary validation and is available for SAP HANA 2.0 SPS 07 revision 79.11 and SPS 08 revision 89.05, with corresponding later revisions also covered. SAP HANA Cloud instances have already been updated, while on premises customers should apply the applicable correction and restrict SQL-port network access if they need an interim mitigation.</p>
 <p>In a recent development, three high-severity networking flaws in the Linux kernel have been disclosed, stated Nick Carroll of Nightwing. However, the latest kernel version, 5.10.276, doesn’t contain fixes for the vulnerabilities, leaving systems running kernel versions 5.10/5.15 exposed.</p>
 <p id="sec-end-801341">Carroll said Linux admins and developers should confirm with their Linux vendor that kernel packages include fixes for CVE-2026-143532 (local TCP port hijack), CVE-2026-139219 (AF_PACKET refcount overflow/priv-esc), and CVE-2026-143136 (GRO UAF/memory corruption), then verify hosts have actually rebooted into patched kernels (uname -r or livepatch). For upstream/self-compiled kernels, move to versions where all three bugs are fixed or validated via backports. Drop NET_RAW where possible, Carroll added, restrict unprivileged user namespaces, and monitor for excessive AF_PACKET socket creation. Inventory any upstream 5.10/5.15 kernels (including virtual appliances) and obtain written backport assurances or set migration deadlines.</p>
-<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-microsoft-nemesiis-flaw-exploited-broadly-hours-after-pa-901340.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical Microsoft ‘NemesIIS’ flaw exploited broadly hours after patch</a></li><li><a href="industry-news-microsoft-copilot-paid-seat-growth-hits-record-low-1404210.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Microsoft Copilot Paid Seat Growth Hits Record Low</a></li></ul></div>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-microsoft-nemesiis-flaw-exploited-broadly-hours-after-pa-901340.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical Microsoft ‘NemesIIS’ flaw exploited broadly hours after patch</a></li><li><a href="latest-update-google-december-2026-core-patch-what-changed-and-wh-1400872.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Google December 2026 Core Patch: What Changed and What to Do</a></li></ul></div>
 <p style="margin-top: 25px;">
 <a href="https://www.csoonline.com/article/4258156/december-patch-tuesday-report-year-closes-with-microsoft-having-fixed-almost-6500-holes-an-annual-record.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
                         → Read original article
@@ -208,20 +208,20 @@
     <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
         <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
         
+        <a href="latest-update-microsoft-solitaire-now-costs-20-a-year-everyone-ha-1500304.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1500304. Latest Update: Microsoft Solitaire Now Costs $20 a Year. Everyone Hates It
+        </a>
+        
+        <a href="nikes-164-annual-dividend-exceeds-its-full-year-earnings-forecast-1500300.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1500300. Nike's $1.64 Annual Dividend Exceeds Its Full-Year Earnings Forecast. Can Investors Count on the 4.9% Yield in 2027?
+        </a>
+        
         <a href="industry-news-microsoft-copilot-paid-seat-growth-hits-record-low-1404210.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #1404210. Industry News: Microsoft Copilot Paid Seat Growth Hits Record Low
         </a>
         
         <a href="sportsbooks-took-in-a-record-1696-billion-last-year-the-bill-for--1403491.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
             📰 #1403491. Sportsbooks took in a record $16.96 billion last year. The bill for America’s gambling addicts is landing on your health initiative
-        </a>
-        
-        <a href="2026-nba-betting-promos-get-almost-4000-in-bonuses-for-top-online-1402977.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1402977. 2026 NBA betting promos: Get almost $4,000 in bonuses for top online betting apps, sportsbooks on December 18
-        </a>
-        
-        <a href="insurify-caps-a-year-of-record-growth-as-rising-costs-make-it-an--1402396.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
-            📰 #1402396. Insurify Caps a Year of Record Growth as Rising Costs Make It an Essential Resource for Consumers to Compare Insurance Options
         </a>
         
     </div>
